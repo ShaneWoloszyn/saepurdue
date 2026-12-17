@@ -28,7 +28,10 @@
     "url": "https://www.sae.net/",
     "hazingHotline": "1-888-NOT-HAZE",
     "hazingHotlineDigits": "+18886684293",
-    "incidentReport": "https://sae.guardianconduct.com/incident-reporting"
+    "incidentReport": "https://sae.guardianconduct.com/incident-reporting",
+    "educationEmail": "education@sae.net",
+    "officePhone": "(847) 475-1856",
+    "officePhoneDigits": "+18474751856"
   },
   "purdue": {
     "fscl": "https://www.purdue.edu/fscl/index.php",

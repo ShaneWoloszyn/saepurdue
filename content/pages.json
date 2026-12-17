@@ -70,8 +70,20 @@
           "text": "SAE has no pledge period. A student who accepts a bid is initiated within 96 hours as a full member."
         },
         {
+          "title": "Phoenix Member Education",
+          "text": "Every SAE chapter follows the Phoenix Member Education Program: member onboarding and brother-to-brother lessons. Each chapter completes at least 18 lessons a year."
+        },
+        {
           "title": "Zero tolerance for hazing",
-          "text": "Hazing breaks SAE's rules. SAE defines it broadly: anything that embarrasses, harasses, ridicules or risks harm to someone, whether or not they agree to it."
+          "text": "SAE has a zero-tolerance policy for behavior that breaks its rules, and says plainly: “We do not believe in or support hazing of any kind.” It defines hazing broadly: anything that embarrasses, harasses, ridicules or risks harm to someone, whether or not they agree to it."
+        },
+        {
+          "title": "Good Samaritan Policy",
+          "text": "Under SAE's Good Samaritan Policy, members can speak up without fear."
+        },
+        {
+          "title": "Amnesty Policy",
+          "text": "SAE's Amnesty Policy lets a chapter raise an issue, especially an emergency, without fear of retribution."
         },
         {
           "title": "Alcohol-free recruitment",
@@ -79,9 +91,14 @@
         },
         {
           "title": "Written health and safety rules",
-          "text": "The chapter follows Minerva's Shield, SAE's national health and safety rules, and has a Health and Safety Director on its executive board."
+          "text": "The chapter follows Minerva's Shield, SAE's health and safety guide, and has a Health and Safety Director on its executive board."
+        },
+        {
+          "title": "Dues",
+          "text": "SAE expects every member to be financially current or on an approved payment plan."
         }
-      ]
+      ],
+      "source": "SAE's policies as described on sae.net's Parent Resources and Phoenix Member Education pages, read December 2026."
     },
     "report": {
       "title": "If something is wrong",
@@ -96,6 +113,7 @@
       "title": "Parents' weekend",
       "text": "[TODO: date and plans for parents' weekend]"
     },
-    "contactsTitle": "Who to call"
+    "contactsTitle": "Who to call",
+    "nationalContactsTitle": "Sigma Alpha Epsilon national"
   }
 }
