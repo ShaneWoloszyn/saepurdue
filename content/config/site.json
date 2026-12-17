@@ -26,17 +26,13 @@
   "national": {
     "name": "Sigma Alpha Epsilon",
     "url": "https://www.sae.net/",
-    "phone": "(847) 475-1856",
-    "phoneDigits": "+18474751856",
     "hazingHotline": "1-888-NOT-HAZE",
     "hazingHotlineDigits": "+18886684293",
     "incidentReport": "https://sae.guardianconduct.com/incident-reporting"
   },
   "purdue": {
     "fscl": "https://www.purdue.edu/fscl/index.php",
-    "fsclReports": "https://www.purdue.edu/fscl/resources/reports.html",
     "fsclRisk": "https://www.purdue.edu/fscl/resources/risk-management.php",
-    "conductStatus": "https://www.purdue.edu/odos/osrr/resources/documents/disciplinary_status.html",
     "hotline": "https://www.purdue.edu/hotline/"
   }
 }

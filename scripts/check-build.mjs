@@ -13,6 +13,7 @@ const banned = [
   [/wp-content/i, 'link to the old WordPress uploads'],
   [/wpengine/i, 'link to the old WordPress host'],
   [/password/i, 'the word "password"'],
+  [/old site|old website|site was rebuilt|migrat/i, 'a note about the old site or the migration'],
 ];
 const files = [];
 (function walk(dir) {
@@ -28,6 +29,9 @@ for (const file of files) {
   const html = readFileSync(file, 'utf8');
   const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
   for (const [re, what] of banned) if (re.test(text)) problems.push(`${file}: contains ${what}`);
+  // SAE has no pledging: the word may only appear in statements that say so.
+  const pledgeFree = text.replace(/\b(no pledging|no pledge period|doesn(?:'|’|&#39;|&#x27;)t have pledging)\b/gi, '');
+  if (/pledg/i.test(pledgeFree)) problems.push(`${file}: uses "pledge" outside a no-pledging statement`);
   for (const m of html.matchAll(/\s(?:href|src)="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
     const path = decodeURIComponent(m[1]);
     const target = join(dist, path);

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Masthead from '../../components/Masthead.astro';
 import FormEmbed from '../../components/FormEmbed.astro';
 import { ok, site, giving, formLive, publicFileExists, formatDate, mailto } from '../../lib/content';
+import EventRow from '../../components/EventRow.astro';
 import { upcoming } from '../../lib/events';
 import pages from '../../../content/pages.json';
 import lions from '../../../content/lions-tale.json';
@@ -11,6 +12,7 @@ import houseCorp from '../../../content/house-corp.json';
 const a = pages.alumni;
 const issues = lions.issues.filter((i) => ok(i.file) && publicFileExists(`files/lions-tale/${i.file}`));
 const [latest, ...older] = issues;
+const flipbooks = ((lions as { flipbooks?: { title: string; url: string }[] }).flipbooks ?? []).filter((f) => ok(f.title) && /^https:\/\//.test(f.url));
 const events = upcoming('alumni');
 const explorerUrl = ok(a.explorer.url) && /^https:\/\//.test(a.explorer.url) ? a.explorer.url : undefined;
 const mentorship = formLive('mentorship');
@@ -46,6 +48,7 @@ const jumps = [['update', 'Update your info'], ['lions-tale', "The Lion's Tale"]
         <p class="eyebrow">The chapter newsletter</p>
         <h2 class="h2" id="lt-h">The Lion's Tale</h2>
         {issues.length === 0 && <p>For a copy of an issue, email <a href={mailto(site.emails.alumni)}>{site.emails.alumni}</a>.</p>}
+        {flipbooks.map((f) => <p class="small">Read the <a href={f.url} rel="noopener">{f.title} issue as an online flipbook</a>.</p>)}
         <FormEmbed form="newsletter" heading />
       </div>
       {latest && (
@@ -86,7 +89,7 @@ const jumps = [['update', 'Update your info'], ['lions-tale', "The Lion's Tale"]
       <div class="stack" style="grid-column: 7 / span 6">
         {events.length > 0 ? (
           <ul class="ledger">
-            {events.map((e) => <li data-expires={e.date}><span class="when">{formatDate(e.date, { month: 'short', day: 'numeric' })}</span><p class="what">{ok(e.link) ? <a href={e.link}>{e.title}</a> : e.title}<span class="who">{[ok(e.time) ? e.time : '', ok(e.place) ? e.place : ''].filter(Boolean).join(' · ')}</span></p></li>)}
+            {events.map((e) => <EventRow e={e} />)}
           </ul>
         ) : <p>{a.events.empty}</p>}
         <p>{a.events.founders}</p>
@@ -106,7 +109,7 @@ const jumps = [['update', 'Update your info'], ['lions-tale', "The Lion's Tale"]
     </section>
   )}
 
-  <section class="band" id="give" aria-labelledby="give-h">
+  <section class="on-dark band" id="give" aria-labelledby="give-h">
     <div class="wrap grid-12">
       <div class="figure-col stack">
         <h2 class="h1" id="give-h" style="color:var(--paper)">{a.give.title}</h2>
@@ -126,7 +129,7 @@ const jumps = [['update', 'Update your info'], ['lions-tale', "The Lion's Tale"]
         <h2 class="h2" id="hc-h">{a.houseCorp.title}</h2>
         <p>{a.houseCorp.text}</p>
         <p>To reach the board, email <a href={mailto(houseCorp.contact)}>{houseCorp.contact}</a>.</p>
-        {ok(houseCorp.asOf) && <p class="term">As of {houseCorp.asOf}</p>}
+        {ok(houseCorp.asOf) && <p class="term">List last checked {houseCorp.asOf}</p>}
       </div>
       <ul class="names columns-list" style="grid-column: 7 / span 6">
         {board.map((m) => <li>{m.name}{ok(m.role) && <span class="meta">{m.role}</span>}</li>)}

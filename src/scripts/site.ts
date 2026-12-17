@@ -11,6 +11,12 @@ const today = todayISO();
 document.querySelectorAll<HTMLElement>('[data-expires]').forEach((el) => {
   if (el.dataset.expires && today > el.dataset.expires) el.remove();
 });
+// A dated section whose every row has expired goes too, along with any jump link to it.
+document.querySelectorAll<HTMLElement>('[data-empty-hide]').forEach((sec) => {
+  if (sec.querySelector('.ledger li')) return;
+  if (sec.id) document.querySelectorAll(`a[href="#${sec.id}"]`).forEach((a) => a.remove());
+  sec.remove();
+});
 try {
   const conf = JSON.parse(document.getElementById('cta-config')?.textContent || '{}') as {
     windows: { label: string; href: string; start: string; end: string }[];

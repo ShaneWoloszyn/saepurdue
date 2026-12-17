@@ -12,7 +12,7 @@
     "fetch-legacy": "node scripts/fetch-legacy.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

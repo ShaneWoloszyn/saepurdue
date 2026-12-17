@@ -17,7 +17,12 @@
     "scholarships": {
       "title": "Chapter scholarships",
       "text": "Each year we award over $10,000 in local chapter scholarships, presented at the Founders' Day Gala. They reward the highest-achieving brothers, and also those who improve the most and who stand out for their involvement on campus.",
-      "categories": ["Highest GPA, by class", "Most improved GPA, by class", "4.0 Award", "Devoted Scholar Award"],
+      "categories": [
+        "Highest GPA, by class",
+        "Most improved GPA, by class",
+        "4.0 Award",
+        "Devoted Scholar Award"
+      ],
       "contactText": "Questions about scholarships or academic programs? Email the scholarship chairman."
     }
   },
@@ -50,7 +55,7 @@
     },
     "donors": {
       "title": "Donor list",
-      "intro": "Our sincerest thank-you goes to the following generous donors whose commitment to A Tradition of Excellence: The Campaign for Indiana Beta is making a difference. Your generosity demonstrates a sense of gratitude for your personal experience. All supporters of the project pledging $5,000 and above will be recognized on a prominently displayed plaque in our renovated chapter house, once the campaign is complete.",
+      "intro": "Our sincerest thank-you goes to the following generous donors whose commitment to A Tradition of Excellence: The Campaign for Indiana Beta is making a difference. Your generosity demonstrates a sense of gratitude for your personal experience. All supporters of the project committing $5,000 and above will be recognized on a prominently displayed plaque in our renovated chapter house, once the campaign is complete.",
       "corrections": "We apologize if there's an error in recording your gift or your name. Please email alumni@saepurdue.com to make any corrections. Thank you for your support!"
     }
   },
@@ -60,19 +65,27 @@
     "safety": {
       "title": "Safety and risk management",
       "points": [
-        { "title": "No pledging", "text": "SAE has no pledge period. A student who accepts a bid is initiated within 96 hours as a full member, then continues his education as a brother through SAE's True Gentleman Experience." },
-        { "title": "Zero tolerance for hazing", "text": "Hazing breaks SAE's rules, Purdue's rules and Indiana law. SAE defines it broadly: anything that embarrasses, harasses, ridicules or risks harm to someone, whether or not they agree to it." },
-        { "title": "Alcohol-free recruitment", "text": "Every recruitment event, and the whole time between bid and initiation, must be alcohol-free under SAE's rules." },
-        { "title": "Written health and safety rules", "text": "The chapter follows Minerva's Shield, SAE's national health and safety rules, and has a Health and Safety Director on its executive board." }
+        {
+          "title": "No pledging",
+          "text": "SAE has no pledge period. A student who accepts a bid is initiated within 96 hours as a full member."
+        },
+        {
+          "title": "Zero tolerance for hazing",
+          "text": "Hazing breaks SAE's rules. SAE defines it broadly: anything that embarrasses, harasses, ridicules or risks harm to someone, whether or not they agree to it."
+        },
+        {
+          "title": "Alcohol-free recruitment",
+          "text": "Every recruitment event, and the whole time between bid and initiation, must be alcohol-free under SAE's rules."
+        },
+        {
+          "title": "Written health and safety rules",
+          "text": "The chapter follows Minerva's Shield, SAE's national health and safety rules, and has a Health and Safety Director on its executive board."
+        }
       ]
     },
     "report": {
       "title": "If something is wrong",
       "text": "Anyone can report hazing or a safety concern, anonymously if they want."
-    },
-    "purdue": {
-      "title": "Check us yourself",
-      "text": "Purdue's Fraternity, Sorority and Cooperative Life office publishes semester reports on every chapter's grades, service and membership, and the Office of the Dean of Students publishes each organization's conduct status."
     },
     "housing": {
       "title": "The Lodge",

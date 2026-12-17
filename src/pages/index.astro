@@ -2,7 +2,7 @@
 import { Image, Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import InstagramFeed from '../components/InstagramFeed.astro';
-import { ok, keep, mustAsset, currentCta, formatDate } from '../lib/content';
+import { ok, keep, mustAsset, currentCta, formatDate, isoDate } from '../lib/content';
 import home from '../../content/home.json';
 import stats from '../../content/stats.json';
 import recruitment from '../../content/recruitment.json';
@@ -17,7 +17,7 @@ const half = Math.ceil(words.length / 2);
 const lines = [words.slice(0, half).join(' '), words.slice(half).join(' ')].filter(Boolean);
 const numerals = keep(stats.home as Record<string, string>[], ['value', 'label']).filter((s) => s.term === '' || ok(s.term));
 const why = keep(recruitment.whyJoin.items as Record<string, string>[], ['title', 'text']);
-const lately = keep(news.items as Record<string, string>[], ['date', 'title']).slice(0, 4);
+const lately = keep(news.items as Record<string, string>[], ['date', 'title']).filter((n) => isoDate(n.date)).slice(0, 4);
 ---
 <Base title="Home" description="Indiana Beta of Sigma Alpha Epsilon at Purdue University, founded May 18, 1893. Rush SAE, meet the brothers and visit the Lodge at 406 Littleton St.">
   <section class="stone-hero hero-anim" aria-labelledby="hero-title">
@@ -90,14 +90,14 @@ const lately = keep(news.items as Record<string, string>[], ['date', 'title']).s
   </section>
 
   {ok(philanthropy.headline.value) && (
-    <section class="band" aria-labelledby="giving-figure">
+    <section class="on-dark band" aria-labelledby="giving-h">
       <div class="wrap grid-12">
         <div class="figure-col">
-          <p class="eyebrow">Philanthropy</p>
-          <p class="figure reveal" id="giving-figure">{philanthropy.headline.value}</p>
+          <h2 class="eyebrow" id="giving-h">Philanthropy</h2>
+          <p class="figure reveal">{philanthropy.headline.value}</p>
         </div>
         <div class="text-col">
-          <p>{philanthropy.headline.label[0].toUpperCase() + philanthropy.headline.label.slice(1)} for charity, <span class="term" style="color:var(--gold)">{philanthropy.headline.term}</span>. Big Digs every fall, Anchor Splash every spring.</p>
+          <p>{philanthropy.headline.label[0].toUpperCase() + philanthropy.headline.label.slice(1)} for charity, <span class="term" style="color:var(--gold)">{philanthropy.headline.term}</span>.</p>
           <p><a class="textlink" href="/chapter-life/#philanthropy">Our philanthropy</a></p>
         </div>
       </div>
@@ -121,7 +121,7 @@ const lately = keep(news.items as Record<string, string>[], ['date', 'title']).s
     <div class="wrap">
       <div class="grid-12" style="margin-bottom:2rem;align-items:end">
         <h2 class="h2" id="ig" style="grid-column: 1 / span 7">Around the Lodge</h2>
-        <p class="muted" style="grid-column: 8 / span 5;margin:0">Rush dates, intramural wins and chapter news go up on Instagram first.</p>
+        <p class="muted" style="grid-column: 8 / span 5;margin:0">Rush schedules and chapter news are posted on Instagram.</p>
       </div>
       <InstagramFeed />
     </div>

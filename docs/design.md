@@ -23,6 +23,8 @@ Contents
 
 - **Every page of saepurdue.com.** The live site blocks automated downloads from this build environment, so I read each page through a web reader and checked it against a page-by-page transcript that was captured on 2026-12-13 (it lived at the repo root as `design.md` and is folded into the appendix here). Pages I re-read on 2026-12-17: home, Chapter Officers, Recruitment Information, The Lion's Tale, The Phi Alpha Explorer, House Corporation Board, Alumni Events. Nothing had changed except one item the transcript missed: Recruitment Information links **two** brochures, `Rush-Brochure-Fall-2024.pdf` (text link) and `RushBrochure_Fall2026_600.pdf` (image link). Both are now in the inventory.
 - **Every file in `/assets`** (four files, section 3).
+- **Purdue reporting pages**, read on 2026-12-17: Purdue's anonymous hotline (https://www.purdue.edu/hotline/) and Fraternity, Sorority and Cooperative Life's health and safety resources page (https://www.purdue.edu/fscl/resources/risk-management.php). These are the "Purdue's own reporting" routes the Parents page links to.
+- **The old rush sign-up link** (ChapterBuilder form 16096, https://app.chapterbuilder.com/forms/16096/view/) could not be checked from here: the page needs JavaScript and shows nothing to a reader. It stays out of the live site until the chapter confirms it is still the form they use (decision recorded in the handoff).
 - **SAE national.** Minerva's Shield, SAE's health and safety rules (https://saeusf.com/images/education/SAE---Minervas-Shield-compressed.pdf, also https://issuu.com/sigmaalphaepsilon/docs/minerva_s_shield_2018); SAE's Campus Partners page (https://www.sae.net/?p=67); SAE Brand Guidelines 2023 (https://issuu.com/sigmaalphaepsilon/docs/brand_guidelines_2023). The brand guidelines are an Issuu flipbook whose text could not be read here, so exact Pantone values, approved fonts and logo clear-space rules are an open item for nationals.
 
 ## 2. SAE rules and what they mean for this site
@@ -234,7 +236,7 @@ content/
 | `/` hero line "Welcome to SAE Purdue, the leader at Purdue." | Home hero | Retired (banned "Welcome" hero); new line uses the 1893 fact. |
 | `/` "SAE offers you…" list | Recruitment why-join, Home teaser | Rewritten around specific facts; every item covered. |
 | `/` and `/recruitment-information/` video | Recruitment contact block | Same StreamHoster video, click to load. |
-| `/` register link (ChapterBuilder) and QR | `forms.json` interest form | Kept as the live sign-up link until a new form is set. |
+| `/` register link (ChapterBuilder) and QR | `forms.json` interest form | The link is kept in `forms.json` notes but not shown: it could not be checked from here, and the QR code was flagged stale. The page offers the recruitment email until the chapter confirms or replaces the form. |
 | `/` and `/recruitment-information/` "Summer recruiting via Zoom… Saturday, August 22" | `season.json` | Stale; replaced by placeholders for the next rush dates. |
 | Brochures (Fall 2026 PDF, Fall 2024 PDF) | Recruitment contact block | Shown only once the PDF is in the repo (`public/files/`). |
 | `/` About, Today, Alumni, Scholarship blurbs | About, Chapter Life, Alumni, Academics intros | Facts kept, copy tightened. |

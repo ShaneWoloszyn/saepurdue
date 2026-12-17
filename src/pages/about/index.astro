@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Masthead from '../../components/Masthead.astro';
-import { ok, keep, mustAsset, asset } from '../../lib/content';
+import { ok, keep, mustAsset, asset, yearsSinceFounding } from '../../lib/content';
+import stats from '../../../content/stats.json';
 import pages from '../../../content/pages.json';
 import history from '../../../content/history.json';
 import officersData from '../../../content/officers.json';
@@ -10,6 +11,7 @@ import brothersData from '../../../content/brothers.json';
 import awards from '../../../content/awards.json';
 
 const p = pages.about;
+const membership = keep(stats.membership as Record<string, string>[], ['value', 'label', 'term']);
 const painting = mustAsset('photos/roger-heuck-painting.jpg');
 const showBoard = officersData.visible === true && ok(officersData.term);
 const officers = showBoard ? keep(officersData.officers as Record<string, string>[], ['position', 'name']) : [];
@@ -36,6 +38,12 @@ const jumps = [
       <div class="body stack">
         <h2 class="h2" id="who">Who we are</h2>
         {p.whoWeAre.filter(ok).map((t) => <p>{t}</p>)}
+        <p>Indiana Beta has been at Purdue for {yearsSinceFounding()} years.</p>
+        {membership.length > 0 && (
+          <ul class="numerals" style="list-style:none;margin-top:1.5rem">
+            {membership.map((n) => <li class="item"><p class="numeral tnum">{n.value}</p><p class="label">{n.label} <span class="term">· {n.term}</span></p></li>)}
+          </ul>
+        )}
       </div>
     </div>
   </section>
@@ -62,7 +70,7 @@ const jumps = [
         <blockquote style="margin:0;font-family:var(--display);font-size:var(--step-lead);line-height:1.6;font-style:italic">
           <p>{history.creed.text}</p>
         </blockquote>
-        <figcaption style="color:#d8cde3">{history.creed.author}</figcaption>
+        {ok(history.creed.author) && <figcaption style="color:#d8cde3">{history.creed.author}</figcaption>}
       </figure>
     </div>
   </section>
@@ -76,7 +84,7 @@ const jumps = [
         </div>
         <ul class="roster">
           {officers.map((o, i) => {
-            const img = ok(o.photo) ? asset(o.photo) : undefined;
+            const img = ok(o.photo) ? asset(o.photo.includes('/') ? o.photo : `officers/${o.photo}`) : undefined;
             return (
               <li class={`tile${i === 0 ? ' lead-tile' : ''}`}>
                 <div class="ph">{img ? <Image src={img} alt={`${o.name}, ${o.position}`} widths={[240, 400, 640]} sizes={i === 0 ? '(min-width:900px) 25vw, 100vw' : '(min-width:900px) 25vw, 50vw'} loading="lazy" /> : <span aria-hidden="true">{initials(o.name)}</span>}</div>

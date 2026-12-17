@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
 import Gallery from '../components/Gallery.astro';
 import InstagramFeed from '../components/InstagramFeed.astro';
-import { ok, keep, site, formatDate } from '../lib/content';
+import { ok, keep, site, formatDate, isoDate } from '../lib/content';
+import { upcoming } from '../lib/events';
+import EventRow from '../components/EventRow.astro';
 import { galleryReady } from '../lib/gallery';
 import pages from '../../content/pages.json';
 import ph from '../../content/philanthropy.json';
@@ -11,7 +13,8 @@ import ath from '../../content/athletics.json';
 import campus from '../../content/campus.json';
 import news from '../../content/news.json';
 
-const items = keep(news.items as Record<string, string>[], ['date', 'title']);
+const items = keep(news.items as Record<string, string>[], ['date', 'title']).filter((n) => isoDate(n.date));
+const phEvents = upcoming('philanthropy');
 const seasons = ath.seasons.filter((s) => s.scoreboard.length || s.lines.length);
 const jumps = [['philanthropy', 'Philanthropy'], ['athletics', 'Athletics'], ['campus', 'Campus'], ...(items.length ? [['news', 'News']] : []), ['photos', 'Photos']];
 ---
@@ -39,6 +42,12 @@ const jumps = [['philanthropy', 'Philanthropy'], ['athletics', 'Athletics'], ['c
             <li><h3>{e.name} <span class="term">· {e.season}</span></h3><p>{e.text}{e.name.startsWith('Paddy Murphy') && <> Contact: <a href={`mailto:${site.emails.paddyMurphy}`}>{site.emails.paddyMurphy}</a></>}</p></li>
           ))}
         </ol>
+        {phEvents.length > 0 && (
+          <div data-empty-hide>
+            <h3 class="h3" style="margin-top:3rem">Coming up</h3>
+            <ul class="ledger" style="margin-top:1rem">{phEvents.map((e) => <EventRow e={e} />)}</ul>
+          </div>
+        )}
         <h3 class="h3" style="margin-top:3rem">The record</h3>
         <ul class="ledger" style="margin-top:1rem">
           {ph.record.filter((x) => ok(x.text)).map((x) => <li><span class="when">{x.term}</span><p class="what">{x.text}</p></li>)}
@@ -66,7 +75,7 @@ const jumps = [['philanthropy', 'Philanthropy'], ['athletics', 'Athletics'], ['c
       ))}
       {ath.brochure.lines.length > 0 && (
         <div style="margin-top:3rem">
-          <h3 class="h3">Titles in recent years</h3>
+          <h3 class="h3">Titles listed in the 2024 recruitment brochure</h3>
           <ul class="checks" style="margin-top:1rem;max-width:60ch">{ath.brochure.lines.map((l) => <li>{l}</li>)}</ul>
           <p class="small" style="color:#d8cde3;margin-top:1rem">From the chapter's {ath.brochure.source}.</p>
         </div>
@@ -79,8 +88,8 @@ const jumps = [['philanthropy', 'Philanthropy'], ['athletics', 'Athletics'], ['c
       <div style="grid-column: 1 / span 5" class="stack">
         <h2 class="h2" id="campus-h">Campus involvement</h2>
         <p>{campus.intro}</p>
-        <ul class="checks">{campus.highlights.map((h) => <li>{h}</li>)}</ul>
-        {ok(campus.brochure.text) && <p class="small muted">{campus.brochure.text} (From the chapter's {campus.brochure.source}.)</p>}
+        <ul class="checks">{campus.highlights.filter(ok).map((h) => <li>{h}</li>)}</ul>
+        {ok(campus.brochure.text) && <p class="small muted">{campus.brochure.text}</p>}
       </div>
       <div style="grid-column: 7 / span 6" class="accordion">
         {campus.groups.map((g) => (

@@ -1,12 +1,30 @@
 {
   "_help": "History, shown on About (timeline) and /about/history/ (full text). Paragraphs are plain text.",
   "timeline": [
-    { "year": "1856", "text": "Sigma Alpha Epsilon is founded on March 9 at the University of Alabama." },
-    { "year": "1883", "text": "SAE's first northern chapter opens at Pennsylvania College, now Gettysburg." },
-    { "year": "1893", "text": "Indiana Beta is founded at Purdue on May 18. On June 2, six men wear the royal purple and old gold to class." },
-    { "year": "1930", "text": "The Levere Memorial Temple, SAE's national headquarters in Evanston, Illinois, is dedicated." },
-    { "year": "1935", "text": "SAE holds its first Leadership School." },
-    { "year": "2010–13", "text": "Indiana Beta wins Purdue Greek Week four years running." }
+    {
+      "year": "1856",
+      "text": "Sigma Alpha Epsilon is founded on March 9 at the University of Alabama."
+    },
+    {
+      "year": "1883",
+      "text": "SAE's first northern chapter opens at Pennsylvania College, now Gettysburg."
+    },
+    {
+      "year": "1893",
+      "text": "Indiana Beta is founded at Purdue on May 18. On June 2, six men wear the royal purple and old gold to class."
+    },
+    {
+      "year": "1930",
+      "text": "The Levere Memorial Temple, SAE's national headquarters in Evanston, Illinois, is dedicated."
+    },
+    {
+      "year": "1935",
+      "text": "SAE holds its first Leadership School."
+    },
+    {
+      "year": "2010–13",
+      "text": "Indiana Beta wins Purdue Greek Week four years running."
+    }
   ],
   "national": {
     "title": "History of Sigma Alpha Epsilon",
@@ -19,9 +37,8 @@
       "Soon after, 16 year old Harry Bunting entered Southwestern Presbyterian University in Clarksville, Tennessee, now known as Rhodes College in Memphis, Tennessee. He was initiated into the Tennessee Zeta Chapter, which had previously initiated two of his brothers. In just eight years, Harry Bunting and his younger brother, George, emboldened Sigma Alpha Epsilon chapters to increase their membership. They wrote encouraging articles in the fraternity's quarterly journal, The Record, promoting better chapter standards. Above all, they gave new life to old chapters in the South (including the mother chapter at Alabama) and founded new ones in the North and West. The Buntings were responsible for an explosion of growth, founding nearly 50 chapters of Sigma Alpha Epsilon. When Harry Bunting founded the Northwestern University chapter in 1894, he initiated William Collin \"Billy\" Levere as a charter member. Bunting passed the torch of leadership to Levere, and for the next three decades, Levere's high spirits brought the fraternity to maturity.",
       "When Levere died on February 22, 1927, the fraternity's Supreme Council decided to name the new national headquarters building the Levere Memorial Temple. Construction of the Temple, an immense German Gothic structure located near Lake Michigan and across from the Northwestern University campus, was started in 1929, and the building was dedicated in the winter of 1930.",
       "When the Supreme Council met regularly in the early 1930s at the Temple, educator John O. Moseley, the fraternity's national president, lamented, \"We have in the Temple a magnificent school-house. Why can we not have a school?\" Accordingly, the economic depression notwithstanding, the fraternity's first Leadership School was held under the direction of Moseley in the summer of 1935. In the last years of Moseley's life, he served the fraternity as its executive secretary, capping an academic career that included two college presidencies.",
-      "Today, Sigma Alpha Epsilon has initiated more than 325,000 men since our founding in 1856, making us the largest fraternity in the nation."
-    ],
-    "note": "The 325,000 figure is from the old site. [TODO: confirm the current initiated count with sae.net; the 2024 brochure says more than 370,000]"
+      "[TODO: current number of men SAE has initiated since 1856. The old site said more than 325,000, 'making us the largest fraternity in the nation'; the 2024 brochure says more than 370,000. Confirm with sae.net, then write: Today, Sigma Alpha Epsilon has initiated more than N men since its founding in 1856.]"
+    ]
   },
   "chapter": {
     "title": "History of SAE Purdue",
@@ -35,7 +52,7 @@
   },
   "creed": {
     "title": "The True Gentleman",
-    "author": "John Walter Wayland",
+    "author": "",
     "text": "The True Gentleman is the man whose conduct proceeds from good will and an acute sense of propriety, and whose self-control is equal to all emergencies; who does not make the poor man conscious of his poverty, the obscure man of his obscurity, or any man of his inferiority or deformity; who is himself humbled if necessity compels him to humble another; who does not flatter wealth, cringe before power, or boast of his own possessions or achievements; who speaks with frankness but always with sincerity and sympathy; whose deed follows his word; who thinks of the rights and feelings of others, rather than his own; and who appears well in any company, a man with whom honor is sacred and virtue safe."
   }
 }

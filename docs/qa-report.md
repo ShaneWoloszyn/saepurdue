@@ -26,7 +26,7 @@ This build environment has no web browser, and its network rules block downloadi
 | 2 | Honors tab buttons had no `type`. | Added `type="button"`. |
 | 3 | Links to `/academics/honors/#gpa` etc. landed on the first tab, hiding the list the link pointed to. | Tabs now open the panel named in the address, and follow hash changes. |
 | 4 | Forms placed inside dark sections (the newsletter form under The Lion's Tale) would have inherited light text on a white form. | Forms always use dark text; links inside them use purple. |
-| 5 | 390px: logo, "Join SAE" button and Menu button needed ~354px of a ~349px row. | Tighter header spacing and button padding (now ~328px). Below 380px the header button hides; the same action is first in the menu and in the hero. |
+| 5 | 390px: logo, "Join SAE" button and Menu button needed ~354px of a ~349px row. | Tighter header spacing and button padding (now ~328px). Below 380px the header button hides; the same action is at the bottom of the menu and in the hero. |
 | 6 | 600–760px: the intramural scoreboard's "90-72-2" was wider than its cell. | Smaller fluid size for scoreboard figures, and they may wrap. |
 | 7 | ~950px and 1280px: the giant "$21,690" figure could run past its column. | Largest numeral size reduced (`--numeral-xl` max 10rem, slower growth). |
 | 8 | Desktop home hero: the headline was pulled 4rem over the photo, putting dark text on an uneven photo background. | Removed the overlap; the headline stays on paper. |
@@ -36,6 +36,24 @@ This build environment has no web browser, and its network rules block downloadi
 | 12 | Purdue's hotline page is a general anonymous misconduct hotline, and the FSCL risk page is health and safety resources. | Link text now says exactly that. |
 | 13 | Telephone numbers could break across lines. | `white-space: nowrap` on phone links. |
 | 14 | The 404 page was listed in the sitemap. | Excluded (with /thanks/). |
+
+### Found by the independent review, and fixed
+
+| # | Finding | Fix |
+|---|---|---|
+| 15 | Mobile home hero text sat over the unshaded part of the photo. | On phones the text now sits on deep purple below a shorter photo. |
+| 16 | Gold-ink labels and the purple focus ring were used on some dark areas (philanthropy band, Recruitment and 404 heroes, mobile home hero, footer), about 2.1–2.3:1. | Every dark area now uses gold labels and a gold focus ring. |
+| 17 | Some links on dark heroes (404 page) inherited purple. | Dark heroes and bands use the dark-area link colour. |
+| 18 | News items and events with a badly written date could break the build; events ignored `endDate`; philanthropy events never showed; event links were ignored. | Dates are checked; multi-day events stay up until `endDate`; philanthropy events show on Chapter Life; event links show everywhere. |
+| 19 | Rush dates that had passed still showed until the term ended, and a dates section could be left empty after its rows expired in the browser. | Past rush events drop at build time; a section with no rows left is removed in the browser. |
+| 20 | Notes about the old site showed on live pages (season and semester labels, Past officers, 404). | Reworded; the build now fails on any mention of the old site or the migration. |
+| 21 | Claims with no source in the design doc (Indiana law, "True Gentleman Experience", SAE's office phone, the creed's author, two Purdue report links and others). | Removed, or the source added to the design doc. |
+| 22 | Brochure facts read as current; undated old counts (325,000 initiates, 135+ clubs). | Brochure facts say "2024 recruitment brochure"; undated counts hidden as placeholders. |
+| 23 | "Pledging $5,000" on the donor list. | "Committing"; the build fails on "pledge" outside a no-pledging statement. |
+| 24 | Membership figures and the Fall 2018 flipbook were missing. | Shown on About (with terms) and Alumni. |
+| 25 | Old PDF redirects used patterns Netlify may not support, and a catch-all sent every old file to Home. | One exact redirect per old file. |
+| 26 | Footer links were 40px tall. | 44px. |
+| 27 | Banner could show without link text; 404 left out two main pages; philanthropy band had no heading; officer photo folder didn't match the docs; Node version mismatch. | All fixed. |
 
 ## Contrast
 
@@ -50,7 +68,9 @@ This build environment has no web browser, and its network rules block downloadi
 | Ink on gold button | 10.4 |
 | White on purple button | 7.0 |
 | Footer small print on deep purple | 10.3 |
-| Hero text on the photo scrim (mobile) | about 11 |
+| Home hero text on mobile (now on deep purple below the photo, not over it) | 15.3 |
+| Gold labels (eyebrows) on every dark area: footer, bands, Recruitment and 404 heroes, mobile home hero | 10.0 |
+| Focus ring: purple on light areas / gold on dark areas | 6.2 / 10.0 (non-text, needs 3) |
 | Form field borders on white | 3.5 (non-text, needs 3) |
 
 The large outlined "1893" and "404" numerals are decorative and hidden from screen readers.

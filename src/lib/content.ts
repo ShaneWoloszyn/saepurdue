@@ -36,7 +36,7 @@ const TZ = 'America/Indiana/Indianapolis';
 export function todayISO(now = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
-const isoDate = (s: unknown) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+export const isoDate = (s: unknown) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
 export function inWindow(w: { start?: string; end?: string }, today = todayISO()): boolean {
   return isoDate(w.start) && isoDate(w.end) && w.start! <= today && today <= w.end!;
 }
@@ -44,6 +44,7 @@ export function notPast(end: unknown, today = todayISO()): boolean {
   return isoDate(end) && today <= (end as string);
 }
 export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', year: 'numeric' }): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
   const [y, m, d] = iso.split('-').map(Number);
   return new Intl.DateTimeFormat('en-US', { ...opts, timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
 }
@@ -62,14 +63,14 @@ export function currentCta(today = todayISO()): Cta {
 export type Banner = { text: string; linkLabel: string; href: string; start: string; end: string };
 export function currentBanner(today = todayISO()): Banner | undefined {
   return (season.rushBanners as Banner[])
-    .filter((b) => filled(b, ['text', 'href', 'start', 'end']))
+    .filter((b) => filled(b, ['text', 'linkLabel', 'href', 'start', 'end']))
     .find((b) => inWindow(b, today));
 }
 
 export function rushDates(today = todayISO()) {
   const r = season.rushDates;
   if (!ok(r.term) || !notPast(r.end, today)) return undefined;
-  const events = keep(r.events as Record<string, string>[], ['date', 'title']).filter((e) => isoDate(e.date));
+  const events = keep(r.events as Record<string, string>[], ['date', 'title']).filter((e) => isoDate(e.date) && notPast(ok(e.endDate) ? e.endDate : e.date, today));
   return events.length ? { term: r.term, events } : undefined;
 }
 

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
 import ContactCard from '../components/ContactCard.astro';
 import { ok, keep, site, mustAsset, formatDate } from '../lib/content';
+import EventRow from '../components/EventRow.astro';
 import { upcoming } from '../lib/events';
 import pages from '../../content/pages.json';
 import contacts from '../../content/contacts.json';
@@ -49,7 +50,7 @@ const events = upcoming('parents');
       <div class="grid" style="grid-column: 6 / span 7;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))">
         {people.map((c) => <ContactCard role={c.role} name={c.name} email={c.email} phone={c.publishPhone && ok(c.phone) ? c.phone : undefined} />)}
         <ContactCard role="Chapter email" email={site.emails.alumni} />
-        <ContactCard role="Sigma Alpha Epsilon national office" phone={site.national.phone} phoneHref={`tel:${site.national.phoneDigits}`} note="Evanston, Illinois" />
+        
       </div>
     </div>
   </section>
@@ -67,26 +68,13 @@ const events = upcoming('parents');
     </div>
   </section>
 
-  <section class="section" aria-labelledby="check-h">
-    <div class="wrap grid-12">
-      <div style="grid-column: 1 / span 5" class="stack">
-        <h2 class="h2" id="check-h">{p.purdue.title}</h2>
-        <p>{p.purdue.text}</p>
-      </div>
-      <ul class="action-list" style="grid-column: 7 / span 6;display:block">
-        <li><a href={site.purdue.fsclReports} rel="noopener">Chapter reports<span class="sub">Purdue Fraternity, Sorority and Cooperative Life</span></a></li>
-        <li><a href={site.purdue.conductStatus} rel="noopener">Conduct status<span class="sub">Purdue Office of the Dean of Students</span></a></li>
-      </ul>
-    </div>
-  </section>
-
   {(ok(p.parentsWeekend.text) || events.length > 0) && (
-    <section class="section rule-top" aria-labelledby="pw-h">
+    <section class="section rule-top" aria-labelledby="pw-h" data-empty-hide={ok(p.parentsWeekend.text) ? undefined : true}>
       <div class="wrap grid-12">
         <h2 class="h2" id="pw-h" style="grid-column: 1 / span 5">{p.parentsWeekend.title}</h2>
         <div class="stack" style="grid-column: 7 / span 6">
           {ok(p.parentsWeekend.text) && <p>{p.parentsWeekend.text}</p>}
-          {events.length > 0 && <ul class="ledger">{events.map((e) => <li data-expires={e.date}><span class="when">{formatDate(e.date, { month: 'short', day: 'numeric' })}</span><p class="what">{e.title}<span class="who">{[ok(e.time) ? e.time : '', ok(e.place) ? e.place : ''].filter(Boolean).join(' · ')}</span></p></li>)}</ul>}
+          {events.length > 0 && <ul class="ledger">{events.map((e) => <EventRow e={e} />)}</ul>}
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
 {
-  "_help": "Short dated highlights shown on Home and Chapter Life, newest first. Example: { \"date\": \"2027-02-10\", \"headline\": \"Floor hockey wins the IM title\", \"link\": \"\" }. The sections stay hidden while this list is empty.",
+  "_help": "Short dated highlights shown on Home and Chapter Life, newest first. Example: { \"date\": \"2027-02-10\", \"title\": \"Floor hockey wins the IM title\", \"text\": \"\", \"href\": \"\" }. date must be written YYYY-MM-DD. The sections stay hidden while this list is empty.",
   "items": []
 }

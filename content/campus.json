@@ -1,10 +1,10 @@
 {
   "_help": "Campus involvement section of Chapter Life. Add new names at the TOP of each group.",
-  "intro": "Brothers are involved in 135+ clubs and organizations at Purdue. We push each other to take what we learn at the Lodge and put it to work across campus.",
+  "intro": "We push each other to take what we learn at the Lodge and put it to work across campus.",
   "highlights": [
     "Purdue Greek Week winners in 2010, 2011, 2012 and 2013",
     "Purdue Career Greek Week winners in 2014",
-    "Brothers involved in 135+ clubs and organizations"
+    "[TODO: current count. The old site said: Brothers are involved with 135+ clubs and organizations at Purdue University]"
   ],
   "groups": [
     {
@@ -50,6 +50,6 @@
   ],
   "brochure": {
     "source": "2024 recruitment brochure",
-    "text": "Brothers lead in IFC, Homecoming Court, Gimlet, Mortar Board, the SAE Leadership School, Big Brothers Big Sisters, Purdue Dance Marathon, Ski & Snowboard Club and College Mentors for Kids, and come from 20+ states and several countries."
+    "text": "The chapter's 2024 recruitment brochure lists brothers in Interfraternity Council leadership, Homecoming Court, Gimlet, Mortar Board, the ΣΑΕ Leadership School, Big Brothers Big Sisters, Purdue Dance Marathon, Ski & Snowboard Club and College Mentors for Kids, and says brothers come from 20+ states and several foreign countries."
   }
 }

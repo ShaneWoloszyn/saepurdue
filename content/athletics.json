@@ -1,6 +1,6 @@
 {
   "_help": "Athletics section of Chapter Life. Add each new intramural season at the TOP of 'seasons'.",
-  "intro": "Indiana Beta has a long record as one of the strongest intramural chapters at Purdue, and most brothers play. Here's what the record shows.",
+  "intro": "Indiana Beta has a long record as one of the strongest intramural chapters at Purdue. Here's what the record shows.",
   "seasons": [
     {
       "season": "Spring 2017",
@@ -28,7 +28,7 @@
     },
     {
       "season": "",
-      "seasonNote": "Season not recorded on the old site",
+      "seasonNote": "Season not recorded",
       "scoreboard": [
         {
           "value": "26",
@@ -48,7 +48,7 @@
     },
     {
       "season": "",
-      "seasonNote": "Season not recorded on the old site",
+      "seasonNote": "Season not recorded",
       "scoreboard": [
         {
           "value": "25",
