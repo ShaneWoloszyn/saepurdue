@@ -1,0 +1,101 @@
+{
+  "_help": "Short copy for About, Academics, Chapter Life, Alumni and Parents. Any text containing [TODO] is hidden on the site.",
+  "about": {
+    "title": "About Indiana Beta",
+    "lead": "Sigma Alpha Epsilon's chapter at Purdue, founded May 18, 1893.",
+    "whoWeAre": [
+      "Indiana Beta is Sigma Alpha Epsilon's chapter at Purdue. We started with six men in 1893 and have initiated more than 1,400 since. Today's chapter lives in the Lodge at 406 Littleton St.",
+      "We measure ourselves by The True Gentleman, SAE's creed, and by things you can check: chapter GPA, philanthropy dollars, intramural titles, and brothers leading across campus."
+    ],
+    "paintingAlt": "Oil painting of the SAE Lodge in autumn, with orange trees and a wide green lawn",
+    "paintingCaption": "The Lodge, painted by Roger Heuck '62"
+  },
+  "academics": {
+    "title": "Academics",
+    "lead": "SAE Purdue puts the academic success of its brothers first.",
+    "programs": "[TODO: study hours, tutoring, academic mentors: 2–3 sentences]",
+    "scholarships": {
+      "title": "Chapter scholarships",
+      "text": "Each year we award over $10,000 in local chapter scholarships, presented at the Founders' Day Gala. They reward the highest-achieving brothers, and also those who improve the most and who stand out for their involvement on campus.",
+      "categories": [
+        "Highest GPA, by class",
+        "Most improved GPA, by class",
+        "4.0 Award",
+        "Devoted Scholar Award"
+      ],
+      "contactText": "Questions about scholarships or academic programs? Email the scholarship chairman."
+    }
+  },
+  "chapterLife": {
+    "title": "Chapter life",
+    "lead": "What a semester at the Lodge looks like: service, intramurals, and brothers involved all over campus."
+  },
+  "alumni": {
+    "title": "Alumni",
+    "lead": "Stay in touch with more than 1,400 Indiana Beta men.",
+    "explorer": {
+      "title": "The Phi Alpha Explorer",
+      "text": "The Phi Alpha Explorer is a search tool for Indiana Beta alumni and actives. Search by first or last name to reconnect with any of the chapter's 1,400+ members, or search by initiation class year. It also works as a networking tool: find brothers in a similar profession or the same part of the country.",
+      "url": "[TODO: exact Phi Alpha Explorer link for Indiana Beta (copy it from the old site's 'Click Here To Use Phi Alpha Explorer' button)]",
+      "noLinkText": "Email alumni@saepurdue.com and we'll send you the link."
+    },
+    "events": {
+      "title": "Homecoming and alumni events",
+      "empty": "No alumni events are scheduled right now. Follow @saepurdue on Instagram for chapter news.",
+      "founders": "Every year the chapter's Founders' Day Gala recognizes brothers' academic achievements, and all alumni are welcome to attend."
+    },
+    "give": {
+      "title": "Give back",
+      "text": "SAE Purdue's success is largely thanks to alumni support. Donations help fund house improvements and maintenance and keep our chapter strong. Every gift, no matter the size, makes a difference.",
+      "thanks": "We sincerely thank all of our brothers and friends who have supported, and continue to support, our annual giving campaign. Questions or concerns: alumni@saepurdue.com."
+    },
+    "houseCorp": {
+      "title": "House Corporation Board",
+      "text": "Alumni volunteers who serve on the chapter's House Corporation Board."
+    },
+    "donors": {
+      "title": "Donor list",
+      "intro": "Our sincerest thank-you goes to the following generous donors whose commitment to A Tradition of Excellence: The Campaign for Indiana Beta is making a difference. Your generosity demonstrates a sense of gratitude for your personal experience. All supporters of the project committing $5,000 and above will be recognized on a prominently displayed plaque in our renovated chapter house, once the campaign is complete.",
+      "corrections": "We apologize if there's an error in recording your gift or your name. Please email alumni@saepurdue.com to make any corrections. Thank you for your support!"
+    }
+  },
+  "parents": {
+    "title": "For parents",
+    "lead": "What SAE expects of its members, how we keep them safe, and who to call.",
+    "safety": {
+      "title": "Safety and risk management",
+      "points": [
+        {
+          "title": "No pledging",
+          "text": "SAE has no pledge period. A student who accepts a bid is initiated within 96 hours as a full member."
+        },
+        {
+          "title": "Zero tolerance for hazing",
+          "text": "Hazing breaks SAE's rules. SAE defines it broadly: anything that embarrasses, harasses, ridicules or risks harm to someone, whether or not they agree to it."
+        },
+        {
+          "title": "Alcohol-free recruitment",
+          "text": "Every recruitment event, and the whole time between bid and initiation, must be alcohol-free under SAE's rules."
+        },
+        {
+          "title": "Written health and safety rules",
+          "text": "The chapter follows Minerva's Shield, SAE's national health and safety rules, and has a Health and Safety Director on its executive board."
+        }
+      ]
+    },
+    "report": {
+      "title": "If something is wrong",
+      "text": "Anyone can report hazing or a safety concern, anonymously if they want."
+    },
+    "housing": {
+      "title": "The Lodge",
+      "text": "Brothers live in the Lodge at 406 Littleton St., a renovated, fully air-conditioned house on more than three acres. More than 80 brothers lived in during Fall 2021.",
+      "source": "House details from the chapter's 2024 recruitment brochure; the Fall 2021 figure is from the chapter's membership page."
+    },
+    "parentsWeekend": {
+      "title": "Parents' weekend",
+      "text": "[TODO: date and plans for parents' weekend]"
+    },
+    "contactsTitle": "Who to call"
+  }
+}

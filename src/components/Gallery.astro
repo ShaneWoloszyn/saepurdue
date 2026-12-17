@@ -1,0 +1,28 @@
+---
+// Chapter photo gallery with a lightbox. Shows only when content/gallery.json has at least 4 usable photos.
+import { Image, getImage } from 'astro:assets';
+import { ok, asset } from '../lib/content';
+import gallery from '../../content/gallery.json';
+const list = gallery.photos.map((p) => ({ ...p, img: asset(p.file) })).filter((p) => p.img && ok(p.alt));
+const show = list.length >= 4;
+const items = show
+  ? await Promise.all(list.map(async (p) => ({ ...p, full: (await getImage({ src: p.img!, width: 1600, format: 'webp' })).src })))
+  : [];
+---
+{show && (
+  <>
+    <ul class="gallery" style="list-style:none">
+      {items.map((p, i) => (
+        <li class={i % 5 === 0 ? 'wide' : ''}>
+          <button type="button" data-lightbox data-full={p.full} data-alt={p.alt} data-caption={ok(p.caption) ? p.caption : ''} aria-label={`Open photo: ${p.alt}`}>
+            <Image src={p.img!} alt="" widths={[360, 540, 800]} sizes={i % 5 === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw'} loading="lazy" />
+          </button>
+        </li>
+      ))}
+    </ul>
+    <dialog class="lightbox" aria-label="Photo">
+      <img src="" alt="" />
+      <div class="bar"><p data-cap style="margin:0"></p><button type="button" data-close>Close</button></div>
+    </dialog>
+  </>
+)}

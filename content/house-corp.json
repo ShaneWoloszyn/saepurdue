@@ -1,0 +1,59 @@
+{
+  "_help": "House Corporation Board, shown on the Alumni page. Names and roles only; personal emails are not published. Board members are reached through the contact email.",
+  "asOf": "December 2026",
+  "contact": "alumni@saepurdue.com",
+  "members": [
+    {
+      "name": "Fred Richter '60",
+      "role": "President"
+    },
+    {
+      "name": "Wayne McIntyre '64",
+      "role": "Vice President"
+    },
+    {
+      "name": "Charles Ashing '59",
+      "role": ""
+    },
+    {
+      "name": "Tom Hanshaw '60",
+      "role": ""
+    },
+    {
+      "name": "Jim Helm '60",
+      "role": ""
+    },
+    {
+      "name": "Roger Heuck '62",
+      "role": ""
+    },
+    {
+      "name": "Bill Vinovich '62",
+      "role": ""
+    },
+    {
+      "name": "Bob Parrin '72",
+      "role": "Treasurer/Recorder"
+    },
+    {
+      "name": "Norm Blake '64",
+      "role": ""
+    },
+    {
+      "name": "Kevin Dolan '91",
+      "role": ""
+    },
+    {
+      "name": "Mike Alexander '05",
+      "role": ""
+    },
+    {
+      "name": "Paul Copeland '08",
+      "role": ""
+    },
+    {
+      "name": "Andrew Vasquez '13",
+      "role": ""
+    }
+  ]
+}

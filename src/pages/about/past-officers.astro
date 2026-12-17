@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import { ok } from '../../lib/content';
+import past from '../../../content/past-officers.json';
+const boards = past.boards.filter((b) => b.officers.length);
+---
+<Base title="Past officers" description="Past executive councils of the Indiana Beta chapter of Sigma Alpha Epsilon at Purdue.">
+  <Masthead eyebrow="About" title="Past officers" lead="Indiana Beta executive councils, 2013 to 2016." />
+  <section class="section">
+    <div class="wrap">
+      <div class="columns-list" style="column-gap: var(--gutter)">
+        {boards.map((b) => (
+          <section aria-labelledby={`b-${b.year}-${b.term}`} style="break-inside:avoid;margin-bottom:2.5rem">
+            <h2 class="h3" id={`b-${b.year}-${b.term}`}>{ok(b.term) ? `${b.term} ${b.year}` : b.year}</h2>
+            <ul class="names" style="margin-top:0.75rem">
+              {b.officers.map((o) => <li>{o.names}<span class="meta">{o.position}</span></li>)}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <p><a class="textlink" href="/about/">Back to About</a></p>
+    </div>
+  </section>
+</Base>

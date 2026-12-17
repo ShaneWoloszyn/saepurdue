@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import FormEmbed from '../../components/FormEmbed.astro';
+import ContactCard from '../../components/ContactCard.astro';
+import { ok, keep, site, mustAsset, currentCta, rushDates, formatDate, publicFileExists, mailto } from '../../lib/content';
+import { upcoming } from '../../lib/events';
+import EventRow from '../../components/EventRow.astro';
+import r from '../../../content/recruitment.json';
+import contacts from '../../../content/contacts.json';
+
+const cutout = mustAsset('hero/lodge-cutout.webp');
+const stone = mustAsset('photos/lodge-stone.jpg');
+const cta = currentCta();
+const dates = rushDates();
+const events = upcoming('recruitment');
+const why = keep(r.whyJoin.items as Record<string, string>[], ['title', 'text']);
+const faq = r.faq.items.filter((f) => ok(f.q) && (('always' in f && f.always) || ok(f.a)));
+const chairs = keep(contacts.recruitment as Record<string, string>[], ['role', 'name', 'email']);
+const brochures = r.contact.brochures.filter((b) => ok(b.file) && publicFileExists(`files/${b.file}`));
+const video = ok(r.contact.video.embedUrl) && /^https:\/\//.test(r.contact.video.embedUrl) ? r.contact.video : undefined;
+---
+<Base title="Recruitment" description="Rush SAE at Purdue. Sign up for recruitment events, meet the brothers of Indiana Beta and get answers about hazing, bids and alcohol-free recruitment.">
+  <section class="on-dark cutout-hero hero-anim" aria-labelledby="rush-title">
+    <span class="year" aria-hidden="true">1893</span>
+    <div class="wrap copy">
+      <p class="eyebrow fade">Recruitment · Indiana Beta</p>
+      <h1 class="h-hero" id="rush-title"><span class="line"><span>{r.hero.title}</span></span></h1>
+      <p class="lead fade">{r.hero.lead}</p>
+      <p class="fade" style="margin-top:1.5rem"><a class="btn btn--gold" href="#sign-up">{cta.label === 'Join SAE' ? 'Sign up' : cta.label}<span class="arrow" aria-hidden="true">↓</span></a></p>
+    </div>
+    <div class="house wrap">
+      <Image src={cutout} alt={r.hero.imageAlt} widths={[480, 800, 1200, 1632]} sizes="(min-width: 1280px) 1200px, 100vw" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section" id="sign-up" aria-labelledby="signup-h">
+    <div class="wrap grid-12">
+      <div style="grid-column: 1 / span 5" class="stack">
+        <h2 class="h2" id="signup-h">{r.signUp.title}</h2>
+        <p>{r.signUp.text}</p>
+      </div>
+      <div style="grid-column: 7 / span 6">
+        <FormEmbed form="interest">
+          <div slot="fallback" class="form-block stack">
+            <p class="h3" style="margin:0">Email the recruitment chairman</p>
+            <p>Send your name, your graduation year and the best way to reach you, and we'll invite you to rush events.</p>
+            <p><a class="btn btn--purple" href={mailto(site.emails.recruitment)}>{site.emails.recruitment}</a></p>
+          </div>
+        </FormEmbed>
+      </div>
+    </div>
+  </section>
+
+  {(dates || events.length > 0) && (
+    <section class="section on-dark" id="dates" aria-labelledby="dates-h" data-empty-hide>
+      <div class="wrap grid-12">
+        <h2 class="h2" id="dates-h" style="grid-column: 1 / span 4">{dates ? `${dates.term} rush` : r.events.title}</h2>
+        <ul class="ledger" style="grid-column: 6 / span 7">
+          {dates?.events.map((e) => <EventRow e={e as any} long />)}
+          {events.map((e) => <EventRow e={e} long />)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section paper-2" aria-labelledby="why-h">
+    <div class="wrap split">
+      <div class="media reveal">
+        <Image src={stone} alt={r.whyJoin.imageAlt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" style="aspect-ratio:4/5" />
+      </div>
+      <div class="body" style="padding-top:0">
+        <h2 class="h2" id="why-h">{r.whyJoin.title}</h2>
+        <ol class="numbered">{why.map((w) => <li><h3>{w.title}</h3><p>{w.text}</p></li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid-12">
+      <h2 class="h2" id="faq-h" style="grid-column: 1 / span 4">{r.faq.title}</h2>
+      <div class="accordion" style="grid-column: 6 / span 7">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}</summary>
+            <div class="answer">
+              <p>{f.a}</p>
+              {'always' in f && f.always && (
+                <ul class="checks small">
+                  <li>SAE hazing hotline: <a href={`tel:${site.national.hazingHotlineDigits}`}>{site.national.hazingHotline}</a></li>
+                  <li><a href={site.national.incidentReport} rel="noopener">SAE incident report form</a></li>
+                  <li><a href={site.purdue.hotline} rel="noopener">Purdue's anonymous reporting hotline</a></li>
+                </ul>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule-top" id="contact" aria-labelledby="contact-h">
+    <div class="wrap grid-12">
+      <div style="grid-column: 1 / span 5" class="stack">
+        <h2 class="h2" id="contact-h">{r.contact.title}</h2>
+        <p>{r.contact.text}</p>
+        {chairs.map((c) => <ContactCard role={c.role} name={c.name} email={c.email} phone={c.publishPhone && ok(c.phone) ? c.phone : undefined} />)}
+        <ContactCard role="Recruitment" email={site.emails.recruitment} />
+        {brochures.length > 0 && (
+          <ul class="checks">{brochures.map((b) => <li><a href={`/files/${b.file}`}>{b.title} <span class="small muted">(PDF)</span></a></li>)}</ul>
+        )}
+      </div>
+      {video && (
+        <div style="grid-column: 7 / span 6">
+          <div class="video-shell">
+            <button type="button" data-video={video.embedUrl} data-title={video.title}>
+              <span class="play" aria-hidden="true"></span>
+              <span>Play video: {video.title}</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--tight paper-2" aria-labelledby="rec-h">
+    <div class="wrap grid-12" style="align-items:center">
+      <div style="grid-column: 1 / span 7">
+        <h2 class="h3" id="rec-h">{r.recommend.title}</h2>
+        <p style="margin:0.5rem 0 0">{r.recommend.text}</p>
+      </div>
+      <p style="grid-column: 9 / span 4;margin:0"><a class="btn btn--line" href="/recruitment/recommend/">{r.recommend.linkLabel}<span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+</Base>

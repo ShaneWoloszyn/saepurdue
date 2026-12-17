@@ -1,0 +1,10 @@
+{
+  "_help": "Links for current brothers. Only links with a real URL show. The Members page and its footer link stay hidden until at least one link is set. Never put passwords here.",
+  "links": [
+    { "label": "Pay dues", "url": "[TODO: dues payment link]" },
+    { "label": "Chapter bylaws", "url": "[TODO: bylaws link]" },
+    { "label": "Meeting minutes", "url": "[TODO: minutes folder link]" },
+    { "label": "Forms", "url": "[TODO: forms folder link]" },
+    { "label": "Chapter calendar", "url": "[TODO: calendar link]" }
+  ]
+}

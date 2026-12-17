@@ -1,0 +1,38 @@
+{
+  "_help": "Chapter-wide settings used in the header, footer and page titles. Anything written as [TODO: ...] is treated as missing and never shows on the site.",
+  "name": "Sigma Alpha Epsilon at Purdue",
+  "shortName": "ΣΑΕ Purdue",
+  "chapter": "Indiana Beta",
+  "founded": "1893-05-18",
+  "url": "https://saepurdue.com",
+  "address": {
+    "street": "406 Littleton St.",
+    "city": "West Lafayette",
+    "state": "IN",
+    "zip": "[TODO: ZIP code of the Lodge]"
+  },
+  "emails": {
+    "alumni": "alumni@saepurdue.com",
+    "recruitment": "recruitment@saepurdue.com",
+    "philanthropy": "philanthropy@saepurdue.com",
+    "paddyMurphy": "paddymurphy@saepurdue.com",
+    "scholarship": "[TODO: scholarship chair email, e.g. scholarship@saepurdue.com]"
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/saepurdue",
+    "facebook": "https://www.facebook.com/saepurdue",
+    "x": "https://x.com/saepurdue"
+  },
+  "national": {
+    "name": "Sigma Alpha Epsilon",
+    "url": "https://www.sae.net/",
+    "hazingHotline": "1-888-NOT-HAZE",
+    "hazingHotlineDigits": "+18886684293",
+    "incidentReport": "https://sae.guardianconduct.com/incident-reporting"
+  },
+  "purdue": {
+    "fscl": "https://www.purdue.edu/fscl/index.php",
+    "fsclRisk": "https://www.purdue.edu/fscl/resources/risk-management.php",
+    "hotline": "https://www.purdue.edu/hotline/"
+  }
+}

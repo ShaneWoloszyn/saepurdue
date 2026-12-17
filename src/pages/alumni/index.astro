@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import FormEmbed from '../../components/FormEmbed.astro';
+import { ok, site, giving, formLive, publicFileExists, formatDate, mailto } from '../../lib/content';
+import EventRow from '../../components/EventRow.astro';
+import { upcoming } from '../../lib/events';
+import pages from '../../../content/pages.json';
+import lions from '../../../content/lions-tale.json';
+import houseCorp from '../../../content/house-corp.json';
+
+const a = pages.alumni;
+const issues = lions.issues.filter((i) => ok(i.file) && publicFileExists(`files/lions-tale/${i.file}`));
+const [latest, ...older] = issues;
+const flipbooks = ((lions as { flipbooks?: { title: string; url: string }[] }).flipbooks ?? []).filter((f) => ok(f.title) && /^https:\/\//.test(f.url));
+const events = upcoming('alumni');
+const explorerUrl = ok(a.explorer.url) && /^https:\/\//.test(a.explorer.url) ? a.explorer.url : undefined;
+const mentorship = formLive('mentorship');
+const board = houseCorp.members.filter((m) => ok(m.name));
+const jumps = [['update', 'Update your info'], ['lions-tale', "The Lion's Tale"], ['explorer', 'Phi Alpha Explorer'], ['events', 'Events'], ...(mentorship ? [['mentor', 'Mentorship']] : []), ['give', 'Give'], ['house-corp', 'House Corporation']];
+---
+<Base title="Alumni" description="For Indiana Beta alumni: update your information, read The Lion's Tale, find brothers in the Phi Alpha Explorer, and give to SAE Purdue.">
+  <Masthead eyebrow="Indiana Beta" title={a.title} lead={a.lead}>
+    <a class="btn btn--gold" href={giving.causevoxUrl} rel="noopener">Give to SAE Purdue<span class="arrow" aria-hidden="true">→</span></a>
+  </Masthead>
+  <nav class="wrap" aria-label="On this page"><div class="jump">{jumps.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</div></nav>
+
+  <section class="section" id="update" aria-labelledby="update-h">
+    <div class="wrap grid-12">
+      <div style="grid-column: 1 / span 5" class="stack">
+        <h2 class="h2" id="update-h">Update your info</h2>
+        <p>Moved, changed jobs or switched email? Let us know so The Lion's Tale and chapter news reach you.</p>
+      </div>
+      <div style="grid-column: 7 / span 6">
+        <FormEmbed form="alumniUpdate">
+          <div slot="fallback" class="form-block stack">
+            <p>Email your name, class year and new contact details to the chapter.</p>
+            <p><a class="btn btn--purple" href={`${mailto(site.emails.alumni)}?subject=${encodeURIComponent('Alumni info update')}`}>{site.emails.alumni}</a></p>
+          </div>
+        </FormEmbed>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-dark" id="lions-tale" aria-labelledby="lt-h">
+    <div class="wrap grid-12">
+      <div style="grid-column: 1 / span 5" class="stack">
+        <p class="eyebrow">The chapter newsletter</p>
+        <h2 class="h2" id="lt-h">The Lion's Tale</h2>
+        {issues.length === 0 && <p>For a copy of an issue, email <a href={mailto(site.emails.alumni)}>{site.emails.alumni}</a>.</p>}
+        {flipbooks.map((f) => <p class="small">Read the <a href={f.url} rel="noopener">{f.title} issue as an online flipbook</a>.</p>)}
+        <FormEmbed form="newsletter" heading />
+      </div>
+      {latest && (
+        <div style="grid-column: 7 / span 6" class="issue-shelf">
+          <a class="latest" href={`/files/lions-tale/${latest.file}`}>
+            <span class="eyebrow">Latest issue</span>
+            <span class="h2" style="display:block;margin-top:1rem">{latest.title}</span>
+            <span class="small" style="display:block;margin-top:1rem">PDF</span>
+          </a>
+          {older.length > 0 && (
+            <>
+              <h3 class="h3" style="margin-top:2.5rem">Past issues</h3>
+              <ul class="columns-list footer-list" style="margin-top:0.75rem">
+                {older.map((i) => <li><a href={`/files/lions-tale/${i.file}`}>{i.title} <span class="sr-only">(PDF)</span></a></li>)}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section" id="explorer" aria-labelledby="ex-h">
+    <div class="wrap grid-12">
+      <h2 class="h2" id="ex-h" style="grid-column: 1 / span 5">{a.explorer.title}</h2>
+      <div class="stack" style="grid-column: 7 / span 6">
+        <p>{a.explorer.text}</p>
+        {explorerUrl
+          ? <p><a class="btn btn--purple" href={explorerUrl} rel="noopener">Open the Phi Alpha Explorer<span class="arrow" aria-hidden="true">→</span></a></p>
+          : <p><a href={mailto(site.emails.alumni)}>{a.explorer.noLinkText}</a></p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule-top" id="events" aria-labelledby="ev-h">
+    <div class="wrap grid-12">
+      <h2 class="h2" id="ev-h" style="grid-column: 1 / span 5">{a.events.title}</h2>
+      <div class="stack" style="grid-column: 7 / span 6">
+        {events.length > 0 ? (
+          <ul class="ledger">
+            {events.map((e) => <EventRow e={e} />)}
+          </ul>
+        ) : <p>{a.events.empty}</p>}
+        <p>{a.events.founders}</p>
+      </div>
+    </div>
+  </section>
+
+  {mentorship && (
+    <section class="section paper-2" id="mentor" aria-labelledby="mentor-h">
+      <div class="wrap grid-12">
+        <div style="grid-column: 1 / span 5" class="stack">
+          <h2 class="h2" id="mentor-h">Mentor a brother</h2>
+          <p>Help an undergraduate brother heading into your field.</p>
+        </div>
+        <div style="grid-column: 7 / span 6"><FormEmbed form="mentorship" /></div>
+      </div>
+    </section>
+  )}
+
+  <section class="on-dark band" id="give" aria-labelledby="give-h">
+    <div class="wrap grid-12">
+      <div class="figure-col stack">
+        <h2 class="h1" id="give-h" style="color:var(--paper)">{a.give.title}</h2>
+        <p class="lead" style="max-width:40ch">{a.give.text}</p>
+        <p><a class="btn btn--gold" href={giving.causevoxUrl} rel="noopener">Give on CauseVox<span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+      <div class="text-col stack">
+        <p style="font-size:var(--step-body)">{a.give.thanks}</p>
+        <p><a class="textlink" href="/alumni/donors/">See the donor list</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="house-corp" aria-labelledby="hc-h">
+    <div class="wrap grid-12">
+      <div style="grid-column: 1 / span 5" class="stack">
+        <h2 class="h2" id="hc-h">{a.houseCorp.title}</h2>
+        <p>{a.houseCorp.text}</p>
+        <p>To reach the board, email <a href={mailto(houseCorp.contact)}>{houseCorp.contact}</a>.</p>
+        {ok(houseCorp.asOf) && <p class="term">List last checked {houseCorp.asOf}</p>}
+      </div>
+      <ul class="names columns-list" style="grid-column: 7 / span 6">
+        {board.map((m) => <li>{m.name}{ok(m.role) && <span class="meta">{m.role}</span>}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import { ok } from '../../lib/content';
+import history from '../../../content/history.json';
+---
+<Base title="History" description="The history of Sigma Alpha Epsilon since 1856 and of Indiana Beta at Purdue since 1893.">
+  <Masthead eyebrow="About" title="History" lead="Sigma Alpha Epsilon since 1856, and Indiana Beta at Purdue since 1893." />
+  <section class="section" aria-labelledby="chapter">
+    <div class="wrap grid-12">
+      <h2 class="h2" id="chapter" style="grid-column: 1 / span 4">{history.chapter.title}</h2>
+      <div class="prose stack" style="grid-column: 6 / span 7">
+        {history.chapter.paragraphs.filter(ok).map((t) => <p>{t}</p>)}
+        <p class="small muted">{history.chapter.source}. {history.chapter.credit}.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section rule-top" aria-labelledby="national">
+    <div class="wrap grid-12">
+      <h2 class="h2" id="national" style="grid-column: 1 / span 4">{history.national.title}</h2>
+      <div class="prose stack" style="grid-column: 6 / span 7">
+        {history.national.paragraphs.filter(ok).map((t) => <p>{t}</p>)}
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight rule-top">
+    <div class="wrap"><p><a class="textlink" href="/about/">Back to About</a></p></div>
+  </section>
+</Base>

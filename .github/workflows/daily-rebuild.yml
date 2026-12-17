@@ -1,0 +1,21 @@
+# Rebuilds the live site every morning so rush banners and the seasonal button
+# switch on and off on their dates without anyone pushing a change.
+# Setup: in Netlify, Site configuration > Build hooks > Add build hook; copy its URL into
+# this repository's Settings > Secrets and variables > Actions as NETLIFY_BUILD_HOOK.
+# (Cloudflare Pages: use its deploy hook URL the same way.) Without the secret this does nothing.
+name: Daily rebuild
+on:
+  schedule:
+    - cron: '15 10 * * *' # 5:15 or 6:15 AM Indiana time
+  workflow_dispatch:
+permissions: {}
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger a fresh build
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "NETLIFY_BUILD_HOOK not set; skipping."; exit 0; fi
+          curl -fsS -X POST -d '{}' "$HOOK"

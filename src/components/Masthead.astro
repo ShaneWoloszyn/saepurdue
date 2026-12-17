@@ -1,0 +1,14 @@
+---
+interface Props { eyebrow?: string; title: string; lead?: string }
+const { eyebrow, title, lead } = Astro.props;
+---
+<div class="masthead">
+  <div class="wrap grid-12">
+    <div class="title">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 class="h1">{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+    {Astro.slots.has('default') && <div class="aside"><slot /></div>}
+  </div>
+</div>

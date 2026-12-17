@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /thanks/
+Disallow: /members/
+
+Sitemap: https://saepurdue.com/sitemap-index.xml

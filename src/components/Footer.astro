@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import { site, mustAsset, addressLine, memberLinks, giving, formLive, year, mailto } from '../lib/content';
+const shield = mustAsset('brand/shield.webp');
+const pagesNav = [
+  { href: '/', label: 'Home' },
+  { href: '/recruitment/', label: 'Recruitment' },
+  { href: '/about/', label: 'About' },
+  { href: '/chapter-life/', label: 'Chapter Life' },
+  { href: '/academics/', label: 'Academics' },
+  { href: '/alumni/', label: 'Alumni' },
+  { href: '/parents/', label: 'Parents' },
+];
+const quick = [
+  { href: '/recruitment/recommend/', label: 'Recommend a recruit' },
+  formLive('alumniUpdate') ? { href: '/alumni/#update', label: 'Update your info' } : null,
+  { href: '/alumni/#lions-tale', label: "The Lion's Tale" },
+  { href: giving.causevoxUrl, label: 'Give', external: true },
+  memberLinks.length ? { href: '/members/', label: 'Members' } : null,
+].filter(Boolean) as { href: string; label: string; external?: boolean }[];
+---
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-mark">
+          <Image src={shield} alt="" width={44} widths={[44, 88]} sizes="44px" />
+          <div>
+            <p class="footer-title">Indiana Beta of<br />Sigma Alpha Epsilon</p>
+            <address style="font-style:normal">
+              {addressLine()}<br />
+              <a href={mailto(site.emails.alumni)}>{site.emails.alumni}</a>
+            </address>
+          </div>
+        </div>
+      </div>
+      <nav aria-label="Pages">
+        <p class="footer-h">Pages</p>
+        <ul class="footer-list">
+          {pagesNav.map((q) => <li><a href={q.href}>{q.label}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-label="Quick links">
+        <p class="footer-h">Quick links</p>
+        <ul class="footer-list">
+          {quick.map((q) => <li><a href={q.href} {...(q.external ? { rel: 'noopener' } : {})}>{q.label}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <p class="footer-h">Follow</p>
+        <ul class="footer-list">
+          <li><a href={site.social.instagram} rel="me noopener">Instagram <span class="sr-only">(@saepurdue)</span></a></li>
+          <li><a href={site.social.facebook} rel="me noopener">Facebook</a></li>
+          <li><a href={site.social.x} rel="me noopener">X</a></li>
+          <li><a href={site.national.url} rel="noopener">Sigma Alpha Epsilon national</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <p style="margin:0">Indiana Beta of Sigma Alpha Epsilon · Founded at Purdue May 18, 1893 · © {year()}</p>
+      <p style="margin:0">Sigma Alpha Epsilon, its letters and its coat of arms are trademarks of Sigma Alpha Epsilon Fraternity.</p>
+    </div>
+  </div>
+</footer>

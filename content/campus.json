@@ -1,0 +1,55 @@
+{
+  "_help": "Campus involvement section of Chapter Life. Add new names at the TOP of each group.",
+  "intro": "We push each other to take what we learn at the Lodge and put it to work across campus.",
+  "highlights": [
+    "Purdue Greek Week winners in 2010, 2011, 2012 and 2013",
+    "Purdue Career Greek Week winners in 2014",
+    "[TODO: current count. The old site said: Brothers are involved with 135+ clubs and organizations at Purdue University]"
+  ],
+  "groups": [
+    {
+      "name": "Interfraternity Council (IFC)",
+      "items": [
+        "Scott Campbell '16: Spring 2016 Vice President of Administration and Chief Justice of the Fraternal Judicial Board; Fall 2016 Vice President of Programming & Education",
+        "Sam Rice '19: 2016 Associate Vice President of Programming & Education",
+        "Patrick Sullivan '16: 2015 Vice President of Administration and Chief Justice of the Fraternal Judicial Board",
+        "Nick Saggese '17: 2015 Vice President of Operations",
+        "Zack Fernandez '18: 2015 Associate Vice President of Operations",
+        "Sam Gillen '18: 2015 Associate Vice President of Membership",
+        "Neil Schaefer '15: 2014 President"
+      ]
+    },
+    {
+      "name": "Order of Omega",
+      "note": "Honorary Greek leadership and scholarship society",
+      "items": [
+        "Scott Campbell '16: Fall 2016 President",
+        "Patrick Sullivan '16: Spring 2016 President; 2015 Director of Recruitment and Membership Development",
+        "Cole Manschot '16: 2015 President",
+        "Derek Foresman '17, Daniel Romano '16 & Neil Schaefer '15: members"
+      ]
+    },
+    {
+      "name": "Gimlet Leadership Honorary",
+      "note": "Honorary leadership society and Purdue Athletics booster club",
+      "items": [
+        "Neil Schaefer '15, Jacob Azriel '16, Cole Manschot '16 & Patrick Sullivan '16: members"
+      ]
+    },
+    {
+      "name": "Mortar Board",
+      "items": ["Scott Campbell '16"]
+    },
+    {
+      "name": "Homecoming Court",
+      "items": [
+        "Patrick Sullivan '16: Fall 2015",
+        "Neil Schaefer '15: Fall 2014"
+      ]
+    }
+  ],
+  "brochure": {
+    "source": "2024 recruitment brochure",
+    "text": "The chapter's 2024 recruitment brochure lists brothers in Interfraternity Council leadership, Homecoming Court, Gimlet, Mortar Board, the ΣΑΕ Leadership School, Big Brothers Big Sisters, Purdue Dance Marathon, Ski & Snowboard Club and College Mentors for Kids, and says brothers come from 20+ states and several foreign countries."
+  }
+}

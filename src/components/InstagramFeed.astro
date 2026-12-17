@@ -1,0 +1,34 @@
+---
+// Live Instagram feed when a Behold or LightWidget ID is set; otherwise chapter photos with a link to Instagram.
+import { Image } from 'astro:assets';
+import { instagram, ok, asset } from '../lib/content';
+import gallery from '../../content/gallery.json';
+const live = ok(instagram.id) && ['behold', 'lightwidget'].includes(instagram.provider);
+const photos = gallery.photos
+  .map((p) => ({ ...p, img: asset(p.file) }))
+  .filter((p) => p.img && ok(p.alt))
+  .slice(0, 4);
+---
+{live && instagram.provider === 'behold' && (
+  <div class="ig-live">
+    <script type="module" src="https://w.behold.so/widget.js" is:inline></script>
+    <behold-widget feed-id={instagram.id}></behold-widget>
+  </div>
+)}
+{live && instagram.provider === 'lightwidget' && (
+  <iframe src={`https://cdn.lightwidget.com/widgets/${instagram.id}.html`} title="SAE Purdue on Instagram" loading="lazy" scrolling="no" style="width:100%;border:0;overflow:hidden;aspect-ratio:2/1;min-height:20rem"></iframe>
+)}
+{!live && (
+  <div class="ig-fallback">
+    <a class="handle" href={instagram.profileUrl} rel="noopener">
+      <span class="small">Follow the chapter on Instagram</span>
+      <strong>@{instagram.handle}</strong>
+    </a>
+    {photos.map((p) => (
+      <div class="tile"><Image src={p.img!} alt={p.alt} widths={[320, 480, 720]} sizes="(min-width: 900px) 25vw, 50vw" loading="lazy" /></div>
+    ))}
+  </div>
+)}
+{live && (
+  <p style="margin-top:1rem"><a class="textlink" href={instagram.profileUrl} rel="noopener">Follow @{instagram.handle}</a></p>
+)}

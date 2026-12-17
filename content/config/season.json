@@ -1,0 +1,43 @@
+{
+  "_help": "Controls the main call-to-action button, the rush banner and the rush dates. Dates are YYYY-MM-DD (Indiana time). A window shows from its start date through its end date, then disappears by itself. The first window whose dates include today wins; when none match, defaultCta is used. Anything written as [TODO: ...] is treated as missing.",
+  "ctas": [
+    {
+      "label": "Rush SAE",
+      "href": "/recruitment/#sign-up",
+      "start": "[TODO: first day of Spring 2027 rush, YYYY-MM-DD]",
+      "end": "[TODO: last day of Spring 2027 rush, YYYY-MM-DD]"
+    },
+    {
+      "label": "Rush SAE",
+      "href": "/recruitment/#sign-up",
+      "start": "[TODO: first day of Fall 2027 rush, YYYY-MM-DD]",
+      "end": "[TODO: last day of Fall 2027 rush, YYYY-MM-DD]"
+    }
+  ],
+  "defaultCta": {
+    "label": "Join SAE",
+    "href": "/recruitment/#sign-up"
+  },
+  "rushBanners": [
+    {
+      "text": "[TODO: short banner line, e.g. Spring rush runs Jan 12 to 16.]",
+      "linkLabel": "Sign up",
+      "href": "/recruitment/#sign-up",
+      "start": "[TODO: YYYY-MM-DD]",
+      "end": "[TODO: YYYY-MM-DD]"
+    }
+  ],
+  "rushDates": {
+    "_help": "Listed on the Recruitment page until 'end' has passed. One line per event.",
+    "term": "[TODO: e.g. Spring 2027]",
+    "end": "[TODO: YYYY-MM-DD]",
+    "events": [
+      {
+        "date": "[TODO: YYYY-MM-DD]",
+        "time": "[TODO: e.g. 7:00 PM]",
+        "title": "[TODO: e.g. Open house at the Lodge]",
+        "place": "The Lodge, 406 Littleton St."
+      }
+    ]
+  }
+}

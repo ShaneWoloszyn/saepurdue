@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import { ok, keep, mustAsset, asset } from '../../lib/content';
+import stats from '../../../content/stats.json';
+import pages from '../../../content/pages.json';
+import history from '../../../content/history.json';
+import officersData from '../../../content/officers.json';
+import brothersData from '../../../content/brothers.json';
+import awards from '../../../content/awards.json';
+
+const p = pages.about;
+const membership = keep(stats.membership as Record<string, string>[], ['value', 'label', 'term']);
+const painting = mustAsset('photos/roger-heuck-painting.jpg');
+const showBoard = officersData.visible === true && ok(officersData.term);
+const officers = showBoard ? keep(officersData.officers as Record<string, string>[], ['position', 'name']) : [];
+const brothers = ok(brothersData.term) ? keep(brothersData.brothers as Record<string, string>[], ['name']) : [];
+const initials = (n: string) => n.replace(/'\d+/, '').split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('');
+const jumps = [
+  ['history', 'History'],
+  ['creed', 'The True Gentleman'],
+  ...(officers.length ? [['board', 'Executive board']] : []),
+  ...(brothers.length ? [['brothers', 'Brothers']] : []),
+  ['awards', 'Awards'],
+];
+---
+<Base title="About" description="Indiana Beta of Sigma Alpha Epsilon at Purdue: our history since 1893, The True Gentleman, chapter officers and awards.">
+  <Masthead eyebrow="Indiana Beta · Since May 18, 1893" title={p.title} lead={p.lead} />
+  <nav class="wrap" aria-label="On this page"><div class="jump">{jumps.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</div></nav>
+
+  <section class="section" aria-labelledby="who">
+    <div class="wrap split">
+      <figure class="media reveal">
+        <div class="frame"><Image src={painting} alt={p.paintingAlt} widths={[400, 588]} sizes="(min-width: 900px) 45vw, 100vw" loading="lazy" /></div>
+        <figcaption>{p.paintingCaption}</figcaption>
+      </figure>
+      <div class="body stack">
+        <h2 class="h2" id="who">Who we are</h2>
+        {p.whoWeAre.filter(ok).map((t) => <p>{t}</p>)}
+        {membership.length > 0 && (
+          <ul class="numerals" style="list-style:none;margin-top:1.5rem">
+            {membership.map((n) => <li class="item"><p class="numeral tnum">{n.value}</p><p class="label">{n.label} <span class="term">· {n.term}</span></p></li>)}
+          </ul>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule-top" id="history" aria-labelledby="history-h">
+    <div class="wrap grid-12">
+      <div style="grid-column: 1 / span 4">
+        <h2 class="h2" id="history-h">History</h2>
+        <p style="margin-top:1rem"><a class="textlink" href="/about/history/">The full history of SAE and Indiana Beta</a></p>
+      </div>
+      <ol class="timeline" style="grid-column: 6 / span 7">
+        {history.timeline.filter((t) => ok(t.text)).map((t) => <li class="reveal"><span class="yr">{t.year}</span><p>{t.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section on-dark" id="creed" aria-labelledby="creed-h">
+    <div class="wrap grid-12">
+      <div style="grid-column: 1 / span 4">
+        <p class="eyebrow">Our creed</p>
+        <h2 class="h2" id="creed-h">{history.creed.title}</h2>
+      </div>
+      <figure style="grid-column: 5 / span 8">
+        <blockquote style="margin:0;font-family:var(--display);font-size:var(--step-lead);line-height:1.6;font-style:italic">
+          <p>{history.creed.text}</p>
+        </blockquote>
+        {ok(history.creed.author) && <figcaption style="color:#d8cde3">{history.creed.author}</figcaption>}
+      </figure>
+    </div>
+  </section>
+
+  {officers.length > 0 && (
+    <section class="section" id="board" aria-labelledby="board-h">
+      <div class="wrap">
+        <div class="grid-12" style="align-items:end;margin-bottom:2.5rem">
+          <h2 class="h2" id="board-h" style="grid-column: 1 / span 8">Executive board, {officersData.term}</h2>
+          <p style="grid-column: 9 / span 4;margin:0"><a class="textlink" href="/about/past-officers/">Past officers</a></p>
+        </div>
+        <ul class="roster">
+          {officers.map((o, i) => {
+            const img = ok(o.photo) ? asset(o.photo.includes('/') ? o.photo : `officers/${o.photo}`) : undefined;
+            return (
+              <li class={`tile${i === 0 ? ' lead-tile' : ''}`}>
+                <div class="ph">{img ? <Image src={img} alt={`${o.name}, ${o.position}`} widths={[240, 400, 640]} sizes={i === 0 ? '(min-width:900px) 25vw, 100vw' : '(min-width:900px) 25vw, 50vw'} loading="lazy" /> : <span aria-hidden="true">{initials(o.name)}</span>}</div>
+                <p class="pos">{o.position}</p>
+                <p class="nm">{o.name}</p>
+                {ok(o.major) && <p class="small muted" style="margin:0">{o.major}</p>}
+                {ok(o.bio) && <details><summary>About {o.name.split(' ')[0]}</summary><p class="small">{o.bio}</p></details>}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )}
+  {officers.length === 0 && (
+    <section class="section section--tight rule-top" aria-labelledby="officers-h">
+      <div class="wrap grid-12">
+        <h2 class="h3" id="officers-h" style="grid-column: 1 / span 6">Chapter officers</h2>
+        <p style="grid-column: 7 / span 6;margin:0"><a class="textlink" href="/about/past-officers/">Past executive councils</a></p>
+      </div>
+    </section>
+  )}
+
+  {brothers.length > 0 && (
+    <section class="section paper-2" id="brothers" aria-labelledby="brothers-h">
+      <div class="wrap">
+        <h2 class="h2" id="brothers-h">Brothers, {brothersData.term}</h2>
+        <ul class="names columns-list columns-list--3" style="margin-top:2rem">
+          {brothers.map((b) => <li>{b.name}{ok(b.major) && <span class="meta">{b.major}</span>}</li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section rule-top" id="awards" aria-labelledby="awards-h">
+    <div class="wrap">
+      <h2 class="h2" id="awards-h">Awards</h2>
+      <div class="grid-12" style="margin-top:2.5rem">
+        <div style="grid-column: 1 / span 6">
+          <h3 class="h3">From Sigma Alpha Epsilon</h3>
+          <p class="muted">{awards.national.intro}</p>
+          <ul class="ledger">
+            {awards.national.items.map((a) => <li><span class="when">{a.year}</span><p class="what">{a.award}{ok(a.who) && <span class="who">{a.who}</span>}</p></li>)}
+          </ul>
+        </div>
+        <div style="grid-column: 7 / span 6">
+          <h3 class="h3">From Purdue</h3>
+          <p class="muted">{awards.purdue.intro}</p>
+          <ul class="ledger">
+            {awards.purdue.items.map((a) => <li><span class="when">{a.year}</span><p class="what">{a.award}{ok(a.who) && <span class="who">{a.who}</span>}</p></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
