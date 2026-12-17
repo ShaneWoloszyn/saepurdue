@@ -20,15 +20,15 @@ const jumps = [['philanthropy', 'Philanthropy'], ['athletics', 'Athletics'], ['c
 ---
 <Base title="Chapter life" description="Philanthropy, intramurals and campus involvement at SAE Purdue: Big Digs, Anchor Splash, Paddy Murphy Week and more.">
   <Masthead eyebrow="Indiana Beta" title={pages.chapterLife.title} lead={pages.chapterLife.lead} />
-  <nav class="wrap" aria-label="On this page"><div class="jump">{jumps.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</div></nav>
+  <nav class="jump-nav" aria-label="On this page"><div class="wrap jump">{jumps.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</div></nav>
 
   <section class="section" id="philanthropy" aria-labelledby="ph-h">
-    <div class="wrap grid-12">
-      <div style="grid-column: 1 / span 5" class="stack">
+    <div class="wrap cols">
+      <div class="stack stack--lg">
         <h2 class="h2" id="ph-h">Philanthropy</h2>
         <p>{ph.intro}</p>
         {ok(ph.headline.value) && (
-          <div class="numerals" style="margin-top:2rem"><div class="item">
+          <div class="numerals"><div class="item">
             <p class="numeral tnum">{ph.headline.value}</p>
             <p class="label">{ph.headline.label[0].toUpperCase() + ph.headline.label.slice(1)} <span class="term">· {ph.headline.term}</span></p>
           </div></div>
@@ -36,62 +36,64 @@ const jumps = [['philanthropy', 'Philanthropy'], ['athletics', 'Athletics'], ['c
         {ok(ph.hours) && <p>{ph.hours}</p>}
         <p class="small">Questions or want to support an event? <a href={`mailto:${site.emails.philanthropy}`}>{site.emails.philanthropy}</a></p>
       </div>
-      <div style="grid-column: 7 / span 6">
-        <ol class="numbered" style="margin-top:0">
+      <div class="stack stack--lg">
+        <ol class="numbered">
           {ph.events.filter((e) => ok(e.name) && ok(e.text)).map((e) => (
             <li><h3>{e.name} <span class="term">· {e.season}</span></h3><p>{e.text}{e.name.startsWith('Paddy Murphy') && <> Contact: <a href={`mailto:${site.emails.paddyMurphy}`}>{site.emails.paddyMurphy}</a></>}</p></li>
           ))}
         </ol>
         {phEvents.length > 0 && (
-          <div data-empty-hide>
-            <h3 class="h3" style="margin-top:3rem">Coming up</h3>
-            <ul class="ledger" style="margin-top:1rem">{phEvents.map((e) => <EventRow e={e} />)}</ul>
+          <div class="stack" data-empty-hide>
+            <h3 class="h3">Coming up</h3>
+            <ul class="ledger">{phEvents.map((e) => <EventRow e={e} />)}</ul>
           </div>
         )}
-        <h3 class="h3" style="margin-top:3rem">The record</h3>
-        <ul class="ledger" style="margin-top:1rem">
-          {ph.record.filter((x) => ok(x.text)).map((x) => <li><span class="when">{x.term}</span><p class="what">{x.text}</p></li>)}
-        </ul>
+        <div class="stack">
+          <h3 class="h3">The record</h3>
+          <ul class="ledger">
+            {ph.record.filter((x) => ok(x.text)).map((x) => <li><span class="when">{x.term}</span><p class="what">{x.text}</p></li>)}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section on-dark" id="athletics" aria-labelledby="ath-h">
     <div class="wrap">
-      <div class="grid-12" style="align-items:end">
-        <h2 class="h2" id="ath-h" style="grid-column: 1 / span 5">Athletics</h2>
-        <p style="grid-column: 7 / span 6;margin:0">{ath.intro}</p>
+      <div class="cols cols--end section-head">
+        <h2 class="h2" id="ath-h">Athletics</h2>
+        <p class="lead">{ath.intro}</p>
       </div>
       {seasons.map((s) => (
-        <div style="margin-top:3rem">
+        <div class="season">
           <h3 class="h3">{ok(s.season) ? s.season : s.seasonNote}</h3>
           {s.scoreboard.length > 0 && (
-            <div class="scoreboard" style="margin-top:1rem">
-              {s.scoreboard.map((c) => <div class="cell"><p class="v" style="margin:0">{c.value}</p><p class="l" style="margin:0.5rem 0 0">{c.label}</p></div>)}
+            <div class="scoreboard">
+              {s.scoreboard.map((c) => <div class="cell"><p class="v">{c.value}</p><p class="l">{c.label}</p></div>)}
             </div>
           )}
-          {s.lines.length > 0 && <ul class="checks" style="margin-top:1.5rem;max-width:60ch">{s.lines.map((l) => <li>{l}</li>)}</ul>}
+          {s.lines.length > 0 && <ul class="checks">{s.lines.map((l) => <li>{l}</li>)}</ul>}
         </div>
       ))}
       {ath.brochure.lines.length > 0 && (
-        <div style="margin-top:3rem">
+        <div class="season stack">
           <h3 class="h3">Titles listed in the 2024 recruitment brochure</h3>
-          <ul class="checks" style="margin-top:1rem;max-width:60ch">{ath.brochure.lines.map((l) => <li>{l}</li>)}</ul>
-          <p class="small" style="color:#d8cde3;margin-top:1rem">From the chapter's {ath.brochure.source}.</p>
+          <ul class="checks">{ath.brochure.lines.map((l) => <li>{l}</li>)}</ul>
+          <p class="small muted">From the chapter's {ath.brochure.source}.</p>
         </div>
       )}
     </div>
   </section>
 
   <section class="section" id="campus" aria-labelledby="campus-h">
-    <div class="wrap grid-12">
-      <div style="grid-column: 1 / span 5" class="stack">
+    <div class="wrap cols">
+      <div class="stack">
         <h2 class="h2" id="campus-h">Campus involvement</h2>
         <p>{campus.intro}</p>
         <ul class="checks">{campus.highlights.filter(ok).map((h) => <li>{h}</li>)}</ul>
         {ok(campus.brochure.text) && <p class="small muted">{campus.brochure.text}</p>}
       </div>
-      <div style="grid-column: 7 / span 6" class="accordion">
+      <div class="accordion">
         {campus.groups.map((g) => (
           <details>
             <summary>{g.name}</summary>
@@ -106,21 +108,21 @@ const jumps = [['philanthropy', 'Philanthropy'], ['athletics', 'Athletics'], ['c
   </section>
 
   {items.length > 0 && (
-    <section class="section rule-top" id="news" aria-labelledby="news-h">
-      <div class="wrap grid-12">
-        <h2 class="h2" id="news-h" style="grid-column: 1 / span 4">News</h2>
-        <ul class="ledger" style="grid-column: 6 / span 7">
+    <section class="section" id="news" aria-labelledby="news-h">
+      <div class="wrap cols">
+        <h2 class="h2" id="news-h">News</h2>
+        <ul class="ledger">
           {items.map((n) => <li><span class="when">{formatDate(n.date, { month: 'short', year: 'numeric' })}</span><p class="what">{ok(n.href) && /^(https:\/\/|\/(?!\/))/.test(n.href) ? <a href={n.href}>{n.title}</a> : n.title}{ok(n.text) && <span class="who">{n.text}</span>}</p></li>)}
         </ul>
       </div>
     </section>
   )}
 
-  <section class="section paper-2" id="photos" aria-labelledby="photos-h">
+  <section class="section alt" id="photos" aria-labelledby="photos-h">
     <div class="wrap">
-      <h2 class="h2" id="photos-h" style="margin-bottom:2rem">{galleryReady ? 'Photos' : 'On Instagram'}</h2>
-      {galleryReady && <Gallery />}
-      <div style={galleryReady ? 'margin-top:3rem' : ''}><InstagramFeed /></div>
+      <h2 class="h2 section-head" id="photos-h">{galleryReady ? 'Photos' : 'On Instagram'}</h2>
+      {galleryReady && <div class="gallery-wrap"><Gallery /></div>}
+      <div><InstagramFeed /></div>
     </div>
   </section>
 </Base>

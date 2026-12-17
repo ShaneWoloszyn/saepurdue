@@ -15,7 +15,7 @@ const panels = [
 ---
 <Base title="Honors" description="SAE Purdue honors lists: Scholastic Awards & Honors, GPA above 3.0, Semester Honors and Dean's List.">
   <Masthead eyebrow="Academics" title="Honors" lead="Brothers recognized for their grades, as recorded by the chapter." />
-  <section class="section" style="padding-top:2rem">
+  <section class="section">
     <div class="wrap tabs" data-tabs>
       <div role="tablist" aria-label="Honors lists" hidden>
         <button type="button" role="tab" id="tab-scholastic" aria-controls="scholastic" aria-selected="true">{honors.scholastic.title}</button>
@@ -24,12 +24,12 @@ const panels = [
 
       <section role="tabpanel" id="scholastic" aria-labelledby="tab-scholastic" tabindex="0">
         <h2 class="h2">{honors.scholastic.title}</h2>
-        <p class="lead" style="margin-top:1rem">{honors.scholastic.intro}</p>
-        <div class="columns-list" style="margin-top:2rem">
+        <p class="lead panel-lead">{honors.scholastic.intro}</p>
+        <div class="columns-list panel-body">
           {honors.scholastic.terms.map((t) => (
-            <section style="break-inside:avoid;margin-bottom:2.5rem">
+            <section class="group">
               <h3 class="h3">{t.term}</h3>
-              <ul class="names" style="margin-top:0.75rem">{t.awards.map((w) => <li>{w.names}<span class="meta">{w.award}</span></li>)}</ul>
+              <ul class="names">{t.awards.map((w) => <li>{w.names}<span class="meta">{w.award}</span></li>)}</ul>
             </section>
           ))}
         </div>
@@ -38,12 +38,12 @@ const panels = [
       {panels.map((p) => (
         <section role="tabpanel" id={p.id} aria-labelledby={`tab-${p.id}`} tabindex="0">
           <h2 class="h2">{p.data.title}</h2>
-          {ok(p.data.definition) && <p class="lead" style="margin-top:1rem">{p.data.definition}</p>}
+          {ok(p.data.definition) && <p class="lead panel-lead">{p.data.definition}</p>}
           {p.data.terms.map((t) => (
-            <div style="margin-top:2rem">
+            <div class="term-block">
               {named(t) && <h3 class="h3">{named(t)}</h3>}
               {ok(t.intro) && <p class="muted">{t.intro}</p>}
-              <ul class="names columns-list columns-list--3" style="margin-top:1rem">
+              <ul class="names columns-list columns-list--3">
                 {t.entries.map((e) => (
                   <li>{e.name}{ok(e.classYear) && ` ${e.classYear}`}{(ok(e.major) || ok(e.also)) && <span class="meta">{ok(e.major) ? e.major : e.also}</span>}</li>
                 ))}

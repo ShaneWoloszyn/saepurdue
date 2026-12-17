@@ -16,7 +16,7 @@ const photos = gallery.photos
   </div>
 )}
 {live && instagram.provider === 'lightwidget' && (
-  <iframe src={`https://cdn.lightwidget.com/widgets/${instagram.id}.html`} title="SAE Purdue on Instagram" loading="lazy" scrolling="no" style="width:100%;border:0;overflow:hidden;aspect-ratio:2/1;min-height:20rem"></iframe>
+  <iframe src={`https://cdn.lightwidget.com/widgets/${instagram.id}.html`} title="SAE Purdue on Instagram" loading="lazy" scrolling="no" class="ig-frame"></iframe>
 )}
 {!live && (
   <div class="ig-fallback">
@@ -30,5 +30,5 @@ const photos = gallery.photos
   </div>
 )}
 {live && (
-  <p style="margin-top:1rem"><a class="textlink" href={instagram.profileUrl} rel="noopener">Follow @{instagram.handle}</a></p>
+  <p class="ig-follow"><a class="textlink" href={instagram.profileUrl} rel="noopener">Follow @{instagram.handle}</a></p>
 )}

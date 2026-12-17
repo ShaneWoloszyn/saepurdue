@@ -1,5 +1,5 @@
 ---
-import { Image, Picture } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import InstagramFeed from '../components/InstagramFeed.astro';
 import { ok, keep, mustAsset, currentCta, formatDate, isoDate } from '../lib/content';
@@ -10,94 +10,121 @@ import philanthropy from '../../content/philanthropy.json';
 import news from '../../content/news.json';
 
 const cta = currentCta();
-const heroImg = mustAsset('photos/lodge-stone.jpg');
+const stone = mustAsset('photos/lodge-stone.jpg');
 const cutout = mustAsset('hero/lodge-cutout.webp');
-const words = home.hero.title.split(' ');
-const half = Math.ceil(words.length / 2);
-const lines = [words.slice(0, half).join(' '), words.slice(half).join(' ')].filter(Boolean);
 const numerals = keep(stats.home as Record<string, string>[], ['value', 'label']).filter((s) => s.term === '' || ok(s.term));
+const national = stats.national;
+const nationalItems = ok(national.asOf) ? keep(national.items as Record<string, string>[], ['value', 'label']) : [];
 const why = keep(recruitment.whyJoin.items as Record<string, string>[], ['title', 'text']);
 const lately = keep(news.items as Record<string, string>[], ['date', 'title']).filter((n) => isoDate(n.date)).slice(0, 4);
+
+// Hero letters, in the cutout's own pixel grid (1632×685). See docs/design.md §7.8.
+// Each letter is centred on its own x so the word keeps its place even if a fallback font draws it.
+const letters = { size: 600, baseline: 342.5, x: [571.8, 987.3, 1394.7] };
 ---
 <Base title="Home" description="Indiana Beta of Sigma Alpha Epsilon at Purdue University, founded May 18, 1893. Rush SAE, meet the brothers and visit the Lodge at 406 Littleton St.">
-  <section class="stone-hero hero-anim" aria-labelledby="hero-title">
-    <div class="inner">
-      <div class="media">
-        <Picture src={heroImg} alt={home.hero.imageAlt} formats={['avif', 'webp']} widths={[480, 720, 960, 1280, 1632]} sizes="(min-width: 1000px) 58vw, 100vw" loading="eager" fetchpriority="high" />
-      </div>
-      <span class="ghost-year" aria-hidden="true">1893</span>
-      <div class="copy">
-        <p class="eyebrow fade">{home.hero.eyebrow}</p>
-        <h1 class="h-hero" id="hero-title">{lines.map((l) => <span class="line"><span>{l}</span></span>)}</h1>
-        <p class="lead fade">{home.hero.lead}</p>
-        <div class="actions fade">
-          <a class="btn btn--gold" href={cta.href} data-cta>{cta.label}</a>
-          <a class="textlink" href={home.hero.secondaryHref}>{home.hero.secondaryLabel}</a>
+  <section class="on-dark home-hero hero-anim" aria-labelledby="hero-title">
+    <div class="wrap hero-copy">
+      <div class="cols cols--wide-first cols--end">
+        <div>
+          <p class="eyebrow fade">{home.hero.eyebrow}</p>
+          <h1 class="h-hero" id="hero-title">{home.hero.title}</h1>
         </div>
+        <div class="fade">
+          <p class="lead">{home.hero.lead}</p>
+          <div class="actions">
+            <a class="btn btn--gold" href={cta.href} data-cta>{cta.label}</a>
+            <a class="textlink" href={home.hero.secondaryHref}>{home.hero.secondaryLabel}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-stage">
+        <svg class="hero-letters" viewBox="0 0 1632 685" aria-hidden="true" focusable="false">
+          <text lang="el" x={letters.x.join(' ')} y={letters.baseline} font-size={letters.size} text-anchor="middle">ΣΑΕ</text>
+        </svg>
+        <Image class="hero-house" src={cutout} alt={home.hero.artAlt} widths={[480, 800, 1200, 1632]} sizes="(min-width: 1800px) 1800px, 100vw" loading="eager" fetchpriority="high" />
       </div>
     </div>
   </section>
 
   <section class="section" aria-labelledby="who">
-    <div class="wrap grid-12">
-      <div style="grid-column: 1 / span 5">
-        <p class="eyebrow">Indiana Beta</p>
-        <h2 class="h2" id="who">{home.whoWeAre.title}</h2>
+    <div class="wrap">
+      <div class="cols cols--center">
+        <div class="stack">
+          <p class="eyebrow">Indiana Beta</p>
+          <h2 class="h2" id="who">{home.whoWeAre.title}</h2>
+          <p class="lead">{home.whoWeAre.text}</p>
+          <p><a class="textlink" href="/about/">Our history and the people behind it</a></p>
+        </div>
+        <div class="media frame reveal">
+          <Image src={stone} alt={home.whoWeAre.imageAlt} widths={[480, 800, 1200, 1632]} sizes="(min-width: 1216px) 680px, (min-width: 900px) 56vw, 100vw" loading="lazy" />
+        </div>
       </div>
-      <div class="stack" style="grid-column: 7 / span 6">
-        <p class="lead" style="max-width:none">{home.whoWeAre.text}</p>
-        <p><a class="textlink" href="/about/">Our history and the people behind it</a></p>
-      </div>
-    </div>
-    <div class="wrap" style="margin-top: var(--section)">
-      <figure class="pullquote reveal" style="max-width: 52rem; margin-left: auto">
-        <blockquote><p style="margin:0">{home.creedLine}</p></blockquote>
+      <figure class="pullquote reveal">
+        <blockquote><p>{home.creedLine}</p></blockquote>
         <figcaption>From The True Gentleman, SAE's creed. <a href="/about/#creed">Read all of it</a></figcaption>
       </figure>
     </div>
   </section>
 
-  {numerals.length > 0 && (
-    <section class="section section--tight rule-top" aria-labelledby="by-numbers">
+  {(numerals.length > 0 || nationalItems.length > 0) && (
+    <section class="section alt" aria-labelledby="by-numbers">
       <div class="wrap">
-        <h2 class="sr-only" id="by-numbers">Indiana Beta by the numbers</h2>
-        <ul class="numerals numeral-rail" style="list-style:none">
-          {numerals.map((n) => (
-            <li class="item reveal">
-              <p class="numeral tnum">{n.value}</p>
-              <p class="label">{n.label}{ok(n.term) && <span class="term"> · {n.term}</span>}</p>
-            </li>
-          ))}
-        </ul>
+        <h2 class="h2 section-head" id="by-numbers">{home.numbers.title}</h2>
+        {numerals.length > 0 && (
+          <ul class="numerals">
+            {numerals.map((n) => (
+              <li class="item reveal">
+                <p class="numeral tnum">{n.value}</p>
+                <p class="label">{n.label}{ok(n.term) && <span class="term"> · {n.term}</span>}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        {nationalItems.length > 0 && (
+          <div class="national">
+            <div class="head-row">
+              <h3 class="h3">{national.title}</h3>
+              <p class="small muted">As of {national.asOf}, from <a href={national.sourceUrl} rel="noopener">{national.source}</a></p>
+            </div>
+            <ul class="numerals numerals--sm">
+              {nationalItems.map((n) => (
+                <li class="item">
+                  <p class="numeral tnum">{n.value}</p>
+                  <p class="label">{n.label}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   )}
 
-  <section class="section paper-2" aria-labelledby="why">
-    <div class="wrap split split--flip">
-      <div class="media reveal">
-        <Image src={cutout} alt={home.whyJoin.imageAlt} widths={[480, 800, 1200, 1632]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" style="object-fit:contain;height:auto" />
-      </div>
-      <div class="body">
+  <section class="section" aria-labelledby="why">
+    <div class="wrap">
+      <div class="section-head">
         <p class="eyebrow">Recruitment</p>
         <h2 class="h2" id="why">{home.whyJoin.title}</h2>
-        <ol class="numbered">
-          {why.map((w) => <li><h3>{w.title}</h3><p>{w.text}</p></li>)}
-        </ol>
-        <p style="margin-top:2rem"><a class="btn btn--purple" href="/recruitment/">{home.whyJoin.linkLabel}<span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
+      <ol class="numbered numbered--2">
+        {why.map((w) => <li><h3>{w.title}</h3><p>{w.text}</p></li>)}
+      </ol>
+      <p class="section-foot"><a class="btn btn--purple" href="/recruitment/">{home.whyJoin.linkLabel}<span class="arrow" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
   {ok(philanthropy.headline.value) && (
-    <section class="on-dark band" aria-labelledby="giving-h">
-      <div class="wrap grid-12">
-        <div class="figure-col">
+    <section class="section on-dark band" aria-labelledby="giving-h">
+      <div class="wrap cols cols--wide-first cols--end">
+        <div>
           <h2 class="eyebrow" id="giving-h">Philanthropy</h2>
           <p class="figure reveal">{philanthropy.headline.value}</p>
         </div>
-        <div class="text-col">
-          <p>{philanthropy.headline.label[0].toUpperCase() + philanthropy.headline.label.slice(1)} for charity, <span class="term" style="color:var(--gold)">{philanthropy.headline.term}</span>.</p>
+        <div class="text-col stack">
+          <p>{philanthropy.headline.label[0].toUpperCase() + philanthropy.headline.label.slice(1)} for charity, <span class="term">{philanthropy.headline.term}</span>.</p>
           <p><a class="textlink" href="/chapter-life/#philanthropy">Our philanthropy</a></p>
         </div>
       </div>
@@ -106,9 +133,9 @@ const lately = keep(news.items as Record<string, string>[], ['date', 'title']).f
 
   {lately.length > 0 && (
     <section class="section" aria-labelledby="lately">
-      <div class="wrap grid-12">
-        <h2 class="h2" id="lately" style="grid-column: 1 / span 4">{home.highlights.title}</h2>
-        <ul class="ledger" style="grid-column: 5 / span 8">
+      <div class="wrap cols">
+        <h2 class="h2" id="lately">{home.highlights.title}</h2>
+        <ul class="ledger">
           {lately.map((n) => (
             <li><span class="when">{formatDate(n.date, { month: 'short', year: 'numeric' })}</span><p class="what">{ok(n.href) && /^(https:\/\/|\/(?!\/))/.test(n.href) ? <a href={n.href}>{n.title}</a> : n.title}{ok(n.text) && <span class="who">{n.text}</span>}</p></li>
           ))}
@@ -117,20 +144,20 @@ const lately = keep(news.items as Record<string, string>[], ['date', 'title']).f
     </section>
   )}
 
-  <section class="section" aria-labelledby="ig">
+  <section class="section alt" aria-labelledby="ig">
     <div class="wrap">
-      <div class="grid-12" style="margin-bottom:2rem;align-items:end">
-        <h2 class="h2" id="ig" style="grid-column: 1 / span 7">Around the Lodge</h2>
-        <p class="muted" style="grid-column: 8 / span 5;margin:0">Rush schedules and chapter news are posted on Instagram.</p>
+      <div class="section-head stack">
+        <h2 class="h2" id="ig">Around the Lodge</h2>
+        <p class="muted">Rush schedules and chapter news are posted on Instagram.</p>
       </div>
       <InstagramFeed />
     </div>
   </section>
 
-  <section class="section section--tight rule-top" aria-labelledby="more">
+  <section class="section" aria-labelledby="more">
     <div class="wrap">
       <h2 class="sr-only" id="more">More for families and alumni</h2>
-      <ul class="action-list">
+      <ul class="action-list action-list--2">
         <li><a href="/parents/">Parents: safety, housing and who to call<span class="sub">What SAE expects and how to reach us</span></a></li>
         <li><a href="/recruitment/recommend/">Recommend a recruit<span class="sub">For alumni, parents and friends</span></a></li>
         <li><a href="/alumni/">Alumni<span class="sub">The Lion's Tale, the Phi Alpha Explorer and giving</span></a></li>

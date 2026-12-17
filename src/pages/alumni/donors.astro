@@ -12,18 +12,20 @@ type Donor = { name: string; tribute?: string };
   <section class="section">
     <div class="wrap">
       {donors.societies.map((s) => (
-        <section class="grid-12" style="margin-bottom:3.5rem" aria-labelledby={`s-${s.society.replace(/\W+/g, '-')}`}>
-          <div style="grid-column: 1 / span 4">
+        <section class="cols group-row" aria-labelledby={`s-${s.society.replace(/\W+/g, '-')}`}>
+          <div>
             <h2 class="h3" id={`s-${s.society.replace(/\W+/g, '-')}`}>{s.society}</h2>
             <p class="term">{s.range}</p>
           </div>
-          <ul class="names columns-list" style="grid-column: 5 / span 8">
+          <ul class="names columns-list">
             {(s.donors as Donor[]).filter((x) => ok(x.name)).map((x) => <li>{x.name}{ok(x.tribute) && <span class="meta">{x.tribute}</span>}</li>)}
           </ul>
         </section>
       ))}
-      <p class="small muted" style="max-width:60ch">{d.corrections}</p>
-      <p><a class="btn btn--line" href={mailto(giving.correctionsContact)}>Send a correction</a> <a class="textlink" href="/alumni/#give" style="margin-left:1rem">Give</a></p>
+      <div class="section-foot stack prose">
+        <p class="small muted">{d.corrections}</p>
+        <p class="actions"><a class="btn btn--line" href={mailto(giving.correctionsContact)}>Send a correction</a> <a class="textlink" href="/alumni/#give">Give</a></p>
+      </div>
     </div>
   </section>
 </Base>

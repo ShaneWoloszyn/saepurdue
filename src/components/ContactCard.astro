@@ -6,7 +6,7 @@ const { role, name, email, phone, phoneHref, note } = Astro.props;
 <div class="contact-card">
   <p class="role">{role}</p>
   {name && <p class="name">{name}</p>}
-  {email && <p style="margin:0"><a href={mailto(email)}>{email}</a></p>}
-  {phone && <p style="margin:0"><a href={phoneHref || `tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a></p>}
-  {note && <p class="small muted" style="margin:0.35rem 0 0">{note}</p>}
+  {email && <p><a href={mailto(email)}>{email}</a></p>}
+  {phone && <p><a href={phoneHref || `tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a></p>}
+  {note && <p class="note small muted">{note}</p>}
 </div>

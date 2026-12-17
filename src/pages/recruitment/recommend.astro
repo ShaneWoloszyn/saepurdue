@@ -9,15 +9,15 @@ const live = formLive('recommendation');
 <Base title="Recommend a recruit" description="Alumni, parents and friends: recommend a Purdue student for Sigma Alpha Epsilon recruitment.">
   <Masthead eyebrow="Recruitment" title={r.recommend.title} lead={live ? r.recommend.pageIntro : r.recommend.pageIntroNoForm} />
   <section class="section">
-    <div class="wrap grid-12">
-      <div style="grid-column: 1 / span 7">
+    <div class="wrap cols cols--wide-first">
+      <div>
         <FormEmbed form="recommendation">
           <div slot="fallback" class="form-block">
             <p><a class="btn btn--purple" href={`${mailto(site.emails.recruitment)}?subject=${encodeURIComponent('Recruit recommendation')}`}>Email {site.emails.recruitment}</a></p>
           </div>
         </FormEmbed>
       </div>
-      <p style="grid-column: 9 / span 4"><a class="textlink" href="/recruitment/">Back to Recruitment</a></p>
+      <p><a class="textlink" href="/recruitment/">Back to Recruitment</a></p>
     </div>
   </section>
 </Base>
