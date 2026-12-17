@@ -9,6 +9,7 @@
     "build": "astro build && node scripts/check-build.mjs",
     "preview": "astro preview",
     "placeholders": "node scripts/placeholders.mjs",
+    "contrast": "node scripts/contrast.mjs",
     "fetch-legacy": "node scripts/fetch-legacy.mjs"
   },
   "engines": {
