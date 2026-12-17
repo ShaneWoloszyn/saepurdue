@@ -37,7 +37,8 @@ function focusables(root: HTMLElement) {
 function openMenu() {
   if (!sheet || !openBtn) return;
   sheet.hidden = false;
-  requestAnimationFrame(() => sheet.classList.add('is-open'));
+  void sheet.offsetHeight; // let the browser draw the closed state first so the slide runs
+  sheet.classList.add('is-open');
   document.body.classList.add('menu-open');
   openBtn.setAttribute('aria-expanded', 'true');
   closeBtn?.focus();

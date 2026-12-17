@@ -10,6 +10,7 @@ const found = [];
     if (statSync(p).isDirectory()) walk(p);
     else if (p.endsWith('.json') || p.endsWith('.md')) {
       readFileSync(p, 'utf8').split('\n').forEach((line, i) => {
+        if (line.includes('"_help"')) return;
         for (const m of line.matchAll(/\[TODO[^\]]*\]/g)) found.push(`${p}:${i + 1}  ${m[0]}`);
       });
     }
