@@ -6,16 +6,19 @@
     "lead": "Indiana Beta of Sigma Alpha Epsilon. Come meet us at the Lodge, 406 Littleton St.",
     "secondaryLabel": "For parents: safety and housing",
     "secondaryHref": "/parents/",
-    "imageAlt": "The SAE Lodge on Littleton Street, with the carved stone out front reading ΣΑΕ, Indiana Beta, founded May 18, 1893"
+    "artAlt": "The SAE Lodge on Littleton Street, seen from the lawn, with tall trees on either side"
   },
   "whoWeAre": {
     "title": "Who we are",
-    "text": "Three Purdue men were initiated on May 18, 1893, and three more joined them two weeks later. More than 1,400 men have followed."
+    "text": "Three Purdue men were initiated on May 18, 1893, and three more joined them two weeks later. More than 1,400 men have followed.",
+    "imageAlt": "The SAE Lodge on Littleton Street, with the carved stone out front reading ΣΑΕ, Indiana Beta, founded May 18, 1893"
+  },
+  "numbers": {
+    "title": "Indiana Beta by the numbers"
   },
   "whyJoin": {
     "title": "Why guys pick SAE",
-    "linkLabel": "More on joining",
-    "imageAlt": "The SAE Lodge on Littleton Street"
+    "linkLabel": "More on joining"
   },
   "highlights": {
     "title": "Lately"

@@ -4,9 +4,9 @@ import sharp from 'sharp';
 import { writeFileSync } from 'node:fs';
 
 const src = 'assets/brand/shield.webp';
-const paper = { r: 246, g: 241, b: 231, alpha: 1 };
+const white = { r: 255, g: 255, b: 255, alpha: 1 };
 
-async function square(size, pad = 0.1, bg = paper) {
+async function square(size, pad = 0.1, bg = white) {
   const inner = Math.round(size * (1 - pad * 2));
   const shield = await sharp(src).resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
   return sharp({ create: { width: size, height: size, channels: 4, background: bg } })
@@ -34,8 +34,8 @@ writeFileSync('public/site.webmanifest', JSON.stringify({
     { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
   ],
-  theme_color: '#24152f',
-  background_color: '#f6f1e7',
+  theme_color: '#ffffff',
+  background_color: '#ffffff',
   display: 'browser',
 }, null, 2) + '\n');
 console.log('Icons written to /public');

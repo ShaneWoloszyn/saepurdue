@@ -15,6 +15,7 @@ npm install
 npm run dev        # preview at http://localhost:4321, updates as you edit
 npm run build      # builds the finished site into /dist and checks it
 npm run preview    # serves the built site from /dist
+npm run contrast   # prints the colour contrast of every text/background pair (after changing colours)
 ```
 
 `npm run build` fails on purpose if the finished site contains a `[TODO]` placeholder, the words "coming soon" or "lorem ipsum", a link to the old WordPress site, a missing image description, or a link to a page or file that doesn't exist.
@@ -91,6 +92,6 @@ public/            files served as-is: PDFs, icons, redirects, robots.txt
 src/pages/         one file per page
 src/components/    header, footer, forms, Instagram feed, gallery
 src/styles/        global.css: colours, type, layout
-scripts/           build check, placeholder list, legacy download, icon generator
+scripts/           build check, placeholder list, contrast check, legacy download, icon generator
 docs/              design doc, QA report, handoff
 ```

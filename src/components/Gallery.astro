@@ -11,7 +11,7 @@ const items = show
 ---
 {show && (
   <>
-    <ul class="gallery" style="list-style:none">
+    <ul class="gallery">
       {items.map((p, i) => (
         <li class={i % 5 === 0 ? 'wide' : ''}>
           <button type="button" data-lightbox data-full={p.full} data-alt={p.alt} data-caption={ok(p.caption) ? p.caption : ''} aria-label={`Open photo: ${p.alt}`}>
@@ -22,7 +22,7 @@ const items = show
     </ul>
     <dialog class="lightbox" aria-label="Photo">
       <img src="" alt="" />
-      <div class="bar"><p data-cap style="margin:0"></p><button type="button" data-close>Close</button></div>
+      <div class="bar"><p data-cap></p><button type="button" data-close>Close</button></div>
     </dialog>
   </>
 )}

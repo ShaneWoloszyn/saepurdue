@@ -3,7 +3,7 @@
   "hero": {
     "title": "Rush SAE.",
     "lead": "Sign up, come by the Lodge at 406 Littleton St., and meet the guys.",
-    "imageAlt": "The SAE Lodge on Littleton Street"
+    "imageAlt": "The Lodge from the lawn, behind the carved stone reading ΣΑΕ, Indiana Beta, founded May 18, 1893"
   },
   "signUp": {
     "title": "Sign up",
@@ -28,8 +28,7 @@
         "title": "Leaders across campus",
         "text": "Brothers have served as IFC president, led Order of Omega, made Homecoming Court, and won Purdue's John Wooden Leader of the Year Award."
       }
-    ],
-    "imageAlt": "The carved Indiana Beta stone in front of the Lodge, ringed with yellow mums"
+    ]
   },
   "events": {
     "title": "Coming up"

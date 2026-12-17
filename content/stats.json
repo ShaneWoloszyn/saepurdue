@@ -6,6 +6,20 @@
     { "value": "$10,000+", "label": "In chapter scholarships awarded every year", "term": "" },
     { "value": "[TODO: number of brothers this semester]", "label": "Brothers this semester", "term": "[TODO: e.g. Spring 2027]" }
   ],
+  "national": {
+    "_help": "Sigma Alpha Epsilon's national figures, as listed on sae.net. Always shown with 'asOf' and attributed to SAE. Re-check sae.net and update 'asOf' when you change them.",
+    "title": "Sigma Alpha Epsilon nationally",
+    "asOf": "December 2026",
+    "source": "sae.net",
+    "sourceUrl": "https://www.sae.net/",
+    "items": [
+      { "value": "14,000+", "label": "Collegian members" },
+      { "value": "207", "label": "Chapters across the United States" },
+      { "value": "258,000+", "label": "Living alumni members" },
+      { "value": "375,000+", "label": "Total initiates" },
+      { "value": "1,600+", "label": "Active volunteers" }
+    ]
+  },
   "gpa": { "value": "3.1", "label": "Chapter GPA, above the all-fraternity and all-men's averages", "term": "Spring 2021" },
   "honorsCount": { "value": "38", "label": "Brothers on the Dean's List or Semester Honors", "term": "2020–21" },
   "membership": [

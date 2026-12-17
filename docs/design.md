@@ -4,6 +4,8 @@ Indiana Beta chapter of Sigma Alpha Epsilon at Purdue University. Founded May 18
 
 Written 2026-12-17 before any code. The site in this repo is built from this doc. Where the build had to differ, the difference is noted in `docs/handoff.md` under "Decisions".
 
+**Revised 2026-12-17 (round 2)** after Shane reviewed the first build at 2560px: the cream theme is gone, the layout uses one centered container and one two-column system, the Home hero puts a giant ΣΑΕ behind the Lodge, and facts from sae.net were added (sources in section 1). The brief is `docs/redesign-brief.md`. Sections 3, 6 and 7 describe the site as it is now.
+
 Contents
 
 1. Sources I used
@@ -25,6 +27,12 @@ Contents
 - **Every file in `/assets`** (four files, section 3).
 - **Purdue reporting pages**, read on 2026-12-17: Purdue's anonymous hotline (https://www.purdue.edu/hotline/) and Fraternity, Sorority and Cooperative Life's health and safety resources page (https://www.purdue.edu/fscl/resources/risk-management.php). These are the "Purdue's own reporting" routes the Parents page links to.
 - **The old rush sign-up link** (ChapterBuilder form 16096, https://app.chapterbuilder.com/forms/16096/view/) could not be checked from here: the page needs JavaScript and shows nothing to a reader. It stays out of the live site until the chapter confirms it is still the form they use (decision recorded in the handoff).
+- **sae.net, read 2026-12-17** (round 2; listed in `docs/redesign-brief.md` §3). Used only where they fit a chapter site, always attributed to Sigma Alpha Epsilon:
+  - Home page national figures band, shown on Home as "Sigma Alpha Epsilon nationally, as of December 2026": 14,000+ collegian members; 207 chapters across the United States; 258,000+ living alumni members; 375,000+ total initiates; 1,600+ active volunteers (`content/stats.json` → `national`). The 375,000+ figure also fills the initiated-count line on `/about/history/`.
+  - History page: founded March 9, 1856, at the University of Alabama in Tuscaloosa, by Noble Leslie DeVotie and seven others (About timeline). Levere Memorial Temple dedicated December 28, 1930, in Evanston (already in the timeline as 1930).
+  - Parent Resources page: Minerva's Shield is SAE's health and safety guide; zero-tolerance policy for behavior that breaks SAE's rules; Good Samaritan Policy (members can speak up without fear); Amnesty Policy (a chapter can raise issues, especially emergencies, without fear of retribution); "We do not believe in or support hazing of any kind."; membership expectation "financially current or on an approved payment plan"; contacts: Education Team education@sae.net, central office (847) 475-1856, hazing line (888) NOT-HAZE, incident report https://sae.guardianconduct.com/incident-reporting. Used on Parents (`content/pages.json` → `parents.safety`, `content/config/site.json` → `national`).
+  - Phoenix Member Education page: every chapter follows the Phoenix Member Education Program (member onboarding and brother-to-brother lessons); bid to initiation is 96 hours; each chapter completes at least 18 lessons a year. Used on Parents.
+  - sae.net's layout, imagery and slogans ("The True Gentleman Starts Here", "RISE. LEAD. BELONG.") are not copied; the chapter's own headline stays "At Purdue since 1893."
 - **SAE national.** Minerva's Shield, SAE's health and safety rules (https://saeusf.com/images/education/SAE---Minervas-Shield-compressed.pdf, also https://issuu.com/sigmaalphaepsilon/docs/minerva_s_shield_2018); SAE's Campus Partners page (https://www.sae.net/?p=67); SAE Brand Guidelines 2023 (https://issuu.com/sigmaalphaepsilon/docs/brand_guidelines_2023). The brand guidelines are an Issuu flipbook whose text could not be read here, so exact Pantone values, approved fonts and logo clear-space rules are an open item for nationals.
 
 ## 2. SAE rules and what they mean for this site
@@ -38,7 +46,7 @@ What Minerva's Shield and sae.net say, and the site rule that follows from each:
 | All activities in the bid-to-initiation window, including recruitment, are alcohol-free. Advertising that promotes alcohol is banned. | The FAQ says recruitment events are alcohol-free. No copy or photo mentions alcohol. |
 | Anything publicly posted as a chapter event becomes a chapter event; open parties are not allowed. | The site lists recruitment, philanthropy, alumni and parents' events only. No socials, formals or parties are listed or used as selling points (the 2024 brochure's "theme parties", "road-trip formal" and "Paddy Murphy party week" lines are not carried over). |
 | SAE's letters, coat of arms, badge and shield are national trademarks. | The shield file is used as provided, small, on plain backgrounds: favicon, header mark, footer. Never recolored, cropped, stretched or overlaid. The full coat of arms is not used. Greek letters are real Greek code points (Σ U+03A3, Α U+0391, Ε U+0395). Footer carries a trademark line. |
-| Colors are royal purple and old gold (the chapter's 1893 history uses those words). | Palette is built on the two colors sampled from the shield file: purple #6B4A90 and gold #F4BE1D. Confirm against the brand PDF. |
+| Colors are royal purple and old gold (the chapter's 1893 history uses those words). | Round 1 sampled purple #6B4A90 and gold #F4BE1D from the shield file; round 2 uses the brief's purple #5B3A86 and gold #F2B81B (section 7.3). Confirm both against the brand PDF. |
 
 Photo rules every image must pass (the QA report checks each one): no alcohol or containers anywhere in frame; nothing hazing-adjacent (line-ups, blindfolds, paddles, kneeling, costumes, endurance stunts); no ritual items or spaces; no weapons; no identifiable minors; no party or formal photos used as recruiting material. A photo that fails is listed in the handoff and not used.
 
@@ -46,8 +54,8 @@ Photo rules every image must pass (the QA report checks each one): no alcohol or
 
 | File | Size | What it shows | Verdict and use |
 |---|---|---|---|
-| `assets/photos/lodge-stone.jpg` | 1632×1224 | The Lodge from the lawn on a clear fall day. Carved stone in front: "ΣΑΕ · Indiana Beta · Founded May 18, 1893" with yellow and magenta mums. | Passes. The strongest image. Home hero, Parents, Alumni, OG image. |
-| `assets/hero/lodge-cutout.webp` | 1632×685, transparent sky | The same Lodge photo with the sky removed. | Passes. Lets the house sit on a deep-purple field with a huge "1893" behind the roofline: a heritage moment without clip art. Used on Recruitment and the 404 page. |
+| `assets/photos/lodge-stone.jpg` | 1632×1224 | The Lodge from the lawn on a clear fall day. Carved stone in front: "ΣΑΕ · Indiana Beta · Founded May 18, 1893" with yellow and magenta mums. | Passes. The strongest image. Home "Who we are" (framed, beside the text), Recruitment hero, Parents (The Lodge), OG image. |
+| `assets/hero/lodge-cutout.webp` | 1632×685, transparent sky | The same Lodge photo with the sky removed. | Passes, kept as the source. The hero uses `assets/hero/lodge-cutout-clean.webp`, made from it by `node scripts/defringe.mjs`, which removes the leftover sky-blue fringe along the tree edges (section 7.8). Used only on the Home hero: the house sits on the deep-purple band with a giant gold ΣΑΕ behind its roofline. |
 | `assets/photos/roger-heuck-painting.jpg` | 588×471 | Oil painting of the Lodge in autumn, signed by Roger Heuck '62 (he is on the House Corporation Board and the donor list). | Passes. Low resolution: shown no wider than about 480 CSS px, with a caption crediting the painter. Used on About and Alumni. Permission to confirm with Roger Heuck. |
 | `assets/brand/shield.webp` | 1752×1944, transparent | SAE four-quadrant shield, purple and gold, white charges. | Trademark, used unaltered. Header mark, favicon and app icons, footer. |
 
@@ -105,28 +113,29 @@ Long archives (history, past officers, honors, donors) live on sub-pages so the 
 
 ## 6. Page-by-page wireframe notes
 
-Breakpoints: base 360–599, sm 600–899, md 900–1199, lg 1200+. Max content width 1280px. Text measure about 64ch. Section names in brackets are the component used (section 7.6).
+Breakpoints: base 360–599, sm 600–899, md 900–1199, lg 1200+. Max content width 76rem (1216px) including gutters. Text measure about 64ch. Section names in brackets are the component used (section 7.7).
 
 ### Home `/`
 
-1. **Hero [StoneHero].** Mobile: the stone photo full width, cropped tall (4:5) around the carved stone, with a dark scrim only on the bottom third. Over it, bottom-left: eyebrow "Indiana Beta · Purdue University", H1 "On Littleton Street since 1893.", one line, then the seasonal CTA (full-width gold button) and a text link "Parents: safety and housing". Desktop: a 5/7 split. Paper column left with the H1 set very large; photo right, bleeding to the edge; a giant outlined "1893" numeral sits behind the H1 and runs into the photo edge.
-2. **Rush banner [RushBanner]**, only between its start and end dates.
-3. **Who we are [NumeralRail].** About 50 words on the chapter, then big numerals: 1893 (founded), 1,400+ (Indiana Beta men on the Phi Alpha Explorer), $10,000+ (chapter scholarships a year). Mobile: horizontal snap rail; desktop: copy left 5 columns, numerals right in a 2-column grid with gold rules.
-4. **Why join teaser [SplitFeature + NumberedList].** Photo one side bleeding off the edge, four numbered reasons the other side, offset down 6rem on desktop. Each reason has one fact and its term. Link to Recruitment.
-5. **Highlights [Ledger].** Dated list from `content/news.json`. Hidden when empty.
-6. **Philanthropy [NumberBand].** Deep purple band, one huge gold figure ($21,690, Fall 2018, labeled with its term) and a link to Chapter Life.
-7. **Instagram [InstagramFeed].** Widget when configured; otherwise a fallback panel with real photos and a link to @saepurdue.
-8. **Creed line [PullQuote].** "…whose deed follows his word…" in large italic with the CTA repeated.
+1. **Hero [LodgeHero].** Deep-purple band. The Lodge cutout spans the band (up to 1800px, centred) with a giant gold ΣΑΕ behind its roofline: the Σ's lower half sinks into the big tree on the left, the Α's feet go behind the roof and dormer, and the Ε's lower part is cut by the roof and the trees on the right; only the tops of the letters rise into the dark band (numbers in 7.8). The letters are decorative (`aria-hidden`). The H1 "At Purdue since 1893.", the lead line, the gold "Join SAE" button (seasonal CTA) and "For parents: safety and housing" sit on the dark band, never over the photo: above the art from 900px (H1 left 7/12, lead and buttons right 5/12), below it on phones (left-aligned, full-width button).
+2. **Rush banner [RushBanner]**, only between its start and end dates (above the header).
+3. **Who we are.** Text left (5), the stone photo framed on the right (7). Under it the creed line as a pull quote, centred in the container, max 44rem, left-aligned text, gold quote mark.
+4. **By the numbers** (violet-grey). Chapter numerals (1893, 1,400+, $10,000+; "brothers this semester" when filled) in even rows: one column on phones, three across from 600px (four items: two by two, four across from 900px). Then a smaller row "Sigma Alpha Epsilon nationally" with "As of December 2026, from sae.net": two columns on phones with the odd last figure across the row, all five in one row from 900px.
+5. **Why join [NumberedList].** Four numbered reasons in two columns, button to Recruitment. No photo.
+6. **Philanthropy [NumberBand].** Deep purple, $21,690 (Fall 2018, labeled) left, text and link right.
+7. **Lately [Ledger].** Dated list from `content/news.json`. Hidden when empty.
+8. **Around the Lodge [InstagramFeed]** (violet-grey). Widget when configured; otherwise a purple @saepurdue tile and up to four chapter photos, leaving out the stone photo already shown in "Who we are". On phones the tile is a full-width bar and the photos pair up (an odd last photo spans the row); from 600px tile and photos form one row of equal squares, each at most 18rem.
+9. **Links [ActionList]**, two columns: Parents, Recommend a recruit, Alumni, Academics.
 
 ### About `/about/`
 
-Masthead with H1 "About Indiana Beta" and the painting (framed, credited). In-page jump links (horizontal scroll on mobile). Sections: Who we are (short) · History timeline (years in a left rail, link to full history) · The True Gentleman (full creed as a pull quote) · Exec board (2-column grid on mobile, 4 on desktop, Eminent Archon tile larger; photo or monogram tile, name, position, major, bio in a disclosure) · Past officers link · Brother composite (names and majors by class year; nothing else is stored) · Awards (two-column ledger: national, Purdue).
+Masthead with H1 "About Indiana Beta". In-page jump links (horizontal scroll on mobile). Sections: Who we are (the painting, framed and credited, beside the text; the membership numerals below both, across the full container, three across from 600px) · History timeline (years in a left rail, link to full history; the 1856 entry names Tuscaloosa and Noble Leslie DeVotie, from sae.net) · The True Gentleman (full creed as a pull quote) · Exec board (2-column grid on mobile, 4 on desktop, Eminent Archon tile larger; photo or monogram tile, name, position, major, bio in a disclosure) · Past officers link · Brother composite (names and majors by class year; nothing else is stored) · Awards (two-column ledger: national, Purdue).
 
 ### Recruitment `/recruitment/`
 
-1. **Hero [CutoutHero].** Deep purple field, the Lodge cutout sitting on it, "1893" huge behind the roofline. H1 "Rush SAE." Dates card when rush dates are set, otherwise a plain line inviting recruits to sign up and visit the Lodge (no "recruits year-round" claim, which no source supports).
+1. **Hero [PageHero].** Dark masthead: eyebrow, H1 "Rush SAE.", a plain line inviting recruits to sign up and visit the Lodge (no "recruits year-round" claim, which no source supports) and a gold "Sign up" button, with the stone photo beside it (7 columns of 12 from 900px, below the text on phones). Rush dates show in their own dark section when set.
 2. **Sign up [FormBlock].** Interest form from config. Hidden when no form is set (the contact block stays).
-3. **Why join [Four reasons beside one tall photo].** Grades, intramurals, the alumni network, the Lodge. Each 40–70 words tied to a fact from the old site.
+3. **Why join [NumberedList, two columns].** Grades, intramurals, the alumni network, campus leadership. Each 40–70 words tied to a fact from the old site.
 4. **Events [Ledger].** From `content/events.json` (type recruitment). Hidden when empty.
 5. **FAQ [Accordion].** Time commitment, what happens after a bid, hazing (always shown), living in the Lodge, cost, alcohol-free recruitment, GPA. Questions without a confirmed answer stay hidden.
 6. **Contact [ContactCard].** Recruitment chair(s) when set, always recruitment@saepurdue.com. Video (click to load) and the brochure PDF when it is in the repo.
@@ -148,7 +157,7 @@ Masthead "Alumni" with the painting. Action list (big tap rows: Update your info
 
 ### Parents `/parents/`
 
-Masthead with the stone photo. Safety and risk management (no pledging, 96-hour bid-to-initiation, alcohol-free recruitment, anti-hazing statement with reporting routes) · Contacts (Health and Safety Director and others, only those set in content; the alumni email always) · Housing (only confirmed facts) · Parents' weekend (hidden until dates are set).
+Masthead. Safety and risk management, attributed to SAE (no pledging and 96-hour bid-to-initiation, Phoenix Member Education with at least 18 lessons a year, zero tolerance and "We do not believe in or support hazing of any kind.", Good Samaritan Policy, Amnesty Policy, alcohol-free recruitment, Minerva's Shield, dues: "financially current or on an approved payment plan") · If something is wrong (reporting routes) · Who to call (chapter contacts set in content, the chapter email, then SAE national: Education Team education@sae.net and central office (847) 475-1856) · The Lodge (text with the stone photo) · Parents' weekend (hidden until dates are set).
 
 ### Members `/members/`
 
@@ -156,52 +165,71 @@ Plain list of link-outs from `content/config/members.json`. The page and its foo
 
 ### 404
 
-Cutout Lodge on purple, "This page moved or never existed", links to the six main pages.
+Dark masthead, "This page isn't here.", links to Home and the six main pages.
 
 ## 7. Visual direction
 
-### 7.1 Idea: "the carved stone and the printed program"
+### 7.1 Idea: "the carved stone at night"
 
-The stone on the lawn has big serif capitals and one date. A good printed event program has generous paper, tight rules, and numbers in neat columns. The site borrows both: very large serif headlines, warm paper, gold used as a rule or a numeral, deep purple as the night color for bands and the footer, photography big and square-cornered.
+The stone on the lawn has big serif capitals and one date. The site borrows that: very large serif headlines, gold used as a rule or a numeral, deep purple as the night colour for the hero, bands and footer, and plain white pages in between so the photos and numbers carry the colour. Round 1 used warm cream "paper"; it read as dated and beige and is gone.
 
 ### 7.2 Type
 
-- **Display: Fraunces** (variable, OFL, self-hosted). A soft, old-style serif with real character at large optical sizes. Headlines at weight 500 to 600, opsz at max, tight tracking (−0.02em); italic for the creed and the odd emphasized word.
-- **Text and UI: Public Sans** (variable, OFL). Plain, sturdy, very readable on phones. Labels: 0.8125rem, weight 650, uppercase, 0.08em tracking. Tabular numerals for ledgers and the scoreboard.
-- **Greek letters:** Fraunces has no Greek, so the font stack falls back to Literata's Greek subset (loaded only when Greek characters appear, via `unicode-range`).
-- Fluid type scale with `clamp()`: hero 3.25→7rem, H1 2.6→5rem, H2 2→3.25rem, H3 1.35→1.75rem, lead 1.2→1.4rem, body 1.0625rem (17px) floor, small 0.875rem. Body line height 1.6, display 0.95–1.05.
+- **Display: Fraunces** (variable, OFL, self-hosted). Headlines at weight 520, opsz automatic, tight tracking (−0.02em); italic for the creed.
+- **Text and UI: Public Sans** (variable, OFL). Labels: 0.8125rem, weight 650, uppercase, 0.09em tracking. Tabular numerals for ledgers and the scoreboard.
+- **Greek letters:** Fraunces has no Greek, so Greek falls back to Literata's Greek subset (loaded only when Greek characters appear, via `unicode-range`). The hero's ΣΑΕ is set in Literata directly, weight 600.
+- Fluid scale with `clamp()`, one step tighter than round 1 so headlines stay at one or two lines on desktop: hero 2.75→5.25rem, H1 2.35→4rem, H2 1.8→2.7rem, H3 1.25→1.55rem, lead 1.125→1.3rem, body 1.0625rem (17px), small 0.9rem. Numerals 2.75→4.5rem; national row 1.75→2.25rem; band figure 4→8.5rem.
 
 ### 7.3 Palette
 
+No cream anywhere. Ratios are from `npm run contrast` (full table in `docs/qa-report.md`).
+
 | Token | Hex | Use |
 |---|---|---|
-| `--purple` | #6B4A90 | Brand purple. Links, secondary buttons, accents. White on it 7.0:1. |
-| `--purple-deep` | #24152F | Night bands, footer, scoreboard. Paper on it 15.6:1. |
-| `--gold` | #F4BE1D | CTA fill, numerals and rules on dark, focus ring on dark. Ink on gold 10.6:1. Never gold text on paper. |
-| `--gold-ink` | #7A5800 | Gold-colored small text on paper (eyebrows). 5.9:1 on paper. |
-| `--paper` | #F6F1E7 | Page background. |
-| `--ink` | #1D1424 | Text. 16:1 on paper. |
-| `--muted` | #5B5363 | Secondary text. 6.6:1 on paper. |
-| `--line` | #DCD2C2 | Hairlines (decorative). |
+| `--bg` | #FFFFFF | Page background. Ink on it 18.7:1. |
+| `--bg-alt` | #F4F2F7 | Cool, faintly violet grey for alternating sections. Muted text on it 6.6:1. |
+| `--ink` | #16101C | Text. |
+| `--muted` | #5A5463 | Secondary text. 7.3:1 on white. |
+| `--line` | #E3DFE9 | Hairlines (decorative). |
+| `--purple-deep` | #1F1230 | Hero, dark bands, footer, menu. Light text (#F6F3F9) on it 16.1:1. |
+| `--purple` | #5B3A86 | Buttons, numbers, focus ring on light. White on it 8.8:1. |
+| `--purple-ink` | #4A2F6E | Links and ledger dates on light. 10.9:1 on white. |
+| `--gold` | #F2B81B | Button fill, and gold on dark only (eyebrows, figures, ΣΑΕ, focus ring). 9.8:1 on deep purple; ink on gold 10.4:1. |
+| `--gold-ink` | #7A5800 | Gold-coloured small text on white or grey only. 6.5:1 / 5.9:1. |
+| `--on-dark`, `--on-dark-muted` | #F6F3F9, #CDC3DA | Text on deep purple. 16.1:1 / 10.5:1. |
 
-Purple is the voice, gold is the punctuation: under 10% of any screen. No gradients except the bottom scrim on photos for legible text. No glows, no glass, no blue.
+Purple is the voice, gold is the punctuation. No gradients except the masks that fade the cutout's cut edges into the hero band. No glows, no glass, no blue.
 
 ### 7.4 Spacing and grid
 
-4px base; scale 4/8/12/16/24/32/48/64/96/128/160. Section padding 4rem mobile, 6–8rem desktop, varied on purpose. Grid: single column with 20px margins on mobile, 12 columns with 24px gutters from md. Square photo corners; 2px radius on buttons and inputs only. Rules instead of shadows. Buttons at least 48px tall; tap targets at least 44px.
+- **One container:** `.wrap`, max 76rem, centred, gutter `clamp(1.25rem, 0.8rem + 2vw, 2.5rem)`. Every section's content lives in it. Nothing breaks out with `100vw` maths; the only full-width things are section backgrounds and the hero art (full width up to 1800px, centred on the same axis as the container).
+- **One grid:** `.cols`, one column on phones; from 900px `minmax(0, 5fr) minmax(0, 7fr)` (heading or intro left, content right), with `--wide-first` (7/5) and `--even` (1/1) variants, gap `clamp(2rem, 4vw, 4rem)`. A column whose partner is hidden spans the row (max 48rem) instead of leaving a hole. No offset placements, no inline `grid-column`.
+- **One rhythm:** `--section: clamp(3.5rem, 2.5rem + 4vw, 6rem)` top and bottom. Consecutive sections on the same background get a 1px `--line` hairline at container width instead of more padding. Inside a block, `.stack` spaces children with `--flow` (1rem, or 1.5rem for `.stack--lg`); `--head-gap` (1.5→2.5rem) separates a section heading from its content.
+- Light sections alternate white and `--bg-alt`; dark bands are deliberate (hero, philanthropy, report, creed, athletics, scholarships, Lion's Tale, give).
+- Square photo corners; 2px radius on buttons and inputs only. Rules instead of shadows. Buttons at least 48px tall; tap targets at least 44px.
 
 ### 7.5 Image treatment
 
-Photos full-bleed or bleeding off one edge, never in rounded cards. Archival images (the painting) get a 1px gold keyline and an italic caption. All images built with Astro's image pipeline to AVIF and WebP at several widths, `sizes` per layout, lazy below the fold, the hero eager with `fetchpriority="high"`. Every image has alt text from the content file; the decorative shield has empty alt. OG image: a 1200×630 crop of the stone photo, generated at build. Favicon and touch icons generated from the shield.
+Photos sit inside the container, never bleeding off one edge. The stone photo on Home sits in a thin frame (1px line, 0.5rem violet-grey mat); the painting gets a 1px gold-ink keyline and an italic caption. All images go through Astro's image pipeline at several widths with `sizes` per layout, lazy below the fold; the hero cutout (Home) and stone photo (Recruitment) load eagerly with `fetchpriority="high"`. OG image: a 1200×630 crop of the stone photo. Icons are generated from the shield on white.
 
 ### 7.6 Motion
 
-One hero moment per page: the hero photo settles from scale 1.05 to 1 over 1.1s and the headline lines rise out of a mask, staggered 90ms. Scroll reveals: section headings, numerals and photos fade up 16px once, via one shared IntersectionObserver. Hover changes only links (underline), buttons (fill) and gallery tiles (slight zoom). No parallax, no scroll-jacking, only `transform` and `opacity` animate. Under `prefers-reduced-motion: reduce` everything appears in its final state with no movement.
+Home hero: the house rises 10px (600ms) while the ΣΑΕ fades and slides up behind it (700ms); the copy fades in. Recruitment hero photo settles from 1.03 scale (700ms). Scroll reveals: some photos, numerals and the pull quote fade up 16px once. Hover changes only links, buttons and gallery tiles. No parallax, no scroll-jacking; only `transform` and `opacity` animate. Under `prefers-reduced-motion: reduce` everything appears in its final state.
 
 ### 7.7 Components
 
-Header and MobileMenu · SeasonalCTA · RushBanner · StoneHero · CutoutHero · Masthead · NumeralRail · SplitFeature · NumberedList · Ledger · Timeline · PullQuote · RosterGrid · CompositeList · NumberBand · Scoreboard · Accordion · Tabs · FormBlock · InstagramFeed · Gallery + Lightbox · ActionList · ContactCard · Footer.
+Header and MobileMenu · SeasonalCTA · RushBanner · LodgeHero (Home) · PageHero (Recruitment, 404) · Masthead · Cols · NumberedList · Numerals (chapter and national) · Ledger · Timeline · PullQuote · RosterGrid · CompositeList · NumberBand · Scoreboard · Accordion · Tabs · FormBlock · InstagramFeed · Gallery + Lightbox · ActionList · ContactCard · Footer.
 
+### 7.8 The Home hero, in numbers
+
+The source cutout `assets/hero/lodge-cutout.webp` is 1632×685 with a transparent sky. Measured from its alpha channel: the big tree is opaque from the very top edge for x ≈ 5–50%; the open sky runs from x ≈ 50% to 88%, down to the roofline at about 36–44% of the image height (x 52–75%) and the trees at about 26–34% (x 77–87%); trees on the right are opaque from the top beyond x ≈ 90%.
+
+- **Clean copy.** The hero uses `assets/hero/lodge-cutout-clean.webp`, written by `node scripts/defringe.mjs` from the source. In the sky part of the photo (rows above y = 300, outside the white dormer, whose shaded trim is bluish too) every pixel where blue dominates (b > r + 25, b > g, b > 150) is leftover sky and becomes transparent; within 2px of the transparent area any blue cast is neutralised and the alpha is eroded by 1px. Blue-dominant opaque pixels in the top 300 rows: 13,885 before, 3,448 after, all of them in the dormer (10,437 outside it before, 0 after; 10 in Astro's 1632px re-encode). Re-run it whenever the source cutout changes.
+- **Locked to the image.** `.hero-stage` has `aspect-ratio: 1632 / 685`. Inside it the photo and an SVG share the same box; the SVG's `viewBox="0 0 1632 685"` is the photo's own pixel grid, so the letters scale and stay in place at every width (this does the job the brief gives to container-query units, exactly).
+- **Letters:** one `<text>` "ΣΑΕ" (U+03A3, U+0391, U+0395), Literata 600, `font-size` 520 (31.9% of the image width), baseline at y = 300 (44% of the image height), each letter centred on its own x: Σ 600, Α 965, Ε 1320 (36.8%, 59.1%, 80.9%; the Α sits a little left of centre between its neighbours so the ink gaps match). The word sits over the middle of the house so every letter's feet go behind something: the Σ's lower half behind the big tree, the Α's feet behind the roof and dormer, the Ε's lower part behind the roof and the right-hand trees. Cap height is 0.701 em, so cap tops sit 0.701 × 520 − 300 ≈ 65px (4% of the width) above the photo: `.hero-stage` gets `margin-top: calc(4cqw + …)` (`4vw` fallback). Chosen on 2026-12-17 from composites of the clean cutout: an earlier setting (600 / baseline 200) left the Α floating above the roof with no overlap, which missed the point of the effect.
+- **Edges:** the tree is cut flat at the photo's top edge, so the top 12% of the photo fades into the band (CSS mask). From 1800px wide the left and right 7% fade too.
+- **Font:** the Literata Greek subset (`literata-greek-wght-normal.woff2`) is preloaded on Home only, so the letters do not swap in late.
+- **Copy:** never over the photo. From 900px it sits above the art; below 900px the art comes first and the copy follows on the dark band.
 ## 8. Content model, config and the placeholder rule
 
 Stack: **Astro** static output, plain CSS with custom properties, content in JSON under `content/`. Hosting: **Netlify** (config in `netlify.toml`); Cloudflare Pages works with the same build command and the same `_redirects` file.
