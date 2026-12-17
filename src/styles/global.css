@@ -276,11 +276,11 @@ body.menu-open { overflow: hidden; }
 .hero-art { order: -1; width: 100%; max-width: 1800px; margin-inline: auto; container-type: inline-size; }
 .hero-stage {
   position: relative; aspect-ratio: 1632 / 685;
-  /* Room for the letters' tops, which rise 13.6% of the image width above the photo
+  /* Room for the letters' tops, which rise 4% of the image width above the photo
      (cap height 0.701 × 600 − baseline 200 = 221 of 1632 px), plus a little air.
      vw is the fallback where container units are missing (the art is full width there). */
-  margin-top: calc(13.6vw + 1rem);
-  margin-top: calc(13.6cqw + 1rem);
+  margin-top: calc(4vw + 1rem);
+  margin-top: calc(4cqw + 1rem);
 }
 .hero-letters {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0;
@@ -301,7 +301,7 @@ body.menu-open { overflow: hidden; }
   .home-hero { padding-bottom: 0; }
   .hero-copy { padding-top: clamp(3rem, 2rem + 2vw, 4.5rem); }
   .hero-art { order: 0; }
-  .hero-stage { margin-top: calc(13.6vw + clamp(2rem, 3vw, 3.5rem)); margin-top: calc(13.6cqw + clamp(2rem, 3vw, 3.5rem)); }
+  .hero-stage { margin-top: calc(4vw + clamp(2rem, 3vw, 3.5rem)); margin-top: calc(4cqw + clamp(2rem, 3vw, 3.5rem)); }
 }
 /* Wider than the art: soften its left and right edges into the band as well. */
 @media (min-width: 1800px) {
