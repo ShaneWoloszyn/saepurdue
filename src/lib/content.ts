@@ -70,7 +70,7 @@ export function currentBanner(today = todayISO()): Banner | undefined {
 export function rushDates(today = todayISO()) {
   const r = season.rushDates;
   if (!ok(r.term) || !notPast(r.end, today)) return undefined;
-  const events = keep(r.events as Record<string, string>[], ['date', 'title']).filter((e) => isoDate(e.date) && notPast(ok(e.endDate) ? e.endDate : e.date, today));
+  const events = keep(r.events as Record<string, string>[], ['date', 'title']).filter((e) => isoDate(e.date) && notPast(isoDate(e.endDate) ? e.endDate : e.date, today));
   return events.length ? { term: r.term, events } : undefined;
 }
 

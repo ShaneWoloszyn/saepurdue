@@ -110,7 +110,7 @@ const jumps = [['philanthropy', 'Philanthropy'], ['athletics', 'Athletics'], ['c
       <div class="wrap grid-12">
         <h2 class="h2" id="news-h" style="grid-column: 1 / span 4">News</h2>
         <ul class="ledger" style="grid-column: 6 / span 7">
-          {items.map((n) => <li><span class="when">{formatDate(n.date, { month: 'short', year: 'numeric' })}</span><p class="what">{ok(n.href) ? <a href={n.href}>{n.title}</a> : n.title}{ok(n.text) && <span class="who">{n.text}</span>}</p></li>)}
+          {items.map((n) => <li><span class="when">{formatDate(n.date, { month: 'short', year: 'numeric' })}</span><p class="what">{ok(n.href) && /^(https:\/\/|\/)/.test(n.href) ? <a href={n.href}>{n.title}</a> : n.title}{ok(n.text) && <span class="who">{n.text}</span>}</p></li>)}
         </ul>
       </div>
     </section>

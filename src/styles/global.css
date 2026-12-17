@@ -302,6 +302,7 @@ body.menu-open { overflow: hidden; }
 .on-dark .ledger { border-top-color: var(--paper); }
 .on-dark .ledger li { border-bottom-color: rgba(246, 241, 231, 0.18); }
 .on-dark .ledger .when { color: var(--gold); }
+.on-dark .ledger .who { color: #cfc4dc; }
 @media (max-width: 420px) { .ledger li { grid-template-columns: 5.25rem 1fr; gap: 0.25rem 0.9rem; } }
 
 .band { background: var(--purple-deep); color: var(--paper); padding-block: clamp(3.5rem, 2rem + 6vw, 7rem); }

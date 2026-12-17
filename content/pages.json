@@ -41,7 +41,7 @@
     },
     "events": {
       "title": "Homecoming and alumni events",
-      "empty": "No alumni events are scheduled right now. Follow @saepurdue on Instagram for Homecoming and Founders' Day Gala news.",
+      "empty": "No alumni events are scheduled right now. Follow @saepurdue on Instagram for chapter news.",
       "founders": "Every year the chapter's Founders' Day Gala recognizes brothers' academic achievements, and all alumni are welcome to attend."
     },
     "give": {
@@ -90,7 +90,7 @@
     "housing": {
       "title": "The Lodge",
       "text": "Brothers live in the Lodge at 406 Littleton St., a renovated, fully air-conditioned house on more than three acres. More than 80 brothers lived in during Fall 2021.",
-      "source": "Lodge details from the chapter's 2024 recruitment brochure."
+      "source": "House details from the chapter's 2024 recruitment brochure; the Fall 2021 figure is from the chapter's membership page."
     },
     "parentsWeekend": {
       "title": "Parents' weekend",

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Masthead from '../../components/Masthead.astro';
-import { ok, keep, mustAsset, asset, yearsSinceFounding } from '../../lib/content';
+import { ok, keep, mustAsset, asset } from '../../lib/content';
 import stats from '../../../content/stats.json';
 import pages from '../../../content/pages.json';
 import history from '../../../content/history.json';
@@ -38,7 +38,6 @@ const jumps = [
       <div class="body stack">
         <h2 class="h2" id="who">Who we are</h2>
         {p.whoWeAre.filter(ok).map((t) => <p>{t}</p>)}
-        <p>Indiana Beta has been at Purdue for {yearsSinceFounding()} years.</p>
         {membership.length > 0 && (
           <ul class="numerals" style="list-style:none;margin-top:1.5rem">
             {membership.map((n) => <li class="item"><p class="numeral tnum">{n.value}</p><p class="label">{n.label} <span class="term">· {n.term}</span></p></li>)}

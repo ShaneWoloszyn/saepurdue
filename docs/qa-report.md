@@ -82,9 +82,7 @@ The large outlined "1893" and "404" numerals are decorative and hidden from scre
 | saepurdue.causevox.com | Loads, titled "Indiana Beta Annual Fund". |
 | purdue.edu/hotline | Purdue's anonymous misconduct hotline. |
 | purdue.edu/fscl/resources/risk-management.php | FSCL health and safety resources. |
-| purdue.edu/fscl/resources/reports.html | FSCL chapter reports (checked earlier). |
 | sae.guardianconduct.com/incident-reporting | Loads as "Guardian, Sigma Alpha Epsilon", but the reader saw no form text; confirm it is SAE's current incident form (listed in the handoff). |
-| purdue.edu/odos/…/disciplinary_status.html | Could not be read here; confirm it opens. |
 | sae.net, instagram.com/saepurdue, facebook.com/saepurdue, x.com/saepurdue | Blocked from this environment; click once on the preview. |
 
 ## Performance notes

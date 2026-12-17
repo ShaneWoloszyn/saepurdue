@@ -2,7 +2,7 @@
   "_help": "Copy for the Recruitment page. FAQ answers containing [TODO] are hidden; the hazing answer always shows.",
   "hero": {
     "title": "Rush SAE.",
-    "lead": "SAE recruits all year. Sign up, come by the Lodge, and meet the guys.",
+    "lead": "Sign up, come by the Lodge at 406 Littleton St., and meet the guys.",
     "imageAlt": "The SAE Lodge on Littleton Street"
   },
   "signUp": {
@@ -68,7 +68,7 @@
       },
       {
         "q": "When is rush?",
-        "a": "SAE recruits all year. Dates for each semester are posted on this page and on Instagram at @saepurdue, and you can email recruitment@saepurdue.com any time."
+        "a": "Rush schedules are posted on Instagram at @saepurdue, and you can email recruitment@saepurdue.com any time."
       }
     ]
   },

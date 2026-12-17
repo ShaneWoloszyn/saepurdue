@@ -110,7 +110,7 @@ const lately = keep(news.items as Record<string, string>[], ['date', 'title']).f
         <h2 class="h2" id="lately" style="grid-column: 1 / span 4">{home.highlights.title}</h2>
         <ul class="ledger" style="grid-column: 5 / span 8">
           {lately.map((n) => (
-            <li><span class="when">{formatDate(n.date, { month: 'short', year: 'numeric' })}</span><p class="what">{ok(n.href) ? <a href={n.href}>{n.title}</a> : n.title}{ok(n.text) && <span class="who">{n.text}</span>}</p></li>
+            <li><span class="when">{formatDate(n.date, { month: 'short', year: 'numeric' })}</span><p class="what">{ok(n.href) && /^(https:\/\/|\/)/.test(n.href) ? <a href={n.href}>{n.title}</a> : n.title}{ok(n.text) && <span class="who">{n.text}</span>}</p></li>
           ))}
         </ul>
       </div>
