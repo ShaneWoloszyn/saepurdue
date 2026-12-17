@@ -40,6 +40,7 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--text);
@@ -461,3 +462,7 @@ dialog.lightbox button { min-height: 44px; min-width: 44px; background: var(--pa
 @media print {
   .site-header, .site-footer, .menu-sheet, .rush-banner { display: none; }
 }
+
+a[href^='tel:'] { white-space: nowrap; }
+.form-block { color: var(--ink); }
+.on-dark .form-block a:not(.btn) { color: var(--purple-ink); }

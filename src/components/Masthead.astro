@@ -2,7 +2,7 @@
 interface Props { eyebrow?: string; title: string; lead?: string }
 const { eyebrow, title, lead } = Astro.props;
 ---
-<header class="masthead">
+<div class="masthead">
   <div class="wrap grid-12">
     <div class="title">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
@@ -11,4 +11,4 @@ const { eyebrow, title, lead } = Astro.props;
     </div>
     {Astro.slots.has('default') && <div class="aside"><slot /></div>}
   </div>
-</header>
+</div>

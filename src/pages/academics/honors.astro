@@ -18,8 +18,8 @@ const panels = [
   <section class="section" style="padding-top:2rem">
     <div class="wrap tabs" data-tabs>
       <div role="tablist" aria-label="Honors lists" hidden>
-        <button role="tab" id="tab-scholastic" aria-controls="scholastic" aria-selected="true">{honors.scholastic.title}</button>
-        {panels.map((p) => <button role="tab" id={`tab-${p.id}`} aria-controls={p.id} aria-selected="false" tabindex="-1">{p.data.title}</button>)}
+        <button type="button" role="tab" id="tab-scholastic" aria-controls="scholastic" aria-selected="true">{honors.scholastic.title}</button>
+        {panels.map((p) => <button type="button" role="tab" id={`tab-${p.id}`} aria-controls={p.id} aria-selected="false" tabindex="-1">{p.data.title}</button>)}
       </div>
 
       <section role="tabpanel" id="scholastic" aria-labelledby="tab-scholastic" tabindex="0">

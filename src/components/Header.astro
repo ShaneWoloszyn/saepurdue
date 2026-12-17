@@ -34,7 +34,7 @@ const current = (href: string) => (path === href || path.startsWith(href) ? 'pag
     <a class="brand" href="/" style="color:var(--paper)"><span class="brand-word"><span lang="el">ΣΑΕ</span> Purdue</span></a>
     <button class="menu-btn" type="button" data-menu-close>Close</button>
   </div>
-  <nav aria-label="Main">
+  <nav aria-label="Site menu">
     <ul>
       <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
       {nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}

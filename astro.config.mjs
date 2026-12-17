@@ -7,5 +7,5 @@ export default defineConfig({
   build: { format: 'directory' },
   image: { responsiveStyles: false },
   devToolbar: { enabled: false },
-  integrations: [sitemap({ filter: (page) => !/\/(thanks|members)\/$/.test(page) })],
+  integrations: [sitemap({ filter: (page) => !/\/(thanks|members|404)\/$/.test(page) })],
 });
