@@ -1,6 +1,6 @@
 # QA report
 
-Run on 2026-12-17 against the built site (`npm run build`, 14 pages).
+Run on 2026-12-17 against the built site (`npm run build`, 14 pages). Re-run the same day after the round 2 redesign (`docs/redesign-brief.md`); the round 2 results come first, the round 1 findings follow as a record.
 
 ## How it was tested, and what could not be
 
@@ -12,13 +12,44 @@ This build environment has no web browser, and its network rules block downloadi
 | Internal links and files exist | `scripts/check-build.mjs` | Pass, 0 broken |
 | One `<h1>` per page, `lang`, every image has `alt` | `scripts/check-build.mjs` | Pass |
 | HTML validity and accessibility rules (landmarks, labels, ids, ARIA, buttons) | `html-validate` 9, recommended rules | Pass after fixes below |
-| Colour contrast | WCAG formula on every text/background pair in the palette | Pass (all text 5.3:1 or better; see table) |
+| Colour contrast | `npm run contrast` (WCAG formula, colours read from `global.css`) | Pass: all text 5.9:1 or better except gold on the purple issue tile, 4.9:1 (see table) |
 | External links | Web reader (direct requests are blocked here) | See table |
-| Layout at 360, 390, 430, 768, 1280, 1440 | Manual walk-through of the CSS at each width | Fixes below |
+| Layout at 360, 390, 430, 768, 1280, 1440, 1920, 2560 | Manual walk-through of the CSS at each width, plus scaled mock-ups of the Home hero drawn from the real image and fonts (390, 1024, 1440, 2560) | Pass after the fixes in round 2 below |
 | Reduced motion | CSS review | Pass: every animation and smooth scroll sits inside `prefers-reduced-motion: no-preference`, with a global override for `reduce` |
 | Keyboard and focus | Code review of markup and `src/scripts/site.ts` | Pass, with the fixes below |
 
-## Findings and fixes
+## Round 2 (redesign) results
+
+Build: `npm run build` passes ("Site check passed: 14 pages, no placeholders, no broken internal links."). `html-validate` (recommended rules, project config) on every page in `dist/`: no errors. Contrast: table below, all pass.
+
+**Width walk-through.** Every section's content now sits in one centred 76rem container, so at 1280, 1440, 1920 and 2560 the left edge of every heading, paragraph, photo and list is the same line, and the right edge mirrors it. The only things wider than the container are section backgrounds and the Home hero art (full width up to 1800px, centred on the same axis).
+
+| Width | What was checked | Result |
+|---|---|---|
+| 360 | Header (logo + Menu; Join button hidden below 380px as before); hero art 360px wide, ΣΑΕ about 132px tall, tops 16px below the band edge; H1 on two lines; full-width Join button; national figures in two columns (148px each, longest "258,000+" about 105px); ledger date column 5.25rem | No overflow. Nothing uses `100vw`; the SVG letters stay inside 23–97% of the art width; `body { overflow-x: clip }` stays as a safety net. |
+| 390 / 430 | Header row about 332px of 349px; hero as 360 | Pass |
+| 768 | Everything single column (two columns start at 900px); chapter numerals two per row; national row four plus one | Pass; the odd last item in each grid is accepted |
+| 900–999 | Two-column layouts begin; hero copy above the art (H1 in 7/12, about 468px, two lines at 65px); desktop nav still behind Menu until 1000px | Pass |
+| 1280 / 1440 | Hero: copy, then ΣΑΕ (tops about 58px under the buttons at 1440), then the Lodge; at 1440×900 the fold falls on the lawn below the ground floor. Numerals three across (about 357px columns; "$10,000+" about 260px). Band figure "$21,690" in the 7/12 column. | Pass |
+| 1920 / 2560 | Container 1216px centred; hero art 1800px centred, its left and right 7% faded into the band; text column and art share the centre line | Pass; nothing looks pushed to one side |
+
+| # | Finding (round 2) | Fix |
+|---|---|---|
+| R1 | Layout read as shoved right at 2560: photos bled to the screen edge with `100vw` maths while text sat in the container; 12-column offsets left 300px voids between headings and their text; the pull quote hung right; the ghost "1893" overlapped the H1. | One container, one 5/7 grid with no offsets, no bleed maths, pull quote centred at 44rem, ghost numeral removed. All inline `grid-column` and spacing styles removed from pages. |
+| R2 | Cream backgrounds (`--paper`, `--paper-2`), including baked into the app icons and `site.webmanifest`. | White and violet-grey; icons regenerated on white; manifest and `theme-color` #FFFFFF. No cream hex value remains in `src/`, `public/` or `scripts/`. |
+| R3 | Spacing stacked differently per section (`section--tight`, `rule-top`, 6rem split offsets, inline margins). | One `--section` value; hairline between same-background sections; `.stack` flow spacing. |
+| R4 | The cutout's big tree is cut flat at the photo's top edge, which showed as a hard line against the band once letters sat behind it. | Top 12% of the photo fades into the band (CSS mask); above 1800px the sides fade too. |
+| R5 | Hero letters placed with a font's line box would shift when Literata is late or a fallback draws them. | Letters are SVG text in the image's own coordinate grid, each glyph centred on its own x, baseline fixed. |
+| R6 | A two-column section whose second column is hidden (Lion's Tale with no PDFs yet) would leave an empty half. | `.cols > :only-child` spans the row (max 48rem). |
+| R7 | Action-list rows (Home links, Academics honors) laid the title, sub-line and arrow side by side, because the title was a bare text node in a flex row. | Rows are a small grid: title, sub-line under it, arrow on the right. |
+| R8 | Recruitment hero and Home "Who we are" both use the stone photo, and Recruitment's Why join used it a third time. | Recruitment Why join is now a typographic two-column list. |
+
+The cutout has a faint blue fringe along the tree edges where the sky was removed; it shows against the deep purple. Not fixable in CSS; a cleaner cut is listed in the handoff.
+
+## Round 1 findings and fixes
+
+Rows 8, 15 and 16 concern the round 1 stone-photo hero, which round 2 replaced.
+
 
 | # | Finding | Fix |
 |---|---|---|
@@ -55,25 +86,39 @@ This build environment has no web browser, and its network rules block downloadi
 | 26 | Footer links were 40px tall. | 44px. |
 | 27 | Banner could show without link text; 404 left out two main pages; philanthropy band had no heading; officer photo folder didn't match the docs; Node version mismatch. | All fixed. |
 
-## Contrast
+## Contrast (round 2)
 
-| Text / background | Ratio |
-|---|---|
-| Ink on paper | 15.8 |
-| Muted grey on paper / paper-2 / white | 6.5 / 6.0 / 7.3 |
-| Gold-ink labels on paper / paper-2 | 5.8 / 5.3 |
-| Purple on paper (years, numbers) | 6.2 |
-| Paper on deep purple | 15.3 |
-| Gold on deep purple | 10.0 |
-| Ink on gold button | 10.4 |
-| White on purple button | 7.0 |
-| Footer small print on deep purple | 10.3 |
-| Home hero text on mobile (now on deep purple below the photo, not over it) | 15.3 |
-| Gold labels (eyebrows) on every dark area: footer, bands, Recruitment and 404 heroes, mobile home hero | 10.0 |
-| Focus ring: purple on light areas / gold on dark areas | 6.2 / 10.0 (non-text, needs 3) |
-| Form field borders on white | 3.5 (non-text, needs 3) |
+Output of `npm run contrast`. 4.5 is the minimum for normal text; 3 for large text (24px+, or 18.7px+ bold) and for non-text parts such as focus rings and field borders.
 
-The large outlined "1893" and "404" numerals are decorative and hidden from screen readers.
+| Text / background | Colours | Ratio | Needs | Result |
+|---|---|---|---|---|
+| Body text on white | #16101c on #ffffff | 18.67 | 4.5 | Pass |
+| Body text on violet-grey sections | #16101c on #f4f2f7 | 16.79 | 4.5 | Pass |
+| Muted text on white | #5a5463 on #ffffff | 7.28 | 4.5 | Pass |
+| Muted text on violet-grey | #5a5463 on #f4f2f7 | 6.55 | 4.5 | Pass |
+| Gold-ink eyebrows and labels on white | #7a5800 on #ffffff | 6.51 | 4.5 | Pass |
+| Gold-ink eyebrows and labels on violet-grey | #7a5800 on #f4f2f7 | 5.86 | 4.5 | Pass |
+| Purple-ink links, ledger dates, national figures on white | #4a2f6e on #ffffff | 10.92 | 4.5 | Pass |
+| Purple-ink on violet-grey | #4a2f6e on #f4f2f7 | 9.82 | 4.5 | Pass |
+| Purple timeline years and list numbers (24px+) on white | #5b3a86 on #ffffff | 8.77 | 3 | Pass |
+| Purple timeline years and list numbers on violet-grey | #5b3a86 on #f4f2f7 | 7.89 | 3 | Pass |
+| White on purple (button, Instagram tile, issue tile, monogram) | #ffffff on #5b3a86 | 8.77 | 4.5 | Pass |
+| White on purple-ink (hover) | #ffffff on #4a2f6e | 10.92 | 4.5 | Pass |
+| Ink on gold (Join button, rush banner) | #16101c on #f2b81b | 10.35 | 4.5 | Pass |
+| Ink on gold hover | #16101c on #f7c94d | 11.93 | 4.5 | Pass |
+| Light text on deep purple (hero, bands, footer, menu) | #f6f3f9 on #1f1230 | 16.09 | 4.5 | Pass |
+| Muted light text on deep purple | #cdc3da on #1f1230 | 10.45 | 4.5 | Pass |
+| Gold on deep purple (eyebrows, figures, ledger dates) | #f2b81b on #1f1230 | 9.81 | 4.5 | Pass |
+| Deep purple on light (outline button hover on dark) | #1f1230 on #f6f3f9 | 16.09 | 4.5 | Pass |
+| White on ink (skip link, jump-link hover) | #ffffff on #16101c | 18.67 | 4.5 | Pass |
+| Gold eyebrow on the purple Lion's Tale tile | #f2b81b on #5b3a86 | 4.86 | 4.5 | Pass |
+| Focus ring, purple on white (non-text) | #5b3a86 on #ffffff | 8.77 | 3 | Pass |
+| Focus ring, purple on violet-grey (non-text) | #5b3a86 on #f4f2f7 | 7.89 | 3 | Pass |
+| Focus ring, gold on deep purple (non-text) | #f2b81b on #1f1230 | 9.81 | 3 | Pass |
+| Form field border on white (non-text) | #8f8696 on #ffffff | 3.49 | 3 | Pass |
+| Hero ΣΑΕ letters, gold on deep purple (decorative, aria-hidden) | #f2b81b on #1f1230 | 9.81 | 3 | Pass |
+
+The giant ΣΑΕ in the Home hero is decorative and hidden from screen readers; the real H1 is plain text on deep purple (16.1:1).
 
 ## External links
 
@@ -88,14 +133,14 @@ The large outlined "1893" and "404" numerals are decorative and hidden from scre
 ## Performance notes
 
 - No framework JavaScript. One small script (menu, tabs, dates, lightbox, video) and inline JSON.
-- Home hero is a `<picture>` with AVIF and WebP at 480–1632px, loaded eagerly with high priority; every other image is lazy and responsive.
+- Home hero is the transparent WebP cutout at 480–1632px, loaded eagerly with high priority; the letters are SVG text (no image). Every other image is responsive and, below the fold, lazy.
 - Two font files are preloaded; others load only for the characters a page uses (Greek only where ΣΑΕ appears).
 - The recruitment video loads only when tapped.
-- One stylesheet, 30 KB before compression.
+- One stylesheet, about 31 KB before compression.
 
 ## Run on the first deploy preview (about 15 minutes)
 
-1. Chrome DevTools device bar at 360, 390, 430, 768, 1280 and 1440 wide: every page, look for sideways scrolling and text running into edges.
+1. Chrome DevTools device bar at 360, 390, 430, 768, 1280, 1440, 1920 and 2560 wide (on Home, check that ΣΑΕ reads clearly with its bottom behind the roof and the Σ fading into the big tree): every page, look for sideways scrolling and text running into edges.
 2. Lighthouse (mobile) on Home, Recruitment and Alumni. Expect 90+ in all four; note anything under.
 3. Keyboard only on Home and Recruitment: Tab from the top (skip link first), open and close the menu with Enter and Esc, open FAQ answers with Enter, switch honors tabs with the arrow keys, play the video.
 4. Turn on "reduce motion" in the operating system and reload Home: nothing should slide or fade.

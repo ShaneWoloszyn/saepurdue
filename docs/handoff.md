@@ -4,7 +4,7 @@ Everything someone needs to finish and run saepurdue.com. Start with section 1: 
 
 ## 1. Placeholders, by file
 
-Run `npm run placeholders` for the live list with line numbers. As of this handoff (87 placeholders):
+Run `npm run placeholders` for the live list with line numbers. As of this handoff (86 placeholders):
 
 | File | What's missing | What shows until it's filled |
 |---|---|---|
@@ -20,7 +20,6 @@ Run `npm run placeholders` for the live list with line numbers. As of this hando
 | `content/pages.json` | Academic programs (study hours, tutoring, mentors); Phi Alpha Explorer link; parents' weekend | Programs and parents' weekend hidden; Explorer offers "email us for the link" |
 | `content/recruitment.json` | FAQ answers on live-in, cost, minimum GPA, time commitment | Those four questions hidden (the hazing answer always shows) |
 | `content/philanthropy.json` | Service hours, latest semester | Hidden |
-| `content/history.json` | SAE's current initiated count (old site 325,000; 2024 brochure 370,000+) | That last history paragraph is hidden |
 | `content/campus.json` | Current count of clubs brothers are in (old site said 135+, undated) | That line is hidden |
 
 ## 2. Setup
@@ -47,10 +46,11 @@ Run `npm run fetch-legacy` on your own computer, then commit `public/files/`. It
 
 ## 4. Confirm with SAE nationals
 
-- Brand: purple and gold values used here (`#6B4A90`, `#F4BE1D`) and the Fraunces / Public Sans pairing; whether a chapter site may use the coat of arms file in `assets/brand/shield.webp` as the site logo and favicon.
+- Brand: purple and gold values used here (round 2: `#5B3A86`, deep `#1F1230`, gold `#F2B81B`) and the Fraunces / Public Sans pairing; whether a chapter site may use the coat of arms file in `assets/brand/shield.webp` as the site logo and favicon.
 - "Paddy Murphy Week": confirm the name and event fit current SAE guidance.
 - The creed text on About matches sae.net word for word.
-- Initiated count (325,000 vs 370,000+).
+- The national figures on Home and the initiated count on History come from sae.net as of December 2026 (14,000+ collegians, 207 chapters, 258,000+ living alumni, 375,000+ initiates, 1,600+ volunteers). Re-check sae.net once a year and update `national` in `content/stats.json` with its new `asOf`.
+- The Parents page's SAE contacts (education@sae.net, central office (847) 475-1856) and policy wording come from sae.net's Parent Resources and Phoenix Member Education pages; confirm they are current before launch.
 - The incident form address `https://sae.guardianconduct.com/incident-reporting` and hotline 1-888-NOT-HAZE are current.
 - Permission from Roger Heuck '62, or his family, to show his painting of the Lodge.
 
@@ -71,7 +71,8 @@ The repo has no photos of brothers. Priority list, each checked against SAE's ru
 5. Founders' Day Gala scholarship winners.
 6. Homecoming with alumni.
 7. Study space or library in the Lodge (Academics).
-8. From the old site, save before it goes: the 1890s and 1948 chapter photos, the 2014 intramural basketball championship, the Sullivan award photo, the alumni home photo, the SAE Purdue Florida photo, the Fall Lodge photo, and the recruitment video still. Check each against the rules above.
+8. A cleaner sky cut of the Lodge for the Home hero: the current `assets/hero/lodge-cutout.webp` has a faint blue fringe along the tree edges that shows against deep purple. Keep the same 1632×685 framing so the ΣΑΕ numbers still fit (or re-measure, see `docs/design.md` §7.8).
+9. From the old site, save before it goes: the 1890s and 1948 chapter photos, the 2014 intramural basketball championship, the Sullivan award photo, the alumni home photo, the SAE Purdue Florida photo, the Fall Lodge photo, and the recruitment video still. Check each against the rules above.
 Four or more photos in `content/gallery.json` turn on the Chapter Life gallery.
 
 ## 6. Stale information on the old site
@@ -83,7 +84,7 @@ These were found on saepurdue.com and deliberately not shown as current:
 - Recruitment text about summer Zoom recruiting and an August 22 start (no year): removed.
 - Contacts with personal cell numbers: not published.
 - House Corporation Board list (13 names) had no date: shown with "List last checked December 2026" (`asOf` in `house-corp.json`).
-- The old site's SAE chapter count ("over 245 chapters and colonies") and SAE's initiated count (325,000): not shown, since both are out of date.
+- The old site's SAE chapter count ("over 245 chapters and colonies") and SAE's initiated count (325,000): not shown, since both are out of date. sae.net's December 2026 figures (207 chapters, 375,000+ initiates) are shown instead, dated.
 - Philanthropy chair Sebastian Bell '21 as the contact: retired; philanthropy@saepurdue.com is used.
 - SAEatPurdue@gmail.com and the recruitment directors' cell numbers: retired for recruitment@saepurdue.com (a personal-account address and personal phones shouldn't be on a public page).
 - The rush QR code: not carried over (it pointed at the old sign-up form).
@@ -112,9 +113,15 @@ These were found on saepurdue.com and deliberately not shown as current:
 - **Old numbers keep their dates** so nothing stale reads as current.
 - **Recruitment button and banner run on dates,** checked at build and again in the visitor's browser, so an expired banner never shows even if the site hasn't rebuilt.
 - **Forms are hidden until connected;** each form page has an email fallback where one makes sense.
-- **Photos used large:** the Lodge with the carved Indiana Beta stone (Home, Recruitment, Parents), the house cutout (Recruitment, Home), and the Heuck painting (About). They are the only photos in `/assets`; none show brothers yet.
+- **Photos used large:** the Lodge with the carved Indiana Beta stone (Home "Who we are", Recruitment hero, Parents), the house cutout (Home hero only), and the Heuck painting (About). They are the only photos in `/assets`; none show brothers yet.
+- **Round 2 redesign (2026-12-17, `docs/redesign-brief.md`):** cream theme removed (white and violet-grey, deep purple bands, icons on white); one centred 76rem container and one 5/7 two-column grid replace the 12-column offsets and edge-bleeding photos; one section spacing value with hairlines between same-coloured sections.
+- **Home hero technique:** the giant ΣΑΕ is SVG text drawn in the cutout's own 1632×685 pixel grid (`viewBox`), behind the photo, so it scales and stays clipped the same way at every width. Exact numbers are in `docs/design.md` §7.8; change them there and in `src/pages/index.astro` together. The headline and buttons never sit on the photo: above the art on desktop, below it on phones.
+- **sae.net facts** (national figures, parent policies and contacts, founding line) are used with "as of December 2026" and attributed to SAE. sae.net's slogans and layout are not copied; the chapter keeps its own headline.
+- **SAE's office phone** is now shown on Parents: round 1 cut it for lack of a source; sae.net's Parent Resources page lists it.
+- **Recruitment** uses a dark masthead with the stone photo; the ΣΑΕ-behind-the-house image belongs to Home only. The 404 page uses the same dark masthead.
+- **Theme colour** for browsers and the app manifest is white, to match the white header.
 - **The old site's "Welcome to SAE Purdue, the leader at Purdue" line was retired** for a fact-based headline.
 - **Hosting:** Netlify, with Cloudflare Pages as a drop-in alternative.
 - **Old URLs** redirect to their new pages (`public/_redirects`). Old PDF links redirect file by file to their copies in `public/files/` (one rule per line of `scripts/legacy-files.txt`), so run `npm run fetch-legacy` before switching domains.
-- **Facts the site states come from the old site, the brochures or SAE's and Purdue's own pages,** listed in `docs/design.md`. Anything else was cut (for example, the creed's author and SAE's office phone, which weren't in those sources).
+- **Facts the site states come from the old site, the brochures or SAE's and Purdue's own pages,** listed in `docs/design.md`. Anything else was cut (for example, the creed's author). SAE's office phone was cut in round 1 and restored in round 2 once sae.net was read as a source.
 - **The rush sign-up link stays hidden** until the chapter confirms it (see Forms above).
