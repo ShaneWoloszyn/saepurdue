@@ -277,7 +277,7 @@ body.menu-open { overflow: hidden; }
 .hero-stage {
   position: relative; aspect-ratio: 1632 / 685;
   /* Room for the letters' tops, which rise 4% of the image width above the photo
-     (cap height 0.701 × 600 − baseline 200 = 221 of 1632 px), plus a little air.
+     (cap height 0.701 × 520 − baseline 300 ≈ 65 of 1632 px), plus a little air.
      vw is the fallback where container units are missing (the art is full width there). */
   margin-top: calc(4vw + 1rem);
   margin-top: calc(4cqw + 1rem);
@@ -530,6 +530,8 @@ dialog.lightbox button:focus-visible { outline-color: var(--gold); }
   .ig-fallback .handle { grid-column: auto; aspect-ratio: 1; min-height: 0; }
   .ig-fallback .tile:last-child:nth-child(even) { grid-column: auto; aspect-ratio: 1; }
 }
+.ig-fallback.solo { grid-template-columns: minmax(0, 1fr); max-width: none; }
+.ig-fallback.solo .handle { grid-column: 1 / -1; aspect-ratio: auto; min-height: 8.5rem; }
 .ig-frame { width: 100%; border: 0; overflow: hidden; aspect-ratio: 2 / 1; min-height: 20rem; }
 .ig-follow { margin: 1rem 0 0; }
 

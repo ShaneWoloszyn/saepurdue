@@ -8,10 +8,13 @@ interface Props { exclude?: string[] }
 const { exclude = [] } = Astro.props;
 const live = ok(instagram.id) && ['behold', 'lightwidget'].includes(instagram.provider);
 const photos = gallery.photos
-  .filter((p) => !exclude.includes(p.file))
+  // Captioned photos (the Roger Heuck painting) need their credit shown, so they stay out of this square crop.
+  .filter((p) => !exclude.includes(p.file) && !ok(p.caption))
   .map((p) => ({ ...p, img: asset(p.file) }))
   .filter((p) => p.img && ok(p.alt))
   .slice(0, 4);
+// With fewer than two photos a row of squares looks half empty, so show only the handle as a full-width bar.
+const shown = photos.length >= 2 ? photos : [];
 ---
 {live && instagram.provider === 'behold' && (
   <div class="ig-live">
@@ -23,12 +26,12 @@ const photos = gallery.photos
   <iframe src={`https://cdn.lightwidget.com/widgets/${instagram.id}.html`} title="SAE Purdue on Instagram" loading="lazy" scrolling="no" class="ig-frame"></iframe>
 )}
 {!live && (
-  <div class="ig-fallback" style={`--ig-n: ${photos.length + 1}`}>
+  <div class={shown.length ? 'ig-fallback' : 'ig-fallback solo'} style={`--ig-n: ${shown.length + 1}`}>
     <a class="handle" href={instagram.profileUrl} rel="noopener">
       <span class="small">Follow the chapter on Instagram</span>
       <strong>@{instagram.handle}</strong>
     </a>
-    {photos.map((p) => (
+    {shown.map((p) => (
       <div class="tile"><Image src={p.img!} alt={p.alt} widths={[320, 480, 720]} sizes="(min-width: 600px) 18rem, 100vw" loading="lazy" /></div>
     ))}
   </div>
