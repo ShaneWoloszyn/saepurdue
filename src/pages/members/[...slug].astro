@@ -1,0 +1,20 @@
+---
+// The Members page is built only when at least one real link is set in
+// content/config/members.json, so the site never shows an empty or "coming soon" page.
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import { memberLinks } from '../../lib/content';
+export function getStaticPaths() {
+  return memberLinks.length ? [{ params: { slug: undefined } }] : [];
+}
+---
+<Base title="Members" description="Links for current brothers of Indiana Beta." noindex>
+  <Masthead eyebrow="Brothers" title="Members" lead="Links for current brothers. Each opens the chapter's own tool, which asks you to sign in there." />
+  <section class="section">
+    <div class="wrap">
+      <ul class="action-list">
+        {memberLinks.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

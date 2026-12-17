@@ -1,0 +1,24 @@
+{
+  "_help": "Copy for the Home page. Keep lines short; most visitors read on a phone.",
+  "hero": {
+    "eyebrow": "Indiana Beta · Purdue University",
+    "title": "At Purdue since 1893.",
+    "lead": "Indiana Beta of Sigma Alpha Epsilon. Come meet us at the Lodge, 406 Littleton St.",
+    "secondaryLabel": "For parents: safety and housing",
+    "secondaryHref": "/parents/",
+    "imageAlt": "The SAE Lodge on Littleton Street, with the carved stone out front reading ΣΑΕ, Indiana Beta, founded May 18, 1893"
+  },
+  "whoWeAre": {
+    "title": "Who we are",
+    "text": "Three Purdue men were initiated on May 18, 1893, and three more joined them two weeks later. More than 1,400 men have followed. The standard hasn't changed: be a True Gentleman, keep your grades up, and show up for your brothers."
+  },
+  "whyJoin": {
+    "title": "Why guys pick SAE",
+    "linkLabel": "More on joining",
+    "imageAlt": "The SAE Lodge on Littleton Street on a clear fall day"
+  },
+  "highlights": {
+    "title": "Lately"
+  },
+  "creedLine": "…whose deed follows his word; who thinks of the rights and feelings of others, rather than his own…"
+}

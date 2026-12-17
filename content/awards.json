@@ -1,0 +1,32 @@
+{
+  "_help": "Awards shown on the About page. Add new awards at the TOP of each list. 'year' is shown in the left column.",
+  "national": {
+    "intro": "Awarded each year by Sigma Alpha Epsilon's national fraternity.",
+    "items": [
+      { "year": "2016", "award": "Order of the Phoenix Award", "who": "Scott Campbell '16, Austin Cornell '16 & Daniel Romano '16" },
+      { "year": "2016", "award": "Order of Minerva Award", "who": "Wayne McIntyre '64" },
+      { "year": "2015", "award": "Outstanding Chapter Advisor Award", "who": "Wayne McIntyre '64" },
+      { "year": "2014", "award": "Outstanding Eminent Treasurer of the Year Award", "who": "Patrick Sullivan '16" },
+      { "year": "2014", "award": "Runner-up for Chapter Financial Management", "who": "" }
+    ]
+  },
+  "purdue": {
+    "intro": "Awarded by offices and organizations at Purdue, including the Fraternity, Sorority and Cooperative Life office, the Office of the Dean of Students, and the Student Activities and Organizations office.",
+    "items": [
+      { "year": "2016", "award": "Scholar of the Year Award", "who": "Scott Campbell '16" },
+      { "year": "2015", "award": "Excellence in Brotherhood Award", "who": "" },
+      { "year": "2015", "award": "Finalist, R.B. Stewart Fraternity Award of Excellence", "who": "" },
+      { "year": "2015", "award": "Charles O. McGaughey Leadership Award", "who": "Patrick Sullivan '16" },
+      { "year": "2015", "award": "John Wooden Leader of the Year Award", "who": "Patrick Sullivan '16" },
+      { "year": "2014", "award": "Career Greek Week winners", "who": "" },
+      { "year": "2014", "award": "Fall Academic Achievement Award", "who": "" },
+      { "year": "2014", "award": "Spring Academic Achievement Award", "who": "" },
+      { "year": "2014", "award": "Best Overall Chapter", "who": "" },
+      { "year": "2014", "award": "Philanthropist of the Year", "who": "Alex Dunker '16" },
+      { "year": "2013–14", "award": "Best Recruitment", "who": "" },
+      { "year": "2013–14", "award": "Best New Member Development", "who": "" },
+      { "year": "2013", "award": "Brother of the Year", "who": "Michael Molnar '16" },
+      { "year": "2010–13", "award": "Greek Week winners, four years running", "who": "" }
+    ]
+  }
+}

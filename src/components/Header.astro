@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { mustAsset, currentCta } from '../lib/content';
+const shield = mustAsset('brand/shield.webp');
+const cta = currentCta();
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/recruitment/', label: 'Recruitment' },
+  { href: '/about/', label: 'About' },
+  { href: '/chapter-life/', label: 'Chapter Life' },
+  { href: '/academics/', label: 'Academics' },
+  { href: '/alumni/', label: 'Alumni' },
+  { href: '/parents/', label: 'Parents' },
+];
+const current = (href: string) => (path === href || path.startsWith(href) ? 'page' : undefined);
+---
+<header class="site-header" data-header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="SAE Purdue home">
+      <Image src={shield} alt="" width={30} widths={[30, 60]} sizes="30px" loading="eager" />
+      <span class="brand-word"><span lang="el">ΣΑΕ</span> Purdue</span>
+    </a>
+    <nav class="nav-desktop" aria-label="Main">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--gold header-cta" href={cta.href} data-cta>{cta.label}</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" data-menu-open>Menu</button>
+  </div>
+</header>
+<div class="menu-sheet on-dark" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" data-menu hidden>
+  <div class="top">
+    <a class="brand" href="/" style="color:var(--paper)"><span class="brand-word"><span lang="el">ΣΑΕ</span> Purdue</span></a>
+    <button class="menu-btn" type="button" data-menu-close>Close</button>
+  </div>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
+      {nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn--gold" href={cta.href} data-cta>{cta.label}</a>
+  </div>
+</div>

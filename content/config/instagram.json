@@ -1,0 +1,7 @@
+{
+  "_help": "provider 'behold' (paste the feed ID from behold.so), 'lightwidget' (paste the widget ID from lightwidget.com), or 'none' (shows chapter photos from content/gallery.json with a link to Instagram).",
+  "provider": "none",
+  "id": "[TODO: Behold feed ID or LightWidget widget ID]",
+  "handle": "saepurdue",
+  "profileUrl": "https://www.instagram.com/saepurdue"
+}

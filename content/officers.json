@@ -1,0 +1,26 @@
+{
+  "_help": "Current executive board, shown on the About page. Set 'term' (e.g. 2027) and fill each officer. 'photo' is a file name in assets/people/ (optional; without it a monogram tile is shown). Officers with any [TODO] in name or position are hidden; major and bio are optional. Set visible to true once the board is current. At the end of a term, copy the board into past-officers.json first.",
+  "visible": false,
+  "term": "[TODO: term of this board, e.g. 2027]",
+  "officers": [
+    { "position": "Eminent Archon", "name": "Ben Anderson '25", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Eminent Deputy Archon, Internal", "name": "Henry Love '25", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Eminent Deputy Archon, External", "name": "Luke Abell '25", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Eminent Treasurer", "name": "Will Mehra '25", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Health and Safety Director", "name": "Matt D'Amico '25", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Philanthropy Chairman", "name": "Saxon ZumBerge '25", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Recruitment Chairman", "name": "Patrick Baird '26", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Recruitment Chairman", "name": "Ethan Pride '26", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "New Member Educator", "name": "Sean Prue '26", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Eminent Recorder", "name": "AJ Decicco '25", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "House Manager", "name": "Carter Harris '25", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Social Chairman", "name": "Sean Burke '26", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Social Chairman", "name": "Zach Cox '26", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Scholarship Chairman", "name": "Dylan Smith '25", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Eminent Herald", "name": "Myles McClintock '25", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Eminent Herald", "name": "Cam Jackman '26", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Warden", "name": "Johnny Gjorseski '25", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Correspondent", "name": "Max Nickell '26", "major": "[TODO]", "bio": "[TODO]", "photo": "" },
+    { "position": "Correspondent", "name": "Christian Nonemaker '26", "major": "[TODO]", "bio": "[TODO]", "photo": "" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_help": "Named contacts shown on the Recruitment and Parents pages. A contact shows only when name and email are both real. Personal cell numbers are not shown unless publishPhone is true.",
+  "recruitment": [
+    { "role": "Recruitment Chairman", "name": "[TODO: name and class year]", "email": "[TODO: email]", "phone": "", "publishPhone": false }
+  ],
+  "parents": [
+    { "role": "Health and Safety Director", "name": "[TODO: name and class year]", "email": "[TODO: email]", "phone": "", "publishPhone": false },
+    { "role": "Eminent Archon (chapter president)", "name": "[TODO: name and class year]", "email": "[TODO: email]", "phone": "", "publishPhone": false },
+    { "role": "Chapter advisor", "name": "[TODO: name]", "email": "[TODO: email]", "phone": "", "publishPhone": false },
+    { "role": "House Manager", "name": "[TODO: name and class year]", "email": "[TODO: email]", "phone": "", "publishPhone": false }
+  ]
+}

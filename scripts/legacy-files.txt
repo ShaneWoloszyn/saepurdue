@@ -1,0 +1,26 @@
+# Files to copy from the old WordPress site into /public before it is switched off.
+# Format: <old URL>  <path under public/>. Used by: npm run fetch-legacy
+https://saepurdue.com/wp-content/uploads/2026/06/RushBrochure_Fall2026_600.pdf  files/recruitment/rush-brochure-fall-2026.pdf
+https://saepurdue.com/wp-content/uploads/2024/05/Rush-Brochure-Fall-2024.pdf  files/recruitment/rush-brochure-fall-2024.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/spring-2025-newsletter.pdf  files/lions-tale/2025-spring.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/spring-2022-newsletter.pdf  files/lions-tale/2022-spring.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/fall-2021-newsletter.pdf  files/lions-tale/2021-fall.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/spring-2021-newsletter.pdf  files/lions-tale/2021-spring.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/fall-2020-newsletter.pdf  files/lions-tale/2020-fall.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/spring-2020-newsletter.pdf  files/lions-tale/2020-spring.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/fall-2019-newsletter.pdf  files/lions-tale/2019-fall.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/spring-2019-newsletter.pdf  files/lions-tale/2019-spring.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/fall-2018-newsletter-2.pdf  files/lions-tale/2018-fall.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/summer-2018-newsletter.pdf  files/lions-tale/2018-summer.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/spring-2018-newsletter.pdf  files/lions-tale/2018-spring.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/fall-2017-newsletter.pdf  files/lions-tale/2017-fall.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/spring-2017-newsletter.pdf  files/lions-tale/2017-spring.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/fall-2016-newsletter.pdf  files/lions-tale/2016-fall.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/spring-2016-newsletter.pdf  files/lions-tale/2016-spring.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/fall-2015-newsletter.pdf  files/lions-tale/2015-fall.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/spring-2015-newsletter.pdf  files/lions-tale/2015-spring.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/fall-2014-newsletter.pdf  files/lions-tale/2014-fall.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/spring-2014-newsletter-1.pdf  files/lions-tale/2014-spring.pdf
+https://saepurdue.com/wp-content/uploads/2025/10/fall-2013-newsletter.pdf  files/lions-tale/2013-fall.pdf
+https://saepurdue.com/wp-content/uploads/2023/10/SAE-Purdue-S13-final.pdf  files/lions-tale/2013-spring.pdf
+https://saepurdue.com/wp-content/uploads/2023/10/SAE-Purdue-F12-FINAL.pdf  files/lions-tale/2012-fall.pdf

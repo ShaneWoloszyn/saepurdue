@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+import ContactCard from '../components/ContactCard.astro';
+import { ok, keep, site, mustAsset, formatDate } from '../lib/content';
+import { upcoming } from '../lib/events';
+import pages from '../../content/pages.json';
+import contacts from '../../content/contacts.json';
+
+const p = pages.parents;
+const stone = mustAsset('photos/lodge-stone.jpg');
+const people = keep(contacts.parents as Record<string, any>[], ['role', 'name', 'email']);
+const events = upcoming('parents');
+---
+<Base title="Parents" description="For parents of SAE Purdue members: safety and risk management, how to report a concern, the Lodge, and who to call.">
+  <Masthead eyebrow="Indiana Beta" title={p.title} lead={p.lead}>
+    <a class="btn btn--line" href="#contacts">{p.contactsTitle}<span class="arrow" aria-hidden="true">↓</span></a>
+  </Masthead>
+
+  <section class="section" aria-labelledby="safety-h">
+    <div class="wrap grid-12">
+      <h2 class="h2" id="safety-h" style="grid-column: 1 / span 4">{p.safety.title}</h2>
+      <ol class="numbered" style="grid-column: 6 / span 7;margin-top:0">
+        {p.safety.points.filter((x) => ok(x.text)).map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section on-dark" id="report" aria-labelledby="report-h">
+    <div class="wrap grid-12">
+      <div style="grid-column: 1 / span 5" class="stack">
+        <h2 class="h2" id="report-h">{p.report.title}</h2>
+        <p class="lead">{p.report.text}</p>
+        <p class="small" style="color:#d8cde3">In an emergency, call 911.</p>
+      </div>
+      <ul class="ledger" style="grid-column: 7 / span 6">
+        <li><span class="when">Hotline</span><p class="what"><a href={`tel:${site.national.hazingHotlineDigits}`}>{site.national.hazingHotline} (1-888-668-4293)</a><span class="who">SAE's anonymous hazing hotline</span></p></li>
+        <li><span class="when">Online</span><p class="what"><a href={site.national.incidentReport} rel="noopener">SAE incident report form</a></p></li>
+        <li><span class="when">Purdue</span><p class="what"><a href={site.purdue.hotline} rel="noopener">Purdue's reporting hotline</a></p></li>
+        <li><span class="when">Purdue</span><p class="what"><a href={site.purdue.fsclRisk} rel="noopener">Fraternity and Sorority Life risk management</a></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="contacts" aria-labelledby="contacts-h">
+    <div class="wrap grid-12">
+      <h2 class="h2" id="contacts-h" style="grid-column: 1 / span 4">{p.contactsTitle}</h2>
+      <div class="grid" style="grid-column: 6 / span 7;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))">
+        {people.map((c) => <ContactCard role={c.role} name={c.name} email={c.email} phone={c.publishPhone && ok(c.phone) ? c.phone : undefined} />)}
+        <ContactCard role="Chapter email" email={site.emails.alumni} />
+        <ContactCard role="Sigma Alpha Epsilon national office" phone={site.national.phone} phoneHref={`tel:${site.national.phoneDigits}`} note="Evanston, Illinois" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper-2" aria-labelledby="lodge-h">
+    <div class="wrap split split--flip">
+      <div class="media reveal">
+        <Image src={stone} alt="The Lodge at 406 Littleton St., with the carved Indiana Beta stone out front" widths={[480, 800, 1200]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" />
+      </div>
+      <div class="body stack" style="padding-top:0">
+        <h2 class="h2" id="lodge-h">{p.housing.title}</h2>
+        <p>{p.housing.text}</p>
+        <p class="small muted">{p.housing.source}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="check-h">
+    <div class="wrap grid-12">
+      <div style="grid-column: 1 / span 5" class="stack">
+        <h2 class="h2" id="check-h">{p.purdue.title}</h2>
+        <p>{p.purdue.text}</p>
+      </div>
+      <ul class="action-list" style="grid-column: 7 / span 6;display:block">
+        <li><a href={site.purdue.fsclReports} rel="noopener">Chapter reports<span class="sub">Purdue Fraternity, Sorority and Cooperative Life</span></a></li>
+        <li><a href={site.purdue.conductStatus} rel="noopener">Conduct status<span class="sub">Purdue Office of the Dean of Students</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  {(ok(p.parentsWeekend.text) || events.length > 0) && (
+    <section class="section rule-top" aria-labelledby="pw-h">
+      <div class="wrap grid-12">
+        <h2 class="h2" id="pw-h" style="grid-column: 1 / span 5">{p.parentsWeekend.title}</h2>
+        <div class="stack" style="grid-column: 7 / span 6">
+          {ok(p.parentsWeekend.text) && <p>{p.parentsWeekend.text}</p>}
+          {events.length > 0 && <ul class="ledger">{events.map((e) => <li data-expires={e.date}><span class="when">{formatDate(e.date, { month: 'short', day: 'numeric' })}</span><p class="what">{e.title}<span class="who">{[ok(e.time) ? e.time : '', ok(e.place) ? e.place : ''].filter(Boolean).join(' · ')}</span></p></li>)}</ul>}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

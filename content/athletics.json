@@ -1,0 +1,81 @@
+{
+  "_help": "Athletics section of Chapter Life. Add each new intramural season at the TOP of 'seasons'.",
+  "intro": "Indiana Beta has a long record as one of the strongest intramural chapters at Purdue, and most brothers play. Here's what the record shows.",
+  "seasons": [
+    {
+      "season": "Spring 2017",
+      "scoreboard": [
+        {
+          "value": "90-72-2",
+          "label": "Overall intramural record"
+        },
+        {
+          "value": "53-33",
+          "label": "Playoff record"
+        },
+        {
+          "value": "78%",
+          "label": "Of active brothers played at least one sport (94 of 121)"
+        }
+      ],
+      "lines": [
+        "Championships: Sand Volleyball, Floor Hockey, Indoor Volleyball",
+        "Runner-up: Sand Volleyball, Floor Hockey, 2-Man Golf Scramble, Cornhole",
+        "Final Four: Flag Football, Cornhole, Sports Trivia",
+        "Our two floor hockey teams met each other in the final.",
+        "82% of in-house brothers (65 of 79) and 69% of out-of-house brothers on campus (29 of 42) played at least one sport."
+      ]
+    },
+    {
+      "season": "",
+      "seasonNote": "Season not recorded on the old site",
+      "scoreboard": [
+        {
+          "value": "26",
+          "label": "Teams"
+        },
+        {
+          "value": "53",
+          "label": "Total victories"
+        }
+      ],
+      "lines": [
+        "Greek Week Volleyball champions",
+        "Basketball champions",
+        "Water Polo runner-up",
+        "Sand Volleyball quarterfinals"
+      ]
+    },
+    {
+      "season": "",
+      "seasonNote": "Season not recorded on the old site",
+      "scoreboard": [
+        {
+          "value": "25",
+          "label": "Teams"
+        },
+        {
+          "value": "41",
+          "label": "Total victories"
+        }
+      ],
+      "lines": [
+        "Floor Hockey champions",
+        "Sand Volleyball champions",
+        "Walleyball runner-up",
+        "5v5 Basketball Invitational runner-up"
+      ]
+    }
+  ],
+  "brochure": {
+    "source": "2024 recruitment brochure",
+    "lines": [
+      "Football champions in 4 years: 4 indoor, 4 outdoor, 2 coed",
+      "Ultimate Frisbee champions 3 of the last 4 years",
+      "Floor hockey champions 4 years in a row",
+      "Basketball champions the last 4 years",
+      "Also champions in inner tube water polo, cornhole, coed handball, sand and indoor volleyball, and softball",
+      "Frisbee golf finalists; handball Final Four"
+    ]
+  }
+}

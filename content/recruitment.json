@@ -1,0 +1,94 @@
+{
+  "_help": "Copy for the Recruitment page. FAQ answers containing [TODO] are hidden; the hazing answer always shows.",
+  "hero": {
+    "title": "Rush SAE.",
+    "lead": "SAE recruits all year. Sign up, come by the Lodge, and meet the guys.",
+    "imageAlt": "The SAE Lodge on Littleton Street"
+  },
+  "signUp": {
+    "title": "Sign up",
+    "text": "Tell us who you are and we'll invite you to rush events. Rush dates are also posted on Instagram at @saepurdue."
+  },
+  "whyJoin": {
+    "title": "Why join",
+    "items": [
+      {
+        "title": "Grades come first",
+        "text": "Our chapter GPA was 3.1 in Spring 2021, above the all-fraternity and all-men's averages. Every year we hand out more than $10,000 in chapter scholarships at the Founders' Day Gala, for top GPAs, most improved, and involvement on campus."
+      },
+      {
+        "title": "You'll actually play",
+        "text": "In Spring 2017, 78% of brothers played at least one intramural sport. The trophy shelf has titles in football, floor hockey, volleyball, basketball, ultimate frisbee and more."
+      },
+      {
+        "title": "A network that answers",
+        "text": "More than 1,400 Indiana Beta men, searchable by name, field and city in the Phi Alpha Explorer. Alumni gifts keep the Lodge in shape and the chapter strong."
+      },
+      {
+        "title": "Leaders across campus",
+        "text": "Brothers have served as IFC president, led Order of Omega, made Homecoming Court, and won Purdue's John Wooden Leader of the Year Award. Brothers are involved in 135+ clubs and organizations."
+      }
+    ],
+    "imageAlt": "The carved Indiana Beta stone in front of the Lodge, ringed with yellow mums"
+  },
+  "events": {
+    "title": "Coming up"
+  },
+  "faq": {
+    "title": "Questions guys ask",
+    "items": [
+      {
+        "q": "Does SAE haze?",
+        "a": "No. Hazing breaks SAE's rules, Purdue's rules and Indiana law, and it has no place in this chapter. SAE defines hazing broadly: anything that embarrasses, ridicules or risks harm to someone, even if they agree to it. If you see or experience it, report it to SAE's anonymous hotline at 1-888-NOT-HAZE (1-888-668-4293) or SAE's incident report form, or to Purdue.",
+        "always": true
+      },
+      {
+        "q": "What happens after I get a bid?",
+        "a": "SAE doesn't have pledging. If you accept a bid, you're initiated within 96 hours as a full brother, and you keep learning what SAE is about as a member through the True Gentleman Experience."
+      },
+      {
+        "q": "Is recruitment alcohol-free?",
+        "a": "Yes. SAE requires every recruitment event, and the whole time between bid and initiation, to be alcohol-free."
+      },
+      {
+        "q": "Do I have to live in the Lodge?",
+        "a": "[TODO: live-in requirement, e.g. how many semesters brothers live in]"
+      },
+      {
+        "q": "What does it cost?",
+        "a": "[TODO: dues and housing cost per semester]"
+      },
+      {
+        "q": "What GPA do I need?",
+        "a": "[TODO: minimum GPA to receive a bid]"
+      },
+      {
+        "q": "How much time does it take?",
+        "a": "[TODO: weekly time commitment: chapter meeting, study hours, events]"
+      },
+      {
+        "q": "When is rush?",
+        "a": "SAE recruits all year. Dates for each semester are posted on this page and on Instagram at @saepurdue, and you can email recruitment@saepurdue.com any time."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Talk to a brother",
+    "text": "Questions about rush, the Lodge or what SAE is like? Email recruitment and a brother will get back to you.",
+    "video": {
+      "title": "SAE… The One for You",
+      "embedUrl": "https://c.streamhoster.com/embed/media/WVsBvr/iWHMYVEIsmB/iqQNXKs02bq_1"
+    },
+    "brochures": [
+      { "title": "Fall 2026 recruitment brochure", "file": "recruitment/rush-brochure-fall-2026.pdf" },
+      { "title": "Fall 2024 recruitment brochure", "file": "recruitment/rush-brochure-fall-2024.pdf" }
+    ]
+  },
+  "recommend": {
+    "title": "Know a guy who'd fit?",
+    "text": "Alumni, parents and friends can recommend a recruit.",
+    "linkLabel": "Recommend a recruit",
+    "pageIntro": "Alumni, we appreciate your recommendation of prospective new members. To submit a recommendation, please complete the form below or email the recruitment chairman at recruitment@saepurdue.com.",
+    "pageIntroNoForm": "Alumni, we appreciate your recommendation of prospective new members. To submit a recommendation, email the recruitment chairman at recruitment@saepurdue.com with the student's name, how to reach him, his high school or hometown, any fraternity relatives, and anything else we should know."
+  }
+}

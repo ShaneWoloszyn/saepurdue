@@ -1,0 +1,29 @@
+{
+  "_help": "Every form on the site. provider can be: 'tally' or 'google' (paste the form's share link in url and it is embedded on the page), 'formspree' (paste the form endpoint, e.g. https://formspree.io/f/abcd1234), 'netlify' (works on its own when the site is hosted on Netlify; leave url as is), 'url' (a button that opens any outside form, e.g. ChapterBuilder), or 'none' (the form is hidden). A form with provider 'none', or a [TODO] url for any provider except netlify, never shows.",
+  "interest": {
+    "provider": "none",
+    "url": "[TODO: current rush sign-up form link. The old site used ChapterBuilder form 16096; paste its current share link and set provider to url]",
+    "buttonLabel": "Open the sign-up form",
+    "note": "We only use this to invite you to rush events."
+  },
+  "recommendation": {
+    "provider": "none",
+    "url": "[TODO: recommendation form link]",
+    "note": "We only use this to reach out to the student you recommend."
+  },
+  "alumniUpdate": {
+    "provider": "none",
+    "url": "[TODO: alumni update form link]",
+    "note": "Used only for chapter mail and The Lion's Tale."
+  },
+  "newsletter": {
+    "provider": "none",
+    "url": "[TODO: newsletter signup form link]",
+    "note": "One email when a new issue of The Lion's Tale is out."
+  },
+  "mentorship": {
+    "provider": "none",
+    "url": "[TODO: mentorship signup form link]",
+    "note": "We'll pair you with a brother heading into your field."
+  }
+}

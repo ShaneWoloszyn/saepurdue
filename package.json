@@ -1,0 +1,25 @@
+{
+  "name": "saepurdue",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "saepurdue.com: Indiana Beta chapter of Sigma Alpha Epsilon at Purdue",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-build.mjs",
+    "preview": "astro preview",
+    "placeholders": "node scripts/placeholders.mjs",
+    "fetch-legacy": "node scripts/fetch-legacy.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/literata": "^5.3.1",
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  }
+}

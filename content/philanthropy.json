@@ -1,0 +1,49 @@
+{
+  "_help": "Philanthropy section of Chapter Life, and the big number on the Home page. Update 'headline' each semester with the latest total and its term.",
+  "headline": {
+    "value": "$21,690",
+    "term": "Fall 2018",
+    "label": "raised in one semester"
+  },
+  "intro": "We host two main philanthropies a year, one each semester, and we put in service hours on top of that.",
+  "events": [
+    {
+      "name": "Big Digs",
+      "season": "Fall",
+      "text": "A sorority volleyball tournament we host every fall. Money raised goes to Children's Miracle Network."
+    },
+    {
+      "name": "Anchor Splash",
+      "season": "Spring",
+      "text": "Co-hosted with Delta Gamma. It's the second-largest philanthropy at Purdue: a friendly, swim-meet style competition, with the money raised going to Service for Sight and its work for people who are visually impaired."
+    },
+    {
+      "name": "Paddy Murphy Week",
+      "season": "Spring",
+      "text": "A week of community service and fundraising. We brought it back in Spring 2015 and raised over $12,000 for the Wounded Warrior Project."
+    }
+  ],
+  "record": [
+    {
+      "term": "Fall 2018",
+      "text": "Raised $21,690. Thanks to Brother Eric Johnson for leading the effort."
+    },
+    {
+      "term": "Spring 2015",
+      "text": "Paddy Murphy Week raised over $12,000 for the Wounded Warrior Project."
+    },
+    {
+      "term": "Fall 2014",
+      "text": "Raised the most philanthropy dollars of any chapter ($17,457)."
+    },
+    {
+      "term": "Fall 2014",
+      "text": "Top 3 of 40+ fraternities, with over 400 community service hours."
+    },
+    {
+      "term": "First year",
+      "text": "The first Big Digs tournament raised over $800."
+    }
+  ],
+  "hours": "[TODO: community service hours, latest semester]"
+}

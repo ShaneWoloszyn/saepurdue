@@ -1,0 +1,752 @@
+{
+  "_help": "Honors archive. Each list has a term and entries. Add a new term at the TOP of a list so the newest shows first.",
+  "scholastic": {
+    "title": "Scholastic Awards & Honors",
+    "intro": "Each year Indiana Beta awards over $10,000 in academic scholarships at the annual Founders' Day Gala to brothers demonstrating exceptional commitment to academic excellence.",
+    "terms": [
+      {
+        "term": "Spring 2014",
+        "awards": [
+          {
+            "award": "Highest Senior GPA",
+            "names": "Michael Kurfess '15"
+          },
+          {
+            "award": "Highest Junior GPA",
+            "names": "Scott Campbell '16"
+          },
+          {
+            "award": "Highest Sophomore GPA",
+            "names": "Robert Minturn '17"
+          },
+          {
+            "award": "Most Improved Senior GPA",
+            "names": "Iain McNair '15"
+          },
+          {
+            "award": "Most Improved Junior GPA",
+            "names": "Patrick Sullivan '16"
+          },
+          {
+            "award": "Most Improved Sophomore GPA",
+            "names": "Brenden McKeon '17"
+          },
+          {
+            "award": "4.0 Awards",
+            "names": "Nathan Barrett '15, Jacob Azriel '16 & Cole Manschot '16"
+          }
+        ]
+      },
+      {
+        "term": "Fall 2014",
+        "awards": [
+          {
+            "award": "Highest Senior GPA",
+            "names": "Michael Kurfess '15"
+          },
+          {
+            "award": "Highest Junior GPA",
+            "names": "Scott Campbell '16"
+          },
+          {
+            "award": "Highest Sophomore GPA",
+            "names": "Ryan Justus '16"
+          },
+          {
+            "award": "Highest Freshman GPA",
+            "names": "Cameron Brucker '18"
+          },
+          {
+            "award": "Most Improved Senior GPA",
+            "names": "Travis Johnson '15"
+          },
+          {
+            "award": "Most Improved Junior GPA",
+            "names": "Austin Kanarr '16"
+          },
+          {
+            "award": "Most Improved Sophomore GPA",
+            "names": "DJ Sternasty '17"
+          },
+          {
+            "award": "4.0 Awards",
+            "names": "Cole Manschot '16, Robert Minturn '17 & James Cimino '18"
+          }
+        ]
+      },
+      {
+        "term": "Spring 2013",
+        "awards": [
+          {
+            "award": "Highest Senior GPA",
+            "names": "Derrek Staley '15"
+          },
+          {
+            "award": "Highest Junior GPA",
+            "names": "Daniel Romano '16"
+          },
+          {
+            "award": "Highest Sophomore GPA",
+            "names": "Cole Manschot '16"
+          },
+          {
+            "award": "Most Improved Senior GPA",
+            "names": "Stephen Wisehart '15"
+          },
+          {
+            "award": "Most Improved Junior GPA",
+            "names": "Alex Sauser '15"
+          },
+          {
+            "award": "Most Improved Sophomore GPA",
+            "names": "Keenan Feller '16"
+          },
+          {
+            "award": "Devoted Scholar Award",
+            "names": "Calvin Dumer '15 & Scott Campbell '16"
+          }
+        ]
+      },
+      {
+        "term": "Fall 2013",
+        "awards": [
+          {
+            "award": "Highest Senior GPA",
+            "names": "Herminio Garcia '15"
+          },
+          {
+            "award": "Highest Junior GPA",
+            "names": "Nick DeNardo '14"
+          },
+          {
+            "award": "Highest Sophomore GPA",
+            "names": "Scott Campbell '16"
+          },
+          {
+            "award": "Highest Freshman GPA",
+            "names": "Mitch Bouma '17"
+          },
+          {
+            "award": "Most Improved Senior GPA",
+            "names": "Shawn Allen '14"
+          },
+          {
+            "award": "Most Improved Junior GPA",
+            "names": "Eric Kluge '15"
+          },
+          {
+            "award": "Most Improved Sophomore GPA",
+            "names": "Devlin Bertha '16"
+          },
+          {
+            "award": "Devoted Scholar Award",
+            "names": "Cole Manschot '15 & Andrew Staley '16"
+          }
+        ]
+      }
+    ]
+  },
+  "gpa": {
+    "title": "GPA above 3.0",
+    "terms": [
+      {
+        "term": "Fall 2014",
+        "intro": "76 brothers earned a GPA above 3.0 in the Fall 2014 semester.",
+        "entries": [
+          {
+            "name": "Shawn Allen",
+            "classYear": "'14",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Ryan Alves",
+            "classYear": "'17"
+          },
+          {
+            "name": "Chadd Arnold",
+            "classYear": "'15",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Jacob Azriel",
+            "classYear": "'16",
+            "also": "Dean's List"
+          },
+          {
+            "name": "Peter Banas",
+            "classYear": "'14"
+          },
+          {
+            "name": "Nathan Barrett",
+            "classYear": "'15",
+            "also": "Dean's List"
+          },
+          {
+            "name": "Griffin Bellwoar",
+            "classYear": "'17"
+          },
+          {
+            "name": "Christian Brown",
+            "classYear": "'17"
+          },
+          {
+            "name": "Ashton Bruce",
+            "classYear": "'15",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Cameron Brucker",
+            "classYear": "'18",
+            "also": "Dean's List & Semester Honors"
+          },
+          {
+            "name": "Justin Brzowski",
+            "classYear": "'15"
+          },
+          {
+            "name": "Scott Campbell",
+            "classYear": "'16",
+            "also": "Dean's List & Semester Honors"
+          },
+          {
+            "name": "Avery Carlson",
+            "classYear": "'16"
+          },
+          {
+            "name": "Jim Cimino",
+            "classYear": "'18",
+            "also": "4.0, Dean's List & Semester Honors"
+          },
+          {
+            "name": "Michael Cody",
+            "classYear": "'15",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Robert Econs",
+            "classYear": "'17",
+            "also": "Dean's List"
+          },
+          {
+            "name": "Derek Foresman",
+            "classYear": "'17",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Jeff Freibert",
+            "classYear": "'15"
+          },
+          {
+            "name": "Jon Gaide",
+            "classYear": "'18",
+            "also": "Dean's List & Semester Honors"
+          },
+          {
+            "name": "Herminio Garcia",
+            "classYear": "'15",
+            "also": "Dean's List & Semester Honors"
+          },
+          {
+            "name": "Chris Giunta",
+            "classYear": "'15"
+          },
+          {
+            "name": "Austin Gregor",
+            "classYear": "'18"
+          },
+          {
+            "name": "Cameron Gurtner",
+            "classYear": "'18"
+          },
+          {
+            "name": "Micah Harner",
+            "classYear": "'16"
+          },
+          {
+            "name": "Greg Hempenius",
+            "classYear": "'18"
+          },
+          {
+            "name": "Brett Hickey",
+            "classYear": "'17"
+          },
+          {
+            "name": "Jeffery Hickey",
+            "classYear": "'16"
+          },
+          {
+            "name": "Alex Hilton",
+            "classYear": "'17",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Lance Hilton",
+            "classYear": "'17"
+          },
+          {
+            "name": "Glenn Hoyer",
+            "classYear": "'15",
+            "also": "Dean's List"
+          },
+          {
+            "name": "Travis Johnson",
+            "classYear": "'15",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Ryan Justus",
+            "classYear": "'16",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Austin Kanarr",
+            "classYear": "'16",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Jacob Kane",
+            "classYear": "'17",
+            "also": "Dean's List & Semester Honors"
+          },
+          {
+            "name": "Jesse Kellar",
+            "classYear": "'16"
+          },
+          {
+            "name": "Greg Kenter",
+            "classYear": "'16"
+          },
+          {
+            "name": "Adam Killeen",
+            "classYear": "'18",
+            "also": "Dean's List & Semester Honors"
+          },
+          {
+            "name": "Eric Kluge",
+            "classYear": "'15"
+          },
+          {
+            "name": "Michael Kurfess",
+            "classYear": "'15",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Iain McNair",
+            "classYear": "'15",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Cole Manschot",
+            "classYear": "'16",
+            "also": "4.0, Dean's List & Semester Honors"
+          },
+          {
+            "name": "Austin Mattingly",
+            "classYear": "'17"
+          },
+          {
+            "name": "Ryan McCormack",
+            "classYear": "'17"
+          },
+          {
+            "name": "Cameron McGraw",
+            "classYear": "'18"
+          },
+          {
+            "name": "Brenden McKeon",
+            "classYear": "'17"
+          },
+          {
+            "name": "Gabe McAteer",
+            "classYear": "'17",
+            "also": "Dean's List & Semester Honors"
+          },
+          {
+            "name": "Isaac Mendoza",
+            "classYear": "'17"
+          },
+          {
+            "name": "Grant Metersky",
+            "classYear": "'18",
+            "also": "Dean's List & Semester Honors"
+          },
+          {
+            "name": "Peter Mickiewicz",
+            "classYear": "'15"
+          },
+          {
+            "name": "Kent Miiller",
+            "classYear": "'17"
+          },
+          {
+            "name": "John Milazewski",
+            "classYear": "'18",
+            "also": "Dean's List & Semester Honors"
+          },
+          {
+            "name": "Brock Miller",
+            "classYear": "'14"
+          },
+          {
+            "name": "Robert Minturn",
+            "classYear": "'17",
+            "also": "4.0, Dean's List & Semester Honors"
+          },
+          {
+            "name": "Joe Murphy",
+            "classYear": "'16"
+          },
+          {
+            "name": "Ryan Nash",
+            "classYear": "'18",
+            "also": "Dean's List & Semester Honors"
+          },
+          {
+            "name": "Nick Naspinski",
+            "classYear": "'16"
+          },
+          {
+            "name": "Sam Nazmy",
+            "classYear": "'17"
+          },
+          {
+            "name": "William O'Neal",
+            "classYear": "'17"
+          },
+          {
+            "name": "Jordan Petty",
+            "classYear": "'18"
+          },
+          {
+            "name": "Jason Ransegnola",
+            "classYear": "'16",
+            "also": "Dean's List & Semester Honors"
+          },
+          {
+            "name": "Kyle Ratner",
+            "classYear": "'18"
+          },
+          {
+            "name": "Luke Richter",
+            "classYear": "'16"
+          },
+          {
+            "name": "Nick Roberts",
+            "classYear": "'18",
+            "also": "Dean's List & Semester Honors"
+          },
+          {
+            "name": "Alex Sauser",
+            "classYear": "'15"
+          },
+          {
+            "name": "Neil Schaefer",
+            "classYear": "'15"
+          },
+          {
+            "name": "Ben Stallings",
+            "classYear": "'18"
+          },
+          {
+            "name": "Ryan Stemme",
+            "classYear": "'16"
+          },
+          {
+            "name": "DJ Sternasty",
+            "classYear": "'17",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Dan Suicu",
+            "classYear": "'17"
+          },
+          {
+            "name": "Patrick Sullivan",
+            "classYear": "'16",
+            "also": "Semester Honors"
+          },
+          {
+            "name": "Jonathan Suzuki",
+            "classYear": "'18"
+          },
+          {
+            "name": "Austin Townsend",
+            "classYear": "'17"
+          },
+          {
+            "name": "George Townsend",
+            "classYear": "'17"
+          },
+          {
+            "name": "Phil Treely",
+            "classYear": "'16"
+          },
+          {
+            "name": "Phil Whalen",
+            "classYear": "'17"
+          },
+          {
+            "name": "Von Wiltman",
+            "classYear": "'16"
+          }
+        ]
+      }
+    ]
+  },
+  "semester": {
+    "title": "Semester Honors",
+    "definition": "Purdue awards Semester Honors to those students earning a 3.5 or better term GPA.",
+    "terms": [
+      {
+        "term": "",
+        "termNote": "The original list did not name the semester.",
+        "intro": "27 brothers earned Semester Honors.",
+        "entries": [
+          {
+            "name": "Shawn Allen",
+            "classYear": "'14",
+            "major": "Building Construction Management"
+          },
+          {
+            "name": "Chadd Arnold",
+            "classYear": "'15",
+            "major": "Electrical & Computer Engineering – Concentration: Power Distribution & Automation"
+          },
+          {
+            "name": "Ashton Bruce",
+            "classYear": "'15",
+            "major": "Aviation Management & Management"
+          },
+          {
+            "name": "Cameron Brucker",
+            "classYear": "'18",
+            "major": "Neurobiology & Physiology"
+          },
+          {
+            "name": "Scott Campbell",
+            "classYear": "'16",
+            "major": "Honors Mechanical Engineering – Minor: Global Engineering Study & Entrepreneurship"
+          },
+          {
+            "name": "Jim Cimino",
+            "classYear": "'18",
+            "major": "Engineering"
+          },
+          {
+            "name": "Michael Cody",
+            "classYear": "'15",
+            "major": "Accounting & Management"
+          },
+          {
+            "name": "Derek Foresman",
+            "classYear": "'17",
+            "major": "Building Construction Management – Concentration: Building Information Modeling (BIM)"
+          },
+          {
+            "name": "Jon Gaide",
+            "classYear": "'18",
+            "major": "Engineering"
+          },
+          {
+            "name": "Alex Hilton",
+            "classYear": "'17",
+            "major": "Biology – Minor: Nutrition Science"
+          },
+          {
+            "name": "Travis Johnson",
+            "classYear": "'15",
+            "major": "Professional Flight Technology – Minor: Organizational Leadership & Supervision"
+          },
+          {
+            "name": "Ryan Justus",
+            "classYear": "'16",
+            "major": "Agriculture Business – Concentration: Commodity Marketing – Minor: Crop Science"
+          },
+          {
+            "name": "Austin Kanarr",
+            "classYear": "'16",
+            "major": "Computer and Information Technology – Concentration: Networking"
+          },
+          {
+            "name": "Jacob Kane",
+            "classYear": "'18",
+            "major": "Engineering – Minor: Spanish"
+          },
+          {
+            "name": "Adam Killeen",
+            "classYear": "'17",
+            "major": "Engineering"
+          },
+          {
+            "name": "Michael Kurfess",
+            "classYear": "'17",
+            "major": "Agribusiness – Concentration: Management – Minors: Political Science & Entrepreneurship"
+          },
+          {
+            "name": "Cole Manschot",
+            "classYear": "'16",
+            "major": "Honors Theoretical Mathematics, Mathematical Statistics & Operational Research – Minors: Economics, Spanish & Textiles"
+          },
+          {
+            "name": "Gabe McAteer",
+            "classYear": "'17",
+            "major": "Political Science & Corporate Communications"
+          },
+          {
+            "name": "Iain McNair",
+            "classYear": "'15",
+            "major": "Mechanical Engineering – Minor: Psychology"
+          },
+          {
+            "name": "Grant Metersky",
+            "classYear": "'18",
+            "major": "Engineering"
+          },
+          {
+            "name": "John Milazewski",
+            "classYear": "'18",
+            "major": "Engineering"
+          },
+          {
+            "name": "Robert Minturn",
+            "classYear": "'17",
+            "major": "Management – Minor: Biology"
+          },
+          {
+            "name": "Ryan Nash",
+            "classYear": "'18",
+            "major": "Management"
+          },
+          {
+            "name": "Jason Ransegnola",
+            "classYear": "'16",
+            "major": "Aviation Management – Minor: Management"
+          },
+          {
+            "name": "Nick Roberts",
+            "classYear": "'18",
+            "major": "Engineering"
+          },
+          {
+            "name": "DJ Sternasty",
+            "classYear": "'17",
+            "major": "Industrial Management"
+          },
+          {
+            "name": "Patrick Sullivan",
+            "classYear": "'16",
+            "major": "Finance, Accounting, Management & Industrial Management – Concentration: Science, Technology, Engineering & Technology (STEM) – Minor: History"
+          }
+        ]
+      }
+    ]
+  },
+  "deans": {
+    "title": "Dean's List",
+    "definition": "Purdue designates Dean's List Scholars as those students possessing a cumulative GPA above 3.5.",
+    "terms": [
+      {
+        "term": "",
+        "termNote": "The original list did not name the semester.",
+        "intro": "19 brothers made the Dean's List.",
+        "entries": [
+          {
+            "name": "Jacob Azriel",
+            "classYear": "'16",
+            "major": "Industrial Engineering – Minor: Entrepreneurship"
+          },
+          {
+            "name": "Nathan Barrett",
+            "classYear": "'15",
+            "major": "Actuarial Science – Minors: Economics & Management"
+          },
+          {
+            "name": "Cameron Brucker",
+            "classYear": "'18",
+            "major": "Neurobiology & Physiology"
+          },
+          {
+            "name": "Scott Campbell",
+            "classYear": "'16",
+            "major": "Honors Mechanical Engineering – Minors: Global Engineering Study & Entrepreneurship"
+          },
+          {
+            "name": "Jim Cimino",
+            "classYear": "'18",
+            "major": "Engineering"
+          },
+          {
+            "name": "Robert Econs",
+            "classYear": "'17",
+            "major": "Chemical Engineering – Minor: Economics"
+          },
+          {
+            "name": "Jon Gaide",
+            "classYear": "'18",
+            "major": "Engineering"
+          },
+          {
+            "name": "Herminio Garcia",
+            "classYear": "'15",
+            "major": "Mechanical Engineering"
+          },
+          {
+            "name": "Glenn Hoyer",
+            "classYear": "'15",
+            "major": "Accounting"
+          },
+          {
+            "name": "Jacob Kane",
+            "classYear": "'18",
+            "major": "Engineering – Minor: Spanish"
+          },
+          {
+            "name": "Adam Killeen",
+            "classYear": "'17",
+            "major": "Engineering"
+          },
+          {
+            "name": "Cole Manschot",
+            "classYear": "'16",
+            "major": "Honors Theoretical Mathematics, Mathematical Statistics & Operational Research – Minors: Economics, Spanish & Textiles"
+          },
+          {
+            "name": "Gabe McAteer",
+            "classYear": "'17",
+            "major": "Political Science & Corporate Communications"
+          },
+          {
+            "name": "Grant Metersky",
+            "classYear": "'18",
+            "major": "Engineering"
+          },
+          {
+            "name": "John Milazewski",
+            "classYear": "'18",
+            "major": "Engineering"
+          },
+          {
+            "name": "Robert Minturn",
+            "classYear": "'17",
+            "major": "Management – Minor: Biology"
+          },
+          {
+            "name": "Ryan Nash",
+            "classYear": "'18",
+            "major": "Management"
+          },
+          {
+            "name": "Jason Ransegnola",
+            "classYear": "'16",
+            "major": "Aviation Management – Minor: Management"
+          },
+          {
+            "name": "Nick Roberts",
+            "classYear": "'18",
+            "major": "Engineering"
+          }
+        ]
+      }
+    ]
+  }
+}

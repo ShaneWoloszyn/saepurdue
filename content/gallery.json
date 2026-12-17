@@ -1,0 +1,7 @@
+{
+  "_help": "Chapter photos for the Chapter Life gallery and the Instagram fallback. Put the photo file in assets/photos/ and list it here with alt text that says what is in the picture. Check every photo against SAE rules first: no alcohol anywhere in frame, nothing that looks like hazing, no ritual items, no party photos. The gallery shows once there are at least 4 photos.",
+  "photos": [
+    { "file": "photos/lodge-stone.jpg", "alt": "The SAE Lodge on Littleton Street behind the carved Indiana Beta stone, founded May 18, 1893", "caption": "" },
+    { "file": "photos/roger-heuck-painting.jpg", "alt": "Oil painting of the SAE Lodge in autumn", "caption": "Painting by Roger Heuck '62" }
+  ]
+}

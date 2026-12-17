@@ -1,0 +1,48 @@
+---
+// Renders a configured form, or nothing (the page shows its own fallback via the 'fallback' slot).
+import { formLive, type FormKey } from '../lib/content';
+import { formFields, embedUrl } from '../lib/form-fields';
+interface Props { form: FormKey; heading?: boolean }
+const { form, heading = false } = Astro.props;
+const conf = formLive(form);
+const spec = formFields[form];
+const id = `form-${form}`;
+---
+{conf ? (
+  <div class="form-block">
+    {heading && <h3 class="h3" id={`${id}-h`}>{spec.title}</h3>}
+    {(conf.provider === 'tally' || conf.provider === 'google') && (
+      <iframe src={embedUrl(conf.provider, conf.url)} title={spec.title} loading="lazy"></iframe>
+    )}
+    {conf.provider === 'url' && (
+      <p><a class="btn btn--purple" href={conf.url} rel="noopener">{conf.buttonLabel || spec.title}<span class="arrow" aria-hidden="true">→</span></a></p>
+    )}
+    {(conf.provider === 'formspree' || conf.provider === 'netlify') && (
+      <form
+        name={form}
+        method="POST"
+        action={conf.provider === 'formspree' ? conf.url : '/thanks/'}
+        {...(conf.provider === 'netlify' ? { 'data-netlify': 'true', 'netlify-honeypot': 'company' } : {})}
+        aria-label={spec.title}
+      >
+        {conf.provider === 'netlify' && <input type="hidden" name="form-name" value={form} />}
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name={conf.provider === 'netlify' ? 'company' : '_gotcha'} tabindex="-1" autocomplete="off" /></label></p>
+        {spec.fields.map((f) => (
+          <div class="field">
+            <label for={`${id}-${f.name}`}>{f.label}{!f.required && <span class="opt"> (optional)</span>}</label>
+            {f.hint && <span class="small muted" id={`${id}-${f.name}-hint`}>{f.hint}</span>}
+            {f.textarea ? (
+              <textarea id={`${id}-${f.name}`} name={f.name} required={f.required} autocomplete={f.autocomplete} aria-describedby={f.hint ? `${id}-${f.name}-hint` : undefined}></textarea>
+            ) : (
+              <input id={`${id}-${f.name}`} name={f.name} type={f.type || 'text'} required={f.required} autocomplete={f.autocomplete} aria-describedby={f.hint ? `${id}-${f.name}-hint` : undefined} />
+            )}
+          </div>
+        ))}
+        <button class="btn btn--purple" type="submit">{spec.submit}</button>
+      </form>
+    )}
+    {conf.note && <p class="form-note">{conf.note}</p>}
+  </div>
+) : (
+  <slot name="fallback" />
+)}

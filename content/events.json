@@ -1,0 +1,4 @@
+{
+  "_help": "Upcoming events. type is one of: recruitment, philanthropy, alumni, parents. Events disappear by themselves the day after 'date' (or 'endDate' when set). Only list recruitment, philanthropy, alumni and parents' events here, never socials or parties (SAE rules). Example: { \"type\": \"alumni\", \"title\": \"Homecoming open house\", \"date\": \"2027-10-09\", \"time\": \"11:00 AM\", \"place\": \"The Lodge\", \"link\": \"\" }",
+  "events": []
+}

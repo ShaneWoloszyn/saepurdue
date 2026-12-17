@@ -1,0 +1,778 @@
+{
+  "_help": "Donor list for A Tradition of Excellence: The Campaign for Indiana Beta. 'tribute' is optional.",
+  "societies": [
+    {
+      "society": "Phoenix Rising Society",
+      "range": "$250,000 and above",
+      "donors": [
+        {
+          "name": "Anonymous"
+        },
+        {
+          "name": "William P. Madar Jr. '61"
+        },
+        {
+          "name": "Roger B. Gatewood '68"
+        },
+        {
+          "name": "Indiana Beta Actives"
+        }
+      ]
+    },
+    {
+      "society": "Lion's Legacy Society",
+      "range": "$100,000 to $249,999",
+      "donors": [
+        {
+          "name": "William N. Vinovich '62"
+        },
+        {
+          "name": "Norman P. Blake Jr. '64"
+        },
+        {
+          "name": "Philip Wagner '64",
+          "tribute": "In memory of Tom Bauman '61"
+        },
+        {
+          "name": "William D. Schmicker '65"
+        },
+        {
+          "name": "Randal A. Sergesketter '80"
+        }
+      ]
+    },
+    {
+      "society": "Phi Alpha Society",
+      "range": "$50,000 to $99,999",
+      "donors": [
+        {
+          "name": "Lewis G. Green Jr. '60"
+        },
+        {
+          "name": "E. Brian Smith '60"
+        },
+        {
+          "name": "Keith A. Johnson '63"
+        },
+        {
+          "name": "Jared Heindel '64"
+        },
+        {
+          "name": "William R. Litzler '64"
+        },
+        {
+          "name": "Wayne F. McIntyre '64"
+        },
+        {
+          "name": "Mark S. Hopkins '79"
+        },
+        {
+          "name": "Karen and Bill Frederick '82"
+        },
+        {
+          "name": "Geoff Cubitt '91"
+        }
+      ]
+    },
+    {
+      "society": "406 Littleton Society",
+      "range": "$25,000 to $49,999",
+      "donors": [
+        {
+          "name": "David A. Bigler '58"
+        },
+        {
+          "name": "Charles W. Ashing III '59"
+        },
+        {
+          "name": "Edward F. Chouinard '63"
+        },
+        {
+          "name": "John Eugene \"Jack\" McCoy '63",
+          "tribute": "In honor of Andy Hammer '64"
+        },
+        {
+          "name": "Lynn R. Coy '64"
+        },
+        {
+          "name": "Jack R. Harris '64"
+        },
+        {
+          "name": "William S. Toth '65"
+        },
+        {
+          "name": "Dr. Michael Stillabower '66"
+        },
+        {
+          "name": "Michael B. Veon '66"
+        },
+        {
+          "name": "Andrew E. Cummins Jr. '67"
+        },
+        {
+          "name": "Thomas A. Irmscher '67"
+        },
+        {
+          "name": "Thomas D. Wilson Jr. '67"
+        },
+        {
+          "name": "Robert W. Rush '70"
+        },
+        {
+          "name": "Barry R. Smith '77"
+        },
+        {
+          "name": "Margiotta Family Gift — Sean M. Margiotta '87, Drake M. Margiotta '89"
+        },
+        {
+          "name": "Brian A. Demkowicz '88"
+        },
+        {
+          "name": "Brian J. Thomeczek '00"
+        }
+      ]
+    },
+    {
+      "society": "Purple and Gold Society",
+      "range": "$15,000 to $24,999",
+      "donors": [
+        {
+          "name": "Charles H. Alexander '64"
+        },
+        {
+          "name": "Michael J. Rowley '91"
+        },
+        {
+          "name": "C. Charles Dauk Jr. '96"
+        }
+      ]
+    },
+    {
+      "society": "Indiana Beta Society",
+      "range": "$10,000 to $14,999",
+      "donors": [
+        {
+          "name": "Anonymous",
+          "tribute": "In memory of Larry Guffin '65 and Steve Norcross '65"
+        },
+        {
+          "name": "John S. Castell '56"
+        },
+        {
+          "name": "Charles Kehrt '59"
+        },
+        {
+          "name": "Paul A. May, D.V.M. '60"
+        },
+        {
+          "name": "Gary E. Mitchell '60"
+        },
+        {
+          "name": "John C. Coulson '61"
+        },
+        {
+          "name": "Robert H. Frushour II '63"
+        },
+        {
+          "name": "Robert L. Parrin '72"
+        },
+        {
+          "name": "Maurice D. Galey Jr. '85"
+        },
+        {
+          "name": "Kevin M. Dolen '91"
+        },
+        {
+          "name": "Jason Beer '95"
+        },
+        {
+          "name": "Ashish P. Bhagwanjee '97"
+        }
+      ]
+    },
+    {
+      "society": "Founder's Society",
+      "range": "$5,000 to $9,999",
+      "donors": [
+        {
+          "name": "Robert S. Sternberger '42"
+        },
+        {
+          "name": "James W. Love '49"
+        },
+        {
+          "name": "Neal B. Royer '51"
+        },
+        {
+          "name": "James A. Whitmer '52",
+          "tribute": "In memory of Robert D. Whitmer '49"
+        },
+        {
+          "name": "A. Russell Quilhot '55"
+        },
+        {
+          "name": "George M. Scalise '56"
+        },
+        {
+          "name": "Ray H. Spiess '58"
+        },
+        {
+          "name": "Robert E. Gotschall '59"
+        },
+        {
+          "name": "Leonard W. Busse '60"
+        },
+        {
+          "name": "Thomas F. Hanshaw '60",
+          "tribute": "In memory of Matthew and Dewhurst Hanshaw"
+        },
+        {
+          "name": "Charles H. Schroeder '60"
+        },
+        {
+          "name": "Dick Glass '61"
+        },
+        {
+          "name": "Larry G. Salsbury '62"
+        },
+        {
+          "name": "William S. Anderson '63"
+        },
+        {
+          "name": "Reid Brodie III '63"
+        },
+        {
+          "name": "Stephen E. Egger '63"
+        },
+        {
+          "name": "Bruce T. Cundiff Jr. '65"
+        },
+        {
+          "name": "Robert E. Petersen '65"
+        },
+        {
+          "name": "James H. Rogers '65",
+          "tribute": "In memory of Ronald D. Fell '64"
+        },
+        {
+          "name": "William Bultman '67"
+        },
+        {
+          "name": "Stephen A. Lochmoeller '67",
+          "tribute": "In memory of William D. Cutshall '67"
+        },
+        {
+          "name": "James E. Kane Jr. '68 and William M. Stover '68",
+          "tribute": "In memory of Ross R. Ritchey '68"
+        },
+        {
+          "name": "James C. Fisher '70"
+        },
+        {
+          "name": "Norman L. Roelke '71"
+        },
+        {
+          "name": "Charles J. Weber '72"
+        },
+        {
+          "name": "Dr. David Morgan '73"
+        },
+        {
+          "name": "Timothy J. Racke '73"
+        },
+        {
+          "name": "Duane C. Runnels '75",
+          "tribute": "In memory of Jim Ruby '50 and Steve Stackhouse '78"
+        },
+        {
+          "name": "John M. Speicher '75"
+        },
+        {
+          "name": "William J. McConnell '80"
+        },
+        {
+          "name": "Kyle D. Johnson '83",
+          "tribute": "In memory of Gary L. Bullard '83"
+        },
+        {
+          "name": "Jonathan F. Staub '83"
+        },
+        {
+          "name": "Jeffrey S. Hughart '86"
+        },
+        {
+          "name": "Todd A. Heemsoth '87"
+        },
+        {
+          "name": "Donald Myers '87"
+        },
+        {
+          "name": "David A. Owens '88"
+        },
+        {
+          "name": "James Prough '89"
+        },
+        {
+          "name": "Christopher W. Haas '90"
+        },
+        {
+          "name": "Laura and Gregory O'Daniel '90"
+        },
+        {
+          "name": "Tony Page '91"
+        },
+        {
+          "name": "James T. O'Shaughnessy '92"
+        },
+        {
+          "name": "Mark D. Mochel '93"
+        },
+        {
+          "name": "Richard M. Ellery '94"
+        },
+        {
+          "name": "Norman F. Weiberg '94"
+        },
+        {
+          "name": "Gregory J. Vogelman '96"
+        },
+        {
+          "name": "Thor Benson '97"
+        },
+        {
+          "name": "Joe Tambling '97"
+        },
+        {
+          "name": "Jason Tuscher '97"
+        }
+      ]
+    },
+    {
+      "society": "Boilermaker Society",
+      "range": "$2,500 to $4,999",
+      "donors": [
+        {
+          "name": "Richard W. Butler '53"
+        },
+        {
+          "name": "James H. Lowe '53",
+          "tribute": "In memory of Paul Campbell '54"
+        },
+        {
+          "name": "Richard O. Dudley '55"
+        },
+        {
+          "name": "Donald H. Morton '57"
+        },
+        {
+          "name": "Thomas E. Wurster Sr. '57"
+        },
+        {
+          "name": "Donald G. Halliday '58"
+        },
+        {
+          "name": "H. Bailey Terry Jr. '58"
+        },
+        {
+          "name": "Robert L. Christen '59",
+          "tribute": "In memory of Fred Christen '52"
+        },
+        {
+          "name": "Ron Martin '60"
+        },
+        {
+          "name": "Charles M. Jensen '63"
+        },
+        {
+          "name": "Ken Schaefer '63"
+        },
+        {
+          "name": "David W. Arnett '64"
+        },
+        {
+          "name": "Michael Leahy '64"
+        },
+        {
+          "name": "Tom Recktenwall '66",
+          "tribute": "In memory of Bill Deputy '67"
+        },
+        {
+          "name": "Bill Cupp '67"
+        },
+        {
+          "name": "Donald S. Meck '71"
+        },
+        {
+          "name": "Thomas B. Poole '83"
+        },
+        {
+          "name": "Theodore R. Clemens '84"
+        },
+        {
+          "name": "Roy Heimbrock Jr. '84"
+        },
+        {
+          "name": "David A. Boss '85"
+        },
+        {
+          "name": "Mark Dilts '85",
+          "tribute": "In memory of The Dilts Boys"
+        },
+        {
+          "name": "James A. Skurner '95"
+        },
+        {
+          "name": "Anthony Roberts '98"
+        },
+        {
+          "name": "Chris King '08"
+        },
+        {
+          "name": "Kevin M. Finley '15"
+        }
+      ]
+    },
+    {
+      "society": "Friends Society",
+      "range": "Up to $2,499",
+      "donors": [
+        {
+          "name": "Anonymous"
+        },
+        {
+          "name": "Kathleen Borlik",
+          "tribute": "In memory of Thomas E. Wurster '57"
+        },
+        {
+          "name": "Roz Redman Dick",
+          "tribute": "In memory of Thomas E. Wurster '57 and Robert M. Redman '57"
+        },
+        {
+          "name": "Nancy Liber",
+          "tribute": "In memory of Jack Liber '60, who valued the lifelong friendships of Charlie Kehrt '59 and Bob Butler '60"
+        },
+        {
+          "name": "Elaine Van Lue",
+          "tribute": "In memory of William J. Van Lue '56"
+        },
+        {
+          "name": "James R. Wiltman"
+        },
+        {
+          "name": "Philip N. Clark '51"
+        },
+        {
+          "name": "Donald L. Trimmer '52"
+        },
+        {
+          "name": "A. Thomas Sprich III '53"
+        },
+        {
+          "name": "Thomas W. Bloodgood '55",
+          "tribute": "In memory of Don Bloodgood '50"
+        },
+        {
+          "name": "Virgil G. Burkhardt '55"
+        },
+        {
+          "name": "Edward B. Brant '56"
+        },
+        {
+          "name": "Robert F. Lark '56"
+        },
+        {
+          "name": "Donn B. Whitmer '56"
+        },
+        {
+          "name": "L. Craig Woodhouse '56"
+        },
+        {
+          "name": "Herman R. Menck '57"
+        },
+        {
+          "name": "Jon A. Nuss '57"
+        },
+        {
+          "name": "John H. Hager '58"
+        },
+        {
+          "name": "Lawrence O. Beck '59"
+        },
+        {
+          "name": "Lloyd C. Cooper '59"
+        },
+        {
+          "name": "Russell A. Nippert '59"
+        },
+        {
+          "name": "Bill Kayser '60",
+          "tribute": "In honor of Fred Richter '60"
+        },
+        {
+          "name": "John P. Kester '60"
+        },
+        {
+          "name": "Richard A. Mayoras '60"
+        },
+        {
+          "name": "Robert D. McIlroy '60"
+        },
+        {
+          "name": "Frederick Richter '60"
+        },
+        {
+          "name": "Anthony J. Manlove '61"
+        },
+        {
+          "name": "Peter H. Schueler '61"
+        },
+        {
+          "name": "Dr. Ronald R. Clark '62"
+        },
+        {
+          "name": "Roger Heuck '62"
+        },
+        {
+          "name": "Herb McGuire '62"
+        },
+        {
+          "name": "Gregory S. Smith '63"
+        },
+        {
+          "name": "Richard A. Hess '64"
+        },
+        {
+          "name": "Thomas A. Hubner '64"
+        },
+        {
+          "name": "Wayne F. McIntyre '64",
+          "tribute": "In memory of Harold \"Butch\" Hartman '63 and Francis \"Frank\" Clark '64"
+        },
+        {
+          "name": "Carl C. Allison Jr. '66"
+        },
+        {
+          "name": "Louis M. Culbertson Jr. '67"
+        },
+        {
+          "name": "H. Robert Erwin Jr. '67"
+        },
+        {
+          "name": "Emerson L. Foote Jr. '67"
+        },
+        {
+          "name": "Stephen P. Freiherr '67"
+        },
+        {
+          "name": "Ralph E. Roper Jr. '68"
+        },
+        {
+          "name": "Donald L. Fatzinger '69"
+        },
+        {
+          "name": "Drew S. Freeman '69"
+        },
+        {
+          "name": "Kent Hannon '69"
+        },
+        {
+          "name": "Robert R. Johnson '69"
+        },
+        {
+          "name": "Terry K. Ryker '69",
+          "tribute": "In memory of Richard L. Ratliff '67"
+        },
+        {
+          "name": "Cliff Sondgerath '69"
+        },
+        {
+          "name": "Robert A. Altenkirch '70",
+          "tribute": "In memory of Erich Altenkirch, Cornell '95"
+        },
+        {
+          "name": "John B. Fillion '71"
+        },
+        {
+          "name": "Mike Kensill '71"
+        },
+        {
+          "name": "David E. Labelle '71"
+        },
+        {
+          "name": "James W. Marks '71"
+        },
+        {
+          "name": "George P. Nichol '73"
+        },
+        {
+          "name": "Donald J. Haerer '76"
+        },
+        {
+          "name": "Robert M. Freeman '77",
+          "tribute": "In memory of Jim Hoskins '77"
+        },
+        {
+          "name": "Robert B. Gregg '77"
+        },
+        {
+          "name": "Charles B. MacLeod '77"
+        },
+        {
+          "name": "Frederick W. Tillotson '79"
+        },
+        {
+          "name": "Edward Vaughn '79",
+          "tribute": "In memory of the Cave"
+        },
+        {
+          "name": "Mark R. Beaver '80"
+        },
+        {
+          "name": "Patrick K. Harrington '80"
+        },
+        {
+          "name": "Frederick C. Fritz, DePauw '81"
+        },
+        {
+          "name": "Steven D. Nash '81"
+        },
+        {
+          "name": "Robert R. Detardo '82"
+        },
+        {
+          "name": "Thomas Roseberry '82"
+        },
+        {
+          "name": "Brian Ferrell '84"
+        },
+        {
+          "name": "Ford Ginter '84"
+        },
+        {
+          "name": "David P. Buntin '85",
+          "tribute": "In memory of Steve Dunkerly '86"
+        },
+        {
+          "name": "David A. Boss '86",
+          "tribute": "In memory of Steven L. Dunkerly '86"
+        },
+        {
+          "name": "Steven M. Evans '86"
+        },
+        {
+          "name": "Michael K. Keen '86"
+        },
+        {
+          "name": "Scott Siebers '87"
+        },
+        {
+          "name": "Jeff Fisher '88"
+        },
+        {
+          "name": "William C. Meirink '89"
+        },
+        {
+          "name": "John Dillon '90"
+        },
+        {
+          "name": "P. Michael Simpson '90",
+          "tribute": "In memory of Michael Madden '89"
+        },
+        {
+          "name": "Tony L. Zimmerer '90"
+        },
+        {
+          "name": "Michael C. Conner '91",
+          "tribute": "In honor of Richard Neal Metzger '91"
+        },
+        {
+          "name": "Stephen J. Hack '91"
+        },
+        {
+          "name": "John B. Holmes '91"
+        },
+        {
+          "name": "David A. Manko '91"
+        },
+        {
+          "name": "Brian A. Tucker '92"
+        },
+        {
+          "name": "Brad Benhart '93"
+        },
+        {
+          "name": "Todd M. Montabana '93"
+        },
+        {
+          "name": "Craig A. Heiss '94"
+        },
+        {
+          "name": "Patrick Lehman '95"
+        },
+        {
+          "name": "Carl Markovich '95"
+        },
+        {
+          "name": "Alan M. Page '95"
+        },
+        {
+          "name": "Ned R. Grady '96"
+        },
+        {
+          "name": "Grant Durham '00"
+        },
+        {
+          "name": "Chris Cleland '05"
+        },
+        {
+          "name": "Alexander C. Lane '06"
+        },
+        {
+          "name": "Tom Sak '06"
+        },
+        {
+          "name": "Drew Anspach '07"
+        },
+        {
+          "name": "Michael D. Laird '07"
+        },
+        {
+          "name": "Nick Tenhundfeld '07"
+        },
+        {
+          "name": "Stephen Van Pelt '08"
+        },
+        {
+          "name": "Daniel Byles-Smith '09"
+        },
+        {
+          "name": "Jeffrey A. Fisher '09"
+        },
+        {
+          "name": "Nick W. Gibson '09"
+        },
+        {
+          "name": "Adam McArdle '09"
+        },
+        {
+          "name": "Mark Saksa '10"
+        },
+        {
+          "name": "Sean Conley '12"
+        },
+        {
+          "name": "Charlie Dilts '12"
+        },
+        {
+          "name": "Andrew Vasquez '13"
+        },
+        {
+          "name": "Scott Campbell '16"
+        },
+        {
+          "name": "Patrick K. Sullivan '16"
+        }
+      ]
+    }
+  ]
+}

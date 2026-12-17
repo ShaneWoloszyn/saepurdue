@@ -1,0 +1,12 @@
+---
+import { currentBanner } from '../lib/content';
+const b = currentBanner();
+---
+{b && (
+  <aside class="rush-banner" aria-label="Rush" data-expires={b.end}>
+    <div class="wrap">
+      <span>{b.text}</span>
+      <a href={b.href}>{b.linkLabel} <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+)}
