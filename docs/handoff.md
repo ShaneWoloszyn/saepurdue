@@ -71,7 +71,7 @@ The repo has no photos of brothers. Priority list, each checked against SAE's ru
 5. Founders' Day Gala scholarship winners.
 6. Homecoming with alumni.
 7. Study space or library in the Lodge (Academics).
-8. A cleaner sky cut of the Lodge for the Home hero: the current `assets/hero/lodge-cutout.webp` has a faint blue fringe along the tree edges that shows against deep purple. Keep the same 1632×685 framing so the ΣΑΕ numbers still fit (or re-measure, see `docs/design.md` §7.8).
+8. A better sky cut of the Lodge for the Home hero would still help. The blue fringe of `assets/hero/lodge-cutout.webp` is now removed by `node scripts/defringe.mjs`, which writes `assets/hero/lodge-cutout-clean.webp` (the file the hero uses); a few light edge pixels remain on the tree. If you replace the cutout, keep the 1632×685 framing so the ΣΑΕ numbers still fit (or re-measure, see `docs/design.md` §7.8), then re-run the script.
 9. From the old site, save before it goes: the 1890s and 1948 chapter photos, the 2014 intramural basketball championship, the Sullivan award photo, the alumni home photo, the SAE Purdue Florida photo, the Fall Lodge photo, and the recruitment video still. Check each against the rules above.
 Four or more photos in `content/gallery.json` turn on the Chapter Life gallery.
 
@@ -113,7 +113,7 @@ These were found on saepurdue.com and deliberately not shown as current:
 - **Old numbers keep their dates** so nothing stale reads as current.
 - **Recruitment button and banner run on dates,** checked at build and again in the visitor's browser, so an expired banner never shows even if the site hasn't rebuilt.
 - **Forms are hidden until connected;** each form page has an email fallback where one makes sense.
-- **Photos used large:** the Lodge with the carved Indiana Beta stone (Home "Who we are", Recruitment hero, Parents), the house cutout (Home hero only), and the Heuck painting (About). They are the only photos in `/assets`; none show brothers yet.
+- **Photos used large:** the Lodge with the carved Indiana Beta stone (Home "Who we are", Recruitment hero, Parents), the house cutout (Home hero only, as the defringed `lodge-cutout-clean.webp`), and the Heuck painting (About). They are the only photos in `/assets`; none show brothers yet.
 - **Round 2 redesign (2026-12-17, `docs/redesign-brief.md`):** cream theme removed (white and violet-grey, deep purple bands, icons on white); one centred 76rem container and one 5/7 two-column grid replace the 12-column offsets and edge-bleeding photos; one section spacing value with hairlines between same-coloured sections.
 - **Home hero technique:** the giant ΣΑΕ is SVG text drawn in the cutout's own 1632×685 pixel grid (`viewBox`), behind the photo, so it scales and stays clipped the same way at every width. Exact numbers are in `docs/design.md` §7.8; change them there and in `src/pages/index.astro` together. The headline and buttons never sit on the photo: above the art on desktop, below it on phones.
 - **sae.net facts** (national figures, parent policies and contacts, founding line) are used with "as of December 2026" and attributed to SAE. sae.net's slogans and layout are not copied; the chapter keeps its own headline.

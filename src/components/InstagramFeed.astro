@@ -3,8 +3,12 @@
 import { Image } from 'astro:assets';
 import { instagram, ok, asset } from '../lib/content';
 import gallery from '../../content/gallery.json';
+interface Props { exclude?: string[] }
+// exclude: photo files already shown elsewhere on the page (Home passes the stone photo used in "Who we are").
+const { exclude = [] } = Astro.props;
 const live = ok(instagram.id) && ['behold', 'lightwidget'].includes(instagram.provider);
 const photos = gallery.photos
+  .filter((p) => !exclude.includes(p.file))
   .map((p) => ({ ...p, img: asset(p.file) }))
   .filter((p) => p.img && ok(p.alt))
   .slice(0, 4);
@@ -19,13 +23,13 @@ const photos = gallery.photos
   <iframe src={`https://cdn.lightwidget.com/widgets/${instagram.id}.html`} title="SAE Purdue on Instagram" loading="lazy" scrolling="no" class="ig-frame"></iframe>
 )}
 {!live && (
-  <div class="ig-fallback">
+  <div class="ig-fallback" style={`--ig-n: ${photos.length + 1}`}>
     <a class="handle" href={instagram.profileUrl} rel="noopener">
       <span class="small">Follow the chapter on Instagram</span>
       <strong>@{instagram.handle}</strong>
     </a>
     {photos.map((p) => (
-      <div class="tile"><Image src={p.img!} alt={p.alt} widths={[320, 480, 720]} sizes="(min-width: 900px) 25vw, 50vw" loading="lazy" /></div>
+      <div class="tile"><Image src={p.img!} alt={p.alt} widths={[320, 480, 720]} sizes="(min-width: 600px) 18rem, 100vw" loading="lazy" /></div>
     ))}
   </div>
 )}

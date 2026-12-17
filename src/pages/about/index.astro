@@ -30,20 +30,22 @@ const jumps = [
   <nav class="jump-nav" aria-label="On this page"><div class="wrap jump">{jumps.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</div></nav>
 
   <section class="section" aria-labelledby="who">
-    <div class="wrap cols">
-      <figure class="media reveal">
-        <div class="frame frame--gold"><Image src={painting} alt={p.paintingAlt} widths={[400, 588]} sizes="(min-width: 900px) 480px, 100vw" loading="lazy" /></div>
-        <figcaption>{p.paintingCaption}</figcaption>
-      </figure>
-      <div class="stack">
-        <h2 class="h2" id="who">Who we are</h2>
-        {p.whoWeAre.filter(ok).map((t) => <p>{t}</p>)}
-        {membership.length > 0 && (
-          <ul class="numerals">
-            {membership.map((n) => <li class="item"><p class="numeral tnum">{n.value}</p><p class="label">{n.label} <span class="term">· {n.term}</span></p></li>)}
-          </ul>
-        )}
+    <div class="wrap">
+      <div class="cols">
+        <figure class="media reveal">
+          <div class="frame frame--gold"><Image src={painting} alt={p.paintingAlt} widths={[400, 588]} sizes="(min-width: 900px) 480px, 100vw" loading="lazy" /></div>
+          <figcaption>{p.paintingCaption}</figcaption>
+        </figure>
+        <div class="stack">
+          <h2 class="h2" id="who">Who we are</h2>
+          {p.whoWeAre.filter(ok).map((t) => <p>{t}</p>)}
+        </div>
       </div>
+      {membership.length > 0 && (
+        <ul class="numerals numerals--after">
+          {membership.map((n) => <li class="item"><p class="numeral tnum">{n.value}</p><p class="label">{n.label} <span class="term">· {n.term}</span></p></li>)}
+        </ul>
+      )}
     </div>
   </section>
 

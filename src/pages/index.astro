@@ -11,7 +11,7 @@ import news from '../../content/news.json';
 
 const cta = currentCta();
 const stone = mustAsset('photos/lodge-stone.jpg');
-const cutout = mustAsset('hero/lodge-cutout.webp');
+const cutout = mustAsset('hero/lodge-cutout-clean.webp');
 const numerals = keep(stats.home as Record<string, string>[], ['value', 'label']).filter((s) => s.term === '' || ok(s.term));
 const national = stats.national;
 const nationalItems = ok(national.asOf) ? keep(national.items as Record<string, string>[], ['value', 'label']) : [];
@@ -20,7 +20,7 @@ const lately = keep(news.items as Record<string, string>[], ['date', 'title']).f
 
 // Hero letters, in the cutout's own pixel grid (1632×685). See docs/design.md §7.8.
 // Each letter is centred on its own x so the word keeps its place even if a fallback font draws it.
-const letters = { size: 600, baseline: 342.5, x: [571.8, 987.3, 1394.7] };
+const letters = { size: 600, baseline: 200, x: [571.8, 987.3, 1374.7] };
 ---
 <Base title="Home" description="Indiana Beta of Sigma Alpha Epsilon at Purdue University, founded May 18, 1893. Rush SAE, meet the brothers and visit the Lodge at 406 Littleton St.">
   <section class="on-dark home-hero hero-anim" aria-labelledby="hero-title">
@@ -150,7 +150,7 @@ const letters = { size: 600, baseline: 342.5, x: [571.8, 987.3, 1394.7] };
         <h2 class="h2" id="ig">Around the Lodge</h2>
         <p class="muted">Rush schedules and chapter news are posted on Instagram.</p>
       </div>
-      <InstagramFeed />
+      <InstagramFeed exclude={['photos/lodge-stone.jpg']} />
     </div>
   </section>
 

@@ -6,6 +6,8 @@ import '@fontsource-variable/literata/wght.css';
 import '../styles/global.css';
 import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 import publicSansLatin from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
+// The Home hero's giant ΣΑΕ (Literata, Greek subset): the same file the @font-face in literata/wght.css points to.
+import literataGreek from '@fontsource-variable/literata/files/literata-greek-wght-normal.woff2?url';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -52,6 +54,7 @@ const jsonLd = {
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={publicSansLatin} as="font" type="font/woff2" crossorigin />
+    {Astro.url.pathname === '/' && <link rel="preload" href={literataGreek} as="font" type="font/woff2" crossorigin />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SAE Purdue" />
     <meta property="og:title" content={fullTitle} />

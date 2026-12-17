@@ -199,7 +199,7 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 0.6r
 }
 .nav-desktop a:hover::after { transform: scaleX(1); }
 .nav-desktop a[aria-current='page']::after { transform: scaleX(1); background: var(--gold); }
-.header-cta { min-height: 2.75rem; padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+.header-cta { min-height: 2.75rem; padding: 0.5rem 0.8rem; font-size: 0.9rem; white-space: nowrap; }
 .menu-btn {
   min-height: 44px; min-width: 44px; padding: 0 0.85rem; border: 1px solid var(--ink); background: transparent;
   color: var(--ink); font: 600 0.95rem var(--text); border-radius: 2px; cursor: pointer;
@@ -241,6 +241,14 @@ body.menu-open { overflow: hidden; }
 .site-footer { padding-block: 4rem 2rem; }
 .footer-grid { display: grid; gap: 2.5rem 1.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .footer-grid > :first-child { grid-column: 1 / -1; }
+/* Phones: the Follow block takes the last row whole, its links in two columns, so no column ends alone. */
+.footer-grid > :last-child { grid-column: 1 / -1; }
+.footer-grid > :last-child .footer-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+@media (min-width: 600px) {
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-grid > :last-child { grid-column: auto; }
+  .footer-grid > :last-child .footer-list { grid-template-columns: minmax(0, 1fr); }
+}
 @media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } .footer-grid > :first-child { grid-column: auto; } }
 .footer-mark { display: flex; gap: 1rem; align-items: flex-start; }
 .footer-mark img { width: 44px; }
@@ -268,10 +276,11 @@ body.menu-open { overflow: hidden; }
 .hero-art { order: -1; width: 100%; max-width: 1800px; margin-inline: auto; container-type: inline-size; }
 .hero-stage {
   position: relative; aspect-ratio: 1632 / 685;
-  /* Room for the letters' tops, which rise 4.9% of the image width above the photo (80 of 1632 px),
-     plus a little air. vw is the fallback where container units are missing (the art is full width there). */
-  margin-top: calc(4.9vw + 1rem);
-  margin-top: calc(4.9cqw + 1rem);
+  /* Room for the letters' tops, which rise 13.6% of the image width above the photo
+     (cap height 0.701 × 600 − baseline 200 = 221 of 1632 px), plus a little air.
+     vw is the fallback where container units are missing (the art is full width there). */
+  margin-top: calc(13.6vw + 1rem);
+  margin-top: calc(13.6cqw + 1rem);
 }
 .hero-letters {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0;
@@ -292,7 +301,7 @@ body.menu-open { overflow: hidden; }
   .home-hero { padding-bottom: 0; }
   .hero-copy { padding-top: clamp(3rem, 2rem + 2vw, 4.5rem); }
   .hero-art { order: 0; }
-  .hero-stage { margin-top: calc(4.9vw + clamp(2.5rem, 4vw, 4.5rem)); margin-top: calc(4.9cqw + clamp(2.5rem, 4vw, 4.5rem)); }
+  .hero-stage { margin-top: calc(13.6vw + clamp(2rem, 3vw, 3.5rem)); margin-top: calc(13.6cqw + clamp(2rem, 3vw, 3.5rem)); }
 }
 /* Wider than the art: soften its left and right edges into the band as well. */
 @media (min-width: 1800px) {
@@ -325,14 +334,35 @@ body.menu-open { overflow: hidden; }
 .numbered p { margin: 0.25rem 0 0; color: var(--muted); }
 @media (min-width: 900px) { .numbered--2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
-.numerals { list-style: none; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.numerals { list-style: none; display: grid; gap: 1.75rem 2rem; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
 .numerals .item { border-top: 2px solid var(--gold); padding-top: 1rem; }
 .numerals .label { margin: 0.6rem 0 0; max-width: 26ch; }
-.numerals--sm { gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+/* Even rows at every width: 3 items go 3-up from 600px, 2 or 4 go 2-up (4-up from 900px).
+   The numeral shrinks with its column (cqi of the list) so "$10,000+" never overflows. */
+@media (min-width: 600px) {
+  .numerals:not(.numerals--sm) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .numerals:not(.numerals--sm):has(> :last-child:nth-child(2)),
+  .numerals:not(.numerals--sm):has(> :last-child:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numerals:not(.numerals--sm):has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  .numerals:not(.numerals--sm) .numeral { font-size: min(var(--numeral), 6cqi); }
+}
+@media (min-width: 900px) {
+  .numerals:not(.numerals--sm):has(> :last-child:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .numerals:not(.numerals--sm):has(> :last-child:nth-child(4)) .numeral { font-size: min(var(--numeral), 4.4cqi); }
+}
+/* The small national row: 2 columns with an odd last item across the row; one row of all items from 900px. */
+.numerals--sm { gap: 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.numerals--sm > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .numerals--sm .item { border-top-width: 1px; border-top-color: var(--gold-ink); padding-top: 0.75rem; }
 .numerals--sm .numeral { font-size: var(--numeral-sm); color: var(--purple-ink); }
 .numerals--sm .label { font-size: var(--step-small); }
+@media (min-width: 900px) {
+  .numerals--sm { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .numerals--sm > :last-child:nth-child(odd) { grid-column: auto; }
+  .numerals--sm .numeral { font-size: min(var(--numeral-sm), 3.5cqi); }
+}
 .national { margin-top: var(--section); }
+.numerals--after { margin-top: var(--head-gap); }
 .head-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; margin-bottom: 1.25rem; }
 .head-row > * { margin: 0; }
 
@@ -414,6 +444,8 @@ body.menu-open { overflow: hidden; }
 .on-dark .contact-card .role { color: var(--gold); }
 
 .jump-nav { position: relative; }
+/* One hairline under the jump links, not one above and one below. */
+.masthead:has(+ .jump-nav)::after { content: none; }
 .jump-nav::after { content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: calc(min(100%, var(--max)) - 2 * var(--gutter)); border-top: 1px solid var(--line); }
 .jump { display: flex; gap: 0.5rem; overflow-x: auto; padding-block: 1rem; scrollbar-width: none; }
 .jump a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
@@ -487,10 +519,17 @@ dialog.lightbox button:focus-visible { outline-color: var(--gold); }
 .ig-fallback { display: grid; gap: 0.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ig-fallback .tile { aspect-ratio: 1; overflow: hidden; }
 .ig-fallback .tile img { width: 100%; height: 100%; object-fit: cover; }
-.ig-fallback .handle { aspect-ratio: 1; background: var(--purple); color: var(--white); display: flex; flex-direction: column; justify-content: space-between; padding: 1.25rem; text-decoration: none; }
+.ig-fallback .handle { grid-column: 1 / -1; min-height: 8.5rem; gap: 1.5rem; background: var(--purple); color: var(--white); display: flex; flex-direction: column; justify-content: space-between; padding: 1.25rem; text-decoration: none; }
 .ig-fallback .handle:hover { background: var(--purple-ink); }
 .ig-fallback .handle strong { font-family: var(--display); font-weight: 520; font-size: clamp(1.5rem, 1rem + 2vw, 2.4rem); line-height: 1; letter-spacing: -0.02em; word-break: break-word; }
-@media (min-width: 900px) { .ig-fallback { grid-template-columns: 2fr 1fr 1fr; } }
+/* Phones: the handle is a full-width bar and the photos pair up; an odd last photo spans the row. */
+.ig-fallback .tile:last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+/* From 600px: one row of equal squares (handle + photos, set by --ig-n), each at most 18rem. */
+@media (min-width: 600px) {
+  .ig-fallback { grid-template-columns: repeat(var(--ig-n, 3), minmax(0, 1fr)); max-width: calc(var(--ig-n, 3) * 18rem); }
+  .ig-fallback .handle { grid-column: auto; aspect-ratio: 1; min-height: 0; }
+  .ig-fallback .tile:last-child:nth-child(even) { grid-column: auto; aspect-ratio: 1; }
+}
 .ig-frame { width: 100%; border: 0; overflow: hidden; aspect-ratio: 2 / 1; min-height: 20rem; }
 .ig-follow { margin: 1rem 0 0; }
 
