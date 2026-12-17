@@ -124,7 +124,7 @@ Masthead with H1 "About Indiana Beta" and the painting (framed, credited). In-pa
 
 ### Recruitment `/recruitment/`
 
-1. **Hero [CutoutHero].** Deep purple field, the Lodge cutout sitting on it, "1893" huge behind the roofline. H1 "Rush SAE." Dates card when rush dates are set, otherwise a plain line that SAE recruits year-round and the sign-up keeps you posted.
+1. **Hero [CutoutHero].** Deep purple field, the Lodge cutout sitting on it, "1893" huge behind the roofline. H1 "Rush SAE." Dates card when rush dates are set, otherwise a plain line inviting recruits to sign up and visit the Lodge (no "recruits year-round" claim, which no source supports).
 2. **Sign up [FormBlock].** Interest form from config. Hidden when no form is set (the contact block stays).
 3. **Why join [Four reasons beside one tall photo].** Grades, intramurals, the alumni network, the Lodge. Each 40–70 words tied to a fact from the old site.
 4. **Events [Ledger].** From `content/events.json` (type recruitment). Hidden when empty.

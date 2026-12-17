@@ -20,7 +20,7 @@ const chairs = keep(contacts.recruitment as Record<string, string>[], ['role', '
 const brochures = r.contact.brochures.filter((b) => ok(b.file) && publicFileExists(`files/${b.file}`));
 const video = ok(r.contact.video.embedUrl) && /^https:\/\//.test(r.contact.video.embedUrl) ? r.contact.video : undefined;
 ---
-<Base title="Recruitment" description="Rush SAE at Purdue. Sign up for recruitment events, meet the brothers of Indiana Beta and get answers about hazing, cost and living in the Lodge.">
+<Base title="Recruitment" description="Rush SAE at Purdue. Sign up for recruitment events, meet the brothers of Indiana Beta and get answers about hazing, bids and alcohol-free recruitment.">
   <section class="on-dark cutout-hero hero-anim" aria-labelledby="rush-title">
     <span class="year" aria-hidden="true">1893</span>
     <div class="wrap copy">

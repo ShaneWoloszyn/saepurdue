@@ -109,7 +109,6 @@ export function mustAsset(rel: string): ImageMetadata {
 }
 
 export const year = () => Number(todayISO().slice(0, 4));
-export const yearsSinceFounding = () => year() - 1893;
 
 /** Address as one line, skipping placeholder parts. */
 export function addressLine(): string {
